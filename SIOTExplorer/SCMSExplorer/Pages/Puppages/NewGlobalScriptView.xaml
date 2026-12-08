@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="SCMSExplorer.Pages.Puppages.NewGlobalScriptView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:SCMSExplorer.Pages.Puppages" xmlns:s="https://github.com/canton7/Stylet" Title="NewGlobalScriptView" Height="220" Width="340" WindowStartupLocation="CenterScreen" Style="{StaticResource CommonWindowStyle}" Loaded="{s:Action Window_Loaded}">
+  <Border Style="{StaticResource Border_Shadow}">
+    <StackPanel Background="{StaticResource PicNew_RightBackground}">
+      <Grid>
+        <Label Content="新建全局脚本" Style="{StaticResource Popoup_TilteLabel}" MouseMove="{s:Action Window_MouseMove}" />
+        <Button Style="{StaticResource WindowClose_Button}" Click="{s:Action CloseWindow}" />
+      </Grid>
+      <StackPanel Margin="25 30">
+        <StackPanel Orientation="Horizontal">
+          <Label Name="prolabel" Content="脚本名称" Margin="0 0 5 0" Style="{StaticResource PicNew_Label}" />
+          <TextBox Tag="请输入脚本名称" Width="170" Style="{StaticResource WaterMarkTextBox2}" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Loaded="{s:Action TextBox_Loaded}" />
+        </StackPanel>
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0 0 30 30">
+        <Button Content="取消" Style="{StaticResource PopupCloseButton}" Margin="0 0 20 0" Command="{s:Action CloseWindow}" />
+        <Button Content="创建" Style="{StaticResource PopupConfimButton}" IsDefault="True" Command="{s:Action Save}" />
+      </StackPanel>
+    </StackPanel>
+  </Border>
+</Window>

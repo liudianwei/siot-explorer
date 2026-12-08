@@ -1,0 +1,1249 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>SIOTExplorer</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>WinExe</OutputType>
+    <StartupObject>SCMSExplorer.Program</StartupObject>
+    <UseWPF>True</UseWPF>
+    <UseWindowsForms>True</UseWindowsForms>
+    <TargetFramework>net452</TargetFramework>
+    <Prefer32Bit>True</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <ApplicationConfig Remove="SIOTExplorer.exe.config" />
+    <ApplicationConfig Include="SIOTExplorer.exe.config" />
+    <ApplicationDefinition Remove="SCMSExplorer\App.xaml" />
+    <ApplicationDefinition Include="SCMSExplorer\App.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="app.xaml" />
+    <Page Remove="development\windows\animation\charts\chartsharedstyle.xaml" />
+    <Page Remove="dragdropcontrol\resources\designeritem.xaml" />
+    <Page Remove="dragdropcontrol\resources\resizerotatechrome.xaml" />
+    <Page Remove="dragdropcontrol\resources\resizerotatelinechrome.xaml" />
+    <Page Remove="dragdropcontrol\resources\sizechrome.xaml" />
+    <Page Remove="resources\converterresourcedictionary.xaml" />
+    <Page Remove="resources\dictionary1.xaml" />
+    <Page Remove="resources\intefaceresources.xaml" />
+    <Page Remove="resources\resourcesdictionary.xaml" />
+    <Page Remove="resources\toolboxcontrol.xaml" />
+    <Page Remove="SCMSExplorer\DebugManagement\ControlMonitorView.xaml" />
+    <Page Remove="SCMSExplorer\DebugManagement\DataAcquisitionView.xaml" />
+    <Page Remove="SCMSExplorer\DebugManagement\DebugMessageView.xaml" />
+    <Page Remove="SCMSExplorer\DebugManagement\LogMonitorView.xaml" />
+    <Page Remove="SCMSExplorer\DebugManagement\MessageDetailsView.xaml" />
+    <Page Remove="SCMSExplorer\DebugManagement\PDUVariablesView.xaml" />
+    <Page Remove="SCMSExplorer\DebugManagement\VariablesDebugView.xaml" />
+    <Page Remove="SCMSExplorer\DebugManagement\WriteVariableView.xaml" />
+    <Page Remove="SCMSExplorer\DebugView.xaml" />
+    <Page Remove="SCMSExplorer\Development\DesignerView.xaml" />
+    <Page Remove="SCMSExplorer\Development\DevelopmentView.xaml" />
+    <Page Remove="SCMSExplorer\Development\EditorView.xaml" />
+    <Page Remove="SCMSExplorer\Development\ToolBoxView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\AddAssociateControlView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\Animation\Alarm\AlarmControlView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\Animation\Alarm\SelectAlarmTagsView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\Animation\AuxiliaryItemView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\Animation\BarChartView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\Animation\CommonButtonView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\Animation\CommonLampAnimationView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\Animation\DashBoardChartView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\Animation\DataAnimationView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\Animation\DataPanelConfigView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\Animation\EllipseLampAnimationView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\Animation\ExternalDisplaySettingView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\Animation\FilterControlSelectionView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\Animation\FlowBatchSelectVariablesView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\Animation\FlowPipeAnimationView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\Animation\HistoryDisplaySettingView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\Animation\ImageAnimationView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\Animation\InputDataView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\Animation\LineBarChartView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\Animation\LineChartView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\Animation\MaterialSelectView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\Animation\MatrixGridSetView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\Animation\MatrixGridView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\Animation\ParameterReportView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\Animation\PieChartView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\Animation\PopupButtonView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\Animation\PressButtonView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\Animation\ProductFlowSettingView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\Animation\QueryButtonView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\Animation\RealyDisplaySettingView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\Animation\RWTextBoxView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\Animation\StatisticDisplaySettingView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\Animation\SwitchView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\Animation\TabModuleView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\Animation\TankAnimationView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\Animation\TDViewView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\Animation\TextAnimationView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\Animation\YAxisCollectionView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\AssociateComboboxDefaultSelectView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\AssociateComboboxSelectDataSetView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\AssociateNumericalConditionView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\AssociateOutputButtonView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\BatchGatewayConfigDownView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\CommonResetNameView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\EditScriptUCView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\EventScriptMultiProgramView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\EventScriptProgramView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\ExternalFieldChoseView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\ImageManageView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\KeepGatewayNodeWithRepeatSNView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\MediaManageView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\NewGatewayNodeView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\RenameGatewayNodeView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\ScatterPlotChartView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\SearchGatewayView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\SelectFlowPipeStyleView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\SelectPopupViewUCView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\SelectVariableUCPopupView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\SelectVariableUCView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\SelectVariableView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\TagReplaceView.xaml" />
+    <Page Remove="SCMSExplorer\Development\Windows\ViewView.xaml" />
+    <Page Remove="SCMSExplorer\DownloadPluginView.xaml" />
+    <Page Remove="SCMSExplorer\InnerVariableManageView.xaml" />
+    <Page Remove="SCMSExplorer\ItemUserControl\ViewGatewayNodeView.xaml" />
+    <Page Remove="SCMSExplorer\MachineVariableManageView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\AboutView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\AdvancedSettingView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\AlarmTypeConfigureView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\AuthManagerView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\AutoTagsView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\BaseConfigurationView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\BatchEditVariablesView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\CloudConfigView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\CloudDeviceView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\CommonMultiVariableChoseView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\CommonVariableChoseView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\ConditionSettingView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\DataLinkView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\DataSetConfigView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\DataSetPreviewView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\ExpressionManageView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\HeartbeatConfigView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\ImportProgressView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\InfoConfigurationView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\InfoPreviewView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\IntefaceConfigView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\IntefaceMQTTConfigView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\IntefaceTriggerConfigView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\Inteface\PopupProgressWindow.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\Inteface\PopupWindow.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\InternalArchiveView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\LogoPreviewView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\LogoReplaceView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\MqttConfigView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\MqttTopicView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\MySqlConfigureView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\NewAlarmArrayView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\NewDeviceABMicroTCPView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\NewDeviceCANBUSView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\NewDeviceEtherNetView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\NewDeviceFinsTCPView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\NewDeviceHostLinkEthView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\NewDeviceModbusTCPView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\NewDeviceParamModbusSerialView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\NewDeviceParamView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\NewDeviceS7TCPView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\NewDeviceView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\NewDevieMC3EView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\NewDevieOPCDAView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\NewDevieOPCUAView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\NewDevieParamOPCUAView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\NewGlobalScriptView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\NewIntefaceGroupView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\NewPlcDeviceView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\newprojecttView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\NewVariableArrayView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\OPCSelectView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\OpcServerAddRoleView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\OpcServerAddUserView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\OpcServerUsersView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\OPCUASelectView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\OpcUaServerConfigView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\ParamSettingControl.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\QRCodeView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\RemoteConfigView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\ResetNameView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\ScriptDatabaseRefrenceView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\ScriptManageView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\ScriptVariableRefrenceView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\SelectABMicroTCPView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\SelectAddressView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\SelectCanBusView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\ShiftConfigView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\UCDeviceSetting.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\VariablesFilterView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\WebPublicServerView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\Puppages\WebPublicSettingView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\ShellView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\TabPages\AlarmLockView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\TabPages\AlarmManageView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\TabPages\BoardManageView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\TabPages\DataManageView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\TabPages\DeviceInfoView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\TabPages\GatewayManageView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\TabPages\IntefaceHttpView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\TabPages\LanguageManageView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\TabPages\MenuManageView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\TabPages\SystemVariableView.xaml" />
+    <Page Remove="SCMSExplorer\Pages\TabPages\TimeStatisticsView.xaml" />
+    <Page Remove="SCMSExplorer\PluginInstallView.xaml" />
+    <Page Remove="SCMSExplorer\PluginManagementView.xaml" />
+    <Page Remove="SCMSExplorer\UpCloudManageView.xaml" />
+    <Page Remove="SCMSExplorer\UploadPluginView.xaml" />
+    <Page Remove="SCMSExplorer\VariableManageView.xaml" />
+    <Page Remove="SCMSExplorer\ViewItemDeviceManageView.xaml" />
+    <Page Remove="SCMSExplorer\ViewItemView.xaml" />
+    <Page Remove="SCMSExplorer\ViewManageView.xaml" />
+    <Page Remove="SCMSExplorer\ViewProtocalManageView.xaml" />
+    <Page Remove="SCMSExplorer\ViewVariableArrayManageView.xaml" />
+    <Page Include="development\windows\animation\charts\chartsharedstyle.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/animation/charts/chartsharedstyle.xaml" />
+    <Page Include="dragdropcontrol\resources\designeritem.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="dragdropcontrol/resources/designeritem.xaml" />
+    <Page Include="dragdropcontrol\resources\resizerotatechrome.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="dragdropcontrol/resources/resizerotatechrome.xaml" />
+    <Page Include="dragdropcontrol\resources\resizerotatelinechrome.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="dragdropcontrol/resources/resizerotatelinechrome.xaml" />
+    <Page Include="dragdropcontrol\resources\sizechrome.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="dragdropcontrol/resources/sizechrome.xaml" />
+    <Page Include="resources\converterresourcedictionary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="resources/converterresourcedictionary.xaml" />
+    <Page Include="resources\dictionary1.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="resources/dictionary1.xaml" />
+    <Page Include="resources\intefaceresources.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="resources/intefaceresources.xaml" />
+    <Page Include="resources\resourcesdictionary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="resources/resourcesdictionary.xaml" />
+    <Page Include="resources\toolboxcontrol.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="resources/toolboxcontrol.xaml" />
+    <Page Include="SCMSExplorer\DebugManagement\ControlMonitorView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="debugmanagement/usercontrols/controlmonitorview.xaml" />
+    <Page Include="SCMSExplorer\DebugManagement\DataAcquisitionView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="debugmanagement/usercontrols/dataacquisitionview.xaml" />
+    <Page Include="SCMSExplorer\DebugManagement\DebugMessageView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="debugmanagement/usercontrols/debugmessageview.xaml" />
+    <Page Include="SCMSExplorer\DebugManagement\LogMonitorView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="debugmanagement/usercontrols/logmonitorview.xaml" />
+    <Page Include="SCMSExplorer\DebugManagement\MessageDetailsView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="debugmanagement/windows/messagedetailsview.xaml" />
+    <Page Include="SCMSExplorer\DebugManagement\PDUVariablesView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="debugmanagement/windows/pduvariablesview.xaml" />
+    <Page Include="SCMSExplorer\DebugManagement\VariablesDebugView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="debugmanagement/usercontrols/variablesdebugview.xaml" />
+    <Page Include="SCMSExplorer\DebugManagement\WriteVariableView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="debugmanagement/windows/writevariableview.xaml" />
+    <Page Include="SCMSExplorer\DebugView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="debugmanagement/debugview.xaml" />
+    <Page Include="SCMSExplorer\Development\DesignerView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/designerview.xaml" />
+    <Page Include="SCMSExplorer\Development\DevelopmentView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/developmentview.xaml" />
+    <Page Include="SCMSExplorer\Development\EditorView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/editorview.xaml" />
+    <Page Include="SCMSExplorer\Development\ToolBoxView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/toolboxview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\AddAssociateControlView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/addassociatecontrolview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\Animation\Alarm\AlarmControlView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/animation/alarm/alarmcontrolview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\Animation\Alarm\SelectAlarmTagsView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/animation/alarm/selectalarmtagsview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\Animation\AuxiliaryItemView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/animation/auxiliaryitemview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\Animation\BarChartView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/animation/charts/barchartview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\Animation\CommonButtonView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/animation/commonbuttonview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\Animation\CommonLampAnimationView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/animation/commonlampanimationview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\Animation\DashBoardChartView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/animation/charts/dashboardchartview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\Animation\DataAnimationView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/animation/dataanimationview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\Animation\DataPanelConfigView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/animation/td/datapanelconfigview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\Animation\EllipseLampAnimationView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/animation/ellipselampanimationview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\Animation\ExternalDisplaySettingView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/animation/externaldisplaysettingview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\Animation\FilterControlSelectionView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/animation/filtercontrolselectionview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\Animation\FlowBatchSelectVariablesView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/animation/flowbatchselectvariablesview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\Animation\FlowPipeAnimationView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/animation/flowpipeanimationview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\Animation\HistoryDisplaySettingView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/animation/historydisplaysettingview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\Animation\ImageAnimationView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/animation/imageanimationview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\Animation\InputDataView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/animation/inputdataview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\Animation\LineBarChartView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/animation/charts/linebarchartview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\Animation\LineChartView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/animation/charts/linechartview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\Animation\MaterialSelectView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/animation/td/materialselectview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\Animation\MatrixGridSetView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/animation/matrixgridsetview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\Animation\MatrixGridView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/animation/matrixgridview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\Animation\ParameterReportView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/animation/parameterreportview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\Animation\PieChartView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/animation/charts/piechartview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\Animation\PopupButtonView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/animation/popupbuttonview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\Animation\PressButtonView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/animation/pressbuttonview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\Animation\ProductFlowSettingView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/animation/productflowsettingview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\Animation\QueryButtonView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/animation/querybuttonview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\Animation\RealyDisplaySettingView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/animation/realydisplaysettingview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\Animation\RWTextBoxView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/animation/rwtextboxview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\Animation\StatisticDisplaySettingView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/animation/statisticdisplaysettingview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\Animation\SwitchView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/animation/switchview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\Animation\TabModuleView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/animation/tabmoduleview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\Animation\TankAnimationView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/animation/tankanimationview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\Animation\TDViewView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/animation/td/tdviewview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\Animation\TextAnimationView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/animation/textanimationview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\Animation\YAxisCollectionView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/animation/yaxiscollectionview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\AssociateComboboxDefaultSelectView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/associatecomboboxdefaultselectview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\AssociateComboboxSelectDataSetView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/associatecomboboxselectdatasetview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\AssociateNumericalConditionView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/associatenumericalconditionview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\AssociateOutputButtonView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/associateoutputbuttonview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\BatchGatewayConfigDownView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/batchgatewayconfigdownview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\CommonResetNameView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/commonresetnameview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\EditScriptUCView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/editscriptucview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\EventScriptMultiProgramView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/eventscriptmultiprogramview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\EventScriptProgramView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/eventscriptprogramview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\ExternalFieldChoseView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/externalfieldchoseview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\ImageManageView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/imagemanageview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\KeepGatewayNodeWithRepeatSNView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/keepgatewaynodewithrepeatsnview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\MediaManageView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/mediamanageview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\NewGatewayNodeView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/newgatewaynodeview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\RenameGatewayNodeView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/renamegatewaynodeview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\ScatterPlotChartView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/animation/charts/scatterplotchartview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\SearchGatewayView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/searchgatewayview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\SelectFlowPipeStyleView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/selectflowpipestyleview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\SelectPopupViewUCView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/selectpopupviewucview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\SelectVariableUCPopupView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/selectvariableucpopupview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\SelectVariableUCView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/selectvariableucview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\SelectVariableView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/selectvariableview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\TagReplaceView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/tagreplaceview.xaml" />
+    <Page Include="SCMSExplorer\Development\Windows\ViewView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="development/windows/viewview.xaml" />
+    <Page Include="SCMSExplorer\DownloadPluginView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pluginmanager/downloadpluginview.xaml" />
+    <Page Include="SCMSExplorer\InnerVariableManageView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/tabpages/innervariablemanageview.xaml" />
+    <Page Include="SCMSExplorer\ItemUserControl\ViewGatewayNodeView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="itemusercontrol/viewgatewaynodeview.xaml" />
+    <Page Include="SCMSExplorer\MachineVariableManageView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/tabpages/machinevariablemanageview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\AboutView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/aboutview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\AdvancedSettingView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/commonprotocal/advancedsettingview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\AlarmTypeConfigureView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/alarmtypeconfigureview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\AuthManagerView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/authmanagerview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\AutoTagsView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/autotagsview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\BaseConfigurationView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/baseconfigurationview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\BatchEditVariablesView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/batcheditvariablesview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\CloudConfigView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/cloudconfigview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\CloudDeviceView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/clouddeviceview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\CommonMultiVariableChoseView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/commonmultivariablechoseview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\CommonVariableChoseView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/commonvariablechoseview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\ConditionSettingView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/conditionsettingview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\DataLinkView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/datalinkview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\DataSetConfigView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/datasetconfigview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\DataSetPreviewView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/datasetpreviewview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\ExpressionManageView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/expressionmanageview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\HeartbeatConfigView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/heartbeatconfigview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\ImportProgressView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/importprogressview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\InfoConfigurationView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/infoconfigurationview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\InfoPreviewView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/infopreviewview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\IntefaceConfigView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/inteface/intefaceconfigview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\IntefaceMQTTConfigView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/inteface/intefacemqttconfigview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\IntefaceTriggerConfigView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/inteface/intefacetriggerconfigview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\Inteface\PopupProgressWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/inteface/popupprogresswindow.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\Inteface\PopupWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/inteface/popupwindow.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\InternalArchiveView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/internalarchiveview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\LogoPreviewView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/logopreviewview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\LogoReplaceView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/logoreplaceview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\MqttConfigView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/mqttconfigview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\MqttTopicView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/mqtttopicview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\MySqlConfigureView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/mysqlconfigureview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\NewAlarmArrayView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/newalarmarrayview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\NewDeviceABMicroTCPView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/abmicrotcp/newdeviceabmicrotcpview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\NewDeviceCANBUSView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/canbus/newdevicecanbusview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\NewDeviceEtherNetView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/newdeviceethernetview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\NewDeviceFinsTCPView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/newdevicefinstcpview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\NewDeviceHostLinkEthView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/newdevicehostlinkethview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\NewDeviceModbusTCPView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/newdevicemodbustcpview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\NewDeviceParamModbusSerialView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/commonprotocal/modbus_serial/newdeviceparammodbusserialview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\NewDeviceParamView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/commonprotocal/newdeviceparamview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\NewDeviceS7TCPView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/newdevices7tcpview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\NewDeviceView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/newdeviceview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\NewDevieMC3EView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/newdeviemc3eview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\NewDevieOPCDAView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/newdevieopcdaview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\NewDevieOPCUAView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/newdevieopcuaview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\NewDevieParamOPCUAView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/commonprotocal/opc_ua/newdevieparamopcuaview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\NewGlobalScriptView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/newglobalscriptview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\NewIntefaceGroupView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/inteface/newintefacegroupview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\NewPlcDeviceView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/commonprotocal/newplcdeviceview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\newprojecttView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/newprojecttview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\NewVariableArrayView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/newvariablearrayview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\OPCSelectView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/opcselectview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\OpcServerAddRoleView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/opcserveraddroleview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\OpcServerAddUserView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/opcserveradduserview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\OpcServerUsersView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/opcserverusersview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\OPCUASelectView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/opcuaselectview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\OpcUaServerConfigView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/opcuaserverconfigview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\ParamSettingControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/commonprotocal/paramsettingview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\QRCodeView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/qrcodeview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\RemoteConfigView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/remoteconfigview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\ResetNameView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/resetnameview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\ScriptDatabaseRefrenceView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/scriptdatabaserefrenceview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\ScriptManageView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/scriptmanageview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\ScriptVariableRefrenceView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/scriptvariablerefrenceview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\SelectABMicroTCPView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/abmicrotcp/selectabmicrotcpview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\SelectAddressView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/commonprotocal/selectaddressview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\SelectCanBusView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/canbus/selectcanbusview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\ShiftConfigView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/shiftconfigview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\UCDeviceSetting.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/commonprotocal/ucdevicesetting.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\VariablesFilterView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/variablesfilterview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\WebPublicServerView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/webpublicserverview.xaml" />
+    <Page Include="SCMSExplorer\Pages\Puppages\WebPublicSettingView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/puppages/webpublicsettingview.xaml" />
+    <Page Include="SCMSExplorer\Pages\ShellView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/shellview.xaml" />
+    <Page Include="SCMSExplorer\Pages\TabPages\AlarmLockView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/tabpages/alarmlockview.xaml" />
+    <Page Include="SCMSExplorer\Pages\TabPages\AlarmManageView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/tabpages/alarmmanageview.xaml" />
+    <Page Include="SCMSExplorer\Pages\TabPages\BoardManageView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/tabpages/boardmanageview.xaml" />
+    <Page Include="SCMSExplorer\Pages\TabPages\DataManageView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/tabpages/datamanageview.xaml" />
+    <Page Include="SCMSExplorer\Pages\TabPages\DeviceInfoView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/tabpages/deviceinfoview.xaml" />
+    <Page Include="SCMSExplorer\Pages\TabPages\GatewayManageView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/tabpages/gatewaymanageview.xaml" />
+    <Page Include="SCMSExplorer\Pages\TabPages\IntefaceHttpView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/tabpages/inteface/intefacehttpview.xaml" />
+    <Page Include="SCMSExplorer\Pages\TabPages\LanguageManageView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/tabpages/languagemanageview.xaml" />
+    <Page Include="SCMSExplorer\Pages\TabPages\MenuManageView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/tabpages/menumanageview.xaml" />
+    <Page Include="SCMSExplorer\Pages\TabPages\SystemVariableView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/tabpages/systemvariableview.xaml" />
+    <Page Include="SCMSExplorer\Pages\TabPages\TimeStatisticsView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/tabpages/timestatisticsview.xaml" />
+    <Page Include="SCMSExplorer\PluginInstallView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pluginmanager/plugininstallview.xaml" />
+    <Page Include="SCMSExplorer\PluginManagementView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pluginmanager/pluginmanagementview.xaml" />
+    <Page Include="SCMSExplorer\UpCloudManageView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/tabpages/upcloudmanageview.xaml" />
+    <Page Include="SCMSExplorer\UploadPluginView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pluginmanager/uploadpluginview.xaml" />
+    <Page Include="SCMSExplorer\VariableManageView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/tabpages/variablemanageview.xaml" />
+    <Page Include="SCMSExplorer\ViewItemDeviceManageView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="itemusercontrol/viewitemdevicemanageview.xaml" />
+    <Page Include="SCMSExplorer\ViewItemView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="itemusercontrol/viewitemview.xaml" />
+    <Page Include="SCMSExplorer\ViewManageView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pages/tabpages/viewmanageview.xaml" />
+    <Page Include="SCMSExplorer\ViewProtocalManageView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="itemusercontrol/viewprotocalmanageview.xaml" />
+    <Page Include="SCMSExplorer\ViewVariableArrayManageView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="itemusercontrol/viewvariablearraymanageview.xaml" />
+    <Resource Remove="desktop_sycico.ico" />
+    <Resource Remove="fodyweavers.xml" />
+    <Resource Remove="image\aboutus\aboutlogo.png" />
+    <Resource Remove="image\aboutus\helpdocumentation.png" />
+    <Resource Remove="image\aboutus\ico.png" />
+    <Resource Remove="image\aboutus\line.png" />
+    <Resource Remove="image\aboutus\official-account.png" />
+    <Resource Remove="image\aboutus\versiongray.png" />
+    <Resource Remove="image\aboutus\versionwhite.png" />
+    <Resource Remove="image\add.png" />
+    <Resource Remove="image\addround.png" />
+    <Resource Remove="image\addround_blue.png" />
+    <Resource Remove="image\animation\fail.png" />
+    <Resource Remove="image\animation\pass.png" />
+    <Resource Remove="image\animation\popupdown.png" />
+    <Resource Remove="image\animation\popupdownclick.png" />
+    <Resource Remove="image\animation\popuplow.png" />
+    <Resource Remove="image\animation\popuplowclick.png" />
+    <Resource Remove="image\animation\popuptop.png" />
+    <Resource Remove="image\animation\popuptopclick.png" />
+    <Resource Remove="image\animation\popupup.png" />
+    <Resource Remove="image\animation\popupupclick.png" />
+    <Resource Remove="image\animation\tips.png" />
+    <Resource Remove="image\app\anzhuo-2x.png" />
+    <Resource Remove="image\app\anzhuo.png" />
+    <Resource Remove="image\app\huamian-2x.png" />
+    <Resource Remove="image\app\huamian.png" />
+    <Resource Remove="image\app\lajitong_active-2x.png" />
+    <Resource Remove="image\app\lajitong_active.png" />
+    <Resource Remove="image\app\lajitong_normal-2x.png" />
+    <Resource Remove="image\app\lajitong_normal.png" />
+    <Resource Remove="image\app\lajitong_pressed-2x.png" />
+    <Resource Remove="image\app\lajitong_pressed.png" />
+    <Resource Remove="image\app\shanchu.png" />
+    <Resource Remove="image\app\shouye-2x.png" />
+    <Resource Remove="image\app\shouye.png" />
+    <Resource Remove="image\app\yidongduan-2x.png" />
+    <Resource Remove="image\app\yidongduan.png" />
+    <Resource Remove="image\associate\dataset.png" />
+    <Resource Remove="image\associate\field.png" />
+    <Resource Remove="image\attributeimage\borderleft.png" />
+    <Resource Remove="image\attributeimage\borderright.png" />
+    <Resource Remove="image\attributeimage\bottomborder.png" />
+    <Resource Remove="image\attributeimage\horizontalcenteralignment.png" />
+    <Resource Remove="image\attributeimage\horizontalleftalignment.png" />
+    <Resource Remove="image\attributeimage\horizontalrightalignment.png" />
+    <Resource Remove="image\attributeimage\innershadowchecked.png" />
+    <Resource Remove="image\attributeimage\innershadowunchecked.png" />
+    <Resource Remove="image\attributeimage\link.png" />
+    <Resource Remove="image\attributeimage\minimize.png" />
+    <Resource Remove="image\attributeimage\noborder.png" />
+    <Resource Remove="image\attributeimage\outershadowchecked.png" />
+    <Resource Remove="image\attributeimage\outershadowunchecked.png" />
+    <Resource Remove="image\attributeimage\rotate.png" />
+    <Resource Remove="image\attributeimage\rotateswaph.png" />
+    <Resource Remove="image\attributeimage\rotateswapv.png" />
+    <Resource Remove="image\attributeimage\thickening.png" />
+    <Resource Remove="image\attributeimage\topframe.png" />
+    <Resource Remove="image\attributeimage\triangledown.png" />
+    <Resource Remove="image\attributeimage\underline.png" />
+    <Resource Remove="image\attributeimage\verticalbottomalignment.png" />
+    <Resource Remove="image\attributeimage\verticalcenteralignment.png" />
+    <Resource Remove="image\attributeimage\verticaltopalignment.png" />
+    <Resource Remove="image\back.png" />
+    <Resource Remove="image\btn_more_menu.png" />
+    <Resource Remove="image\calendar.png" />
+    <Resource Remove="image\componentbox\alarminfo.png" />
+    <Resource Remove="image\componentbox\alarminfo2.png" />
+    <Resource Remove="image\componentbox\areachart.png" />
+    <Resource Remove="image\componentbox\areacharticon.png" />
+    <Resource Remove="image\componentbox\associatenumerical.png" />
+    <Resource Remove="image\componentbox\brokenline.png" />
+    <Resource Remove="image\componentbox\changebutton.png" />
+    <Resource Remove="image\componentbox\choice.png" />
+    <Resource Remove="image\componentbox\circular.png" />
+    <Resource Remove="image\componentbox\circularbutton.png" />
+    <Resource Remove="image\componentbox\columnchart.png" />
+    <Resource Remove="image\componentbox\columncharticon.png" />
+    <Resource Remove="image\componentbox\combobox.png" />
+    <Resource Remove="image\componentbox\commonbutton.png" />
+    <Resource Remove="image\componentbox\componentboxconcealment.png" />
+    <Resource Remove="image\componentbox\componentboxdeployment.png" />
+    <Resource Remove="image\componentbox\dashboard.png" />
+    <Resource Remove="image\componentbox\dashboardicon.png" />
+    <Resource Remove="image\componentbox\datapanel.png" />
+    <Resource Remove="image\componentbox\dateandtime.png" />
+    <Resource Remove="image\componentbox\displaybox.png" />
+    <Resource Remove="image\componentbox\dynamic.png" />
+    <Resource Remove="image\componentbox\dynamicpicture.png" />
+    <Resource Remove="image\componentbox\dynamicpmflow.png" />
+    <Resource Remove="image\componentbox\ellipsis.png" />
+    <Resource Remove="image\componentbox\fpflow.png" />
+    <Resource Remove="image\componentbox\indicatorblock.png" />
+    <Resource Remove="image\componentbox\indicatorlight.png" />
+    <Resource Remove="image\componentbox\input.png" />
+    <Resource Remove="image\componentbox\inputbox.png" />
+    <Resource Remove="image\componentbox\inputbox2.png" />
+    <Resource Remove="image\componentbox\label.png" />
+    <Resource Remove="image\componentbox\lamp.png" />
+    <Resource Remove="image\componentbox\linechart.png" />
+    <Resource Remove="image\componentbox\linecharticon.png" />
+    <Resource Remove="image\componentbox\matrix.png" />
+    <Resource Remove="image\componentbox\mediaplayer.png" />
+    <Resource Remove="image\componentbox\mediaplayer2.png" />
+    <Resource Remove="image\componentbox\ordinarybutton.png" />
+    <Resource Remove="image\componentbox\output.png" />
+    <Resource Remove="image\componentbox\outputbutton.png" />
+    <Resource Remove="image\componentbox\parameterreport.png" />
+    <Resource Remove="image\componentbox\parameterreporticon.png" />
+    <Resource Remove="image\componentbox\pic.png" />
+    <Resource Remove="image\componentbox\picture.png" />
+    <Resource Remove="image\componentbox\picturescripticon.png" />
+    <Resource Remove="image\componentbox\piechart.png" />
+    <Resource Remove="image\componentbox\piecharticon.png" />
+    <Resource Remove="image\componentbox\pmflow.png" />
+    <Resource Remove="image\componentbox\polygon.png" />
+    <Resource Remove="image\componentbox\polylinecolumn.png" />
+    <Resource Remove="image\componentbox\polylinecolumnicon.png" />
+    <Resource Remove="image\componentbox\popupbutton.png" />
+    <Resource Remove="image\componentbox\printingbutton.png" />
+    <Resource Remove="image\componentbox\querybutton.png" />
+    <Resource Remove="image\componentbox\rectangle.png" />
+    <Resource Remove="image\componentbox\roundedrectangle.png" />
+    <Resource Remove="image\componentbox\rw.png" />
+    <Resource Remove="image\componentbox\scatterplot.png" />
+    <Resource Remove="image\componentbox\scatterploticon.png" />
+    <Resource Remove="image\componentbox\setmatrix.png" />
+    <Resource Remove="image\componentbox\straightline.png" />
+    <Resource Remove="image\componentbox\switchbutton.png" />
+    <Resource Remove="image\componentbox\switchbutton2.png" />
+    <Resource Remove="image\componentbox\tank.png" />
+    <Resource Remove="image\componentbox\tdwindow.png" />
+    <Resource Remove="image\componentbox\tdwindowicon.png" />
+    <Resource Remove="image\componentbox\textblock.png" />
+    <Resource Remove="image\componentbox\textimport.png" />
+    <Resource Remove="image\componentbox\timepicker.png" />
+    <Resource Remove="image\datamanage\dataset.png" />
+    <Resource Remove="image\datamanage\datasource.png" />
+    <Resource Remove="image\datamanage\field.png" />
+    <Resource Remove="image\debugview\list_icon_project.png" />
+    <Resource Remove="image\delete.png" />
+    <Resource Remove="image\desktop_sycico.ico" />
+    <Resource Remove="image\device.png" />
+    <Resource Remove="image\direction.png" />
+    <Resource Remove="image\dynamicpicture.png" />
+    <Resource Remove="image\dynamic\icon_down.png" />
+    <Resource Remove="image\dynamic\icon_up.png" />
+    <Resource Remove="image\dynamic\jiantou.png" />
+    <Resource Remove="image\editview\normaldown.png" />
+    <Resource Remove="image\editview\normalup.png" />
+    <Resource Remove="image\editview\overdown.png" />
+    <Resource Remove="image\editview\overup.png" />
+    <Resource Remove="image\editview\presseddown.png" />
+    <Resource Remove="image\editview\pressedup.png" />
+    <Resource Remove="image\editview\上.png" />
+    <Resource Remove="image\editview\下.png" />
+    <Resource Remove="image\error.png" />
+    <Resource Remove="image\folder.png" />
+    <Resource Remove="image\icons\icon_blue_add.png" />
+    <Resource Remove="image\icons\icon_gray_del.png" />
+    <Resource Remove="image\icons\icon_gray_edit.png" />
+    <Resource Remove="image\icons\icon_user.png" />
+    <Resource Remove="image\languagemanage\notselect.png" />
+    <Resource Remove="image\languagemanage\notselectmouseover.png" />
+    <Resource Remove="image\languagemanage\notselectpressed.png" />
+    <Resource Remove="image\languagemanage\selectall.png" />
+    <Resource Remove="image\languagemanage\selectallmouseover.png" />
+    <Resource Remove="image\languagemanage\selectallpressed.png" />
+    <Resource Remove="image\leftmenu\concealmentdown.png" />
+    <Resource Remove="image\leftmenu\concealmentup.png" />
+    <Resource Remove="image\leftmenu\setrunningproject_grey.png" />
+    <Resource Remove="image\leftmenu\setrunningproject_yellow.png" />
+    <Resource Remove="image\logopreview\buttonshadow.png" />
+    <Resource Remove="image\logopreview\close.png" />
+    <Resource Remove="image\logopreview\exit.png" />
+    <Resource Remove="image\logopreview\loginperson.png" />
+    <Resource Remove="image\logopreview\logologin.png" />
+    <Resource Remove="image\logopreview\logomain.png" />
+    <Resource Remove="image\logopreview\mainmodel.png" />
+    <Resource Remove="image\logopreview\rloginperson.png" />
+    <Resource Remove="image\logopreview\syclogo.png" />
+    <Resource Remove="image\mediaplayer.png" />
+    <Resource Remove="image\message.png" />
+    <Resource Remove="image\newcalendar.png" />
+    <Resource Remove="image\picnew\choiceellipsis.png" />
+    <Resource Remove="image\picnew\lateraldirection.png" />
+    <Resource Remove="image\picnew\longitudinaldirection.png" />
+    <Resource Remove="image\picnew\newtitle.png" />
+    <Resource Remove="image\picnew\showsize.png" />
+    <Resource Remove="image\picture.png" />
+    <Resource Remove="image\protocol.png" />
+    <Resource Remove="image\qrcode.png" />
+    <Resource Remove="image\question.png" />
+    <Resource Remove="image\questionmark.png" />
+    <Resource Remove="image\rotate.png" />
+    <Resource Remove="image\roundclosure.png" />
+    <Resource Remove="image\scriptmanage\absolutepath.png" />
+    <Resource Remove="image\scriptmanage\alarm.png" />
+    <Resource Remove="image\scriptmanage\background.png" />
+    <Resource Remove="image\scriptmanage\bold.png" />
+    <Resource Remove="image\scriptmanage\border.png" />
+    <Resource Remove="image\scriptmanage\bordercolor.png" />
+    <Resource Remove="image\scriptmanage\combox.png" />
+    <Resource Remove="image\scriptmanage\comment.png" />
+    <Resource Remove="image\scriptmanage\copy.png" />
+    <Resource Remove="image\scriptmanage\corner.png" />
+    <Resource Remove="image\scriptmanage\cut.png" />
+    <Resource Remove="image\scriptmanage\databasereference.png" />
+    <Resource Remove="image\scriptmanage\dataread.png" />
+    <Resource Remove="image\scriptmanage\datawrite.png" />
+    <Resource Remove="image\scriptmanage\datetime.png" />
+    <Resource Remove="image\scriptmanage\downsearch.png" />
+    <Resource Remove="image\scriptmanage\efficacy.png" />
+    <Resource Remove="image\scriptmanage\fillcolor.png" />
+    <Resource Remove="image\scriptmanage\flowpipe.png" />
+    <Resource Remove="image\scriptmanage\font.png" />
+    <Resource Remove="image\scriptmanage\fontsize.png" />
+    <Resource Remove="image\scriptmanage\foreground.png" />
+    <Resource Remove="image\scriptmanage\formula.png" />
+    <Resource Remove="image\scriptmanage\function.png" />
+    <Resource Remove="image\scriptmanage\getreportvalue.png" />
+    <Resource Remove="image\scriptmanage\getviewproperty.png" />
+    <Resource Remove="image\scriptmanage\increaseindentation.png" />
+    <Resource Remove="image\scriptmanage\inputtext.png" />
+    <Resource Remove="image\scriptmanage\isenabled.png" />
+    <Resource Remove="image\scriptmanage\linecolor.png" />
+    <Resource Remove="image\scriptmanage\linewidth.png" />
+    <Resource Remove="image\scriptmanage\move.png" />
+    <Resource Remove="image\scriptmanage\mysql.png" />
+    <Resource Remove="image\scriptmanage\opacity.png" />
+    <Resource Remove="image\scriptmanage\open.png" />
+    <Resource Remove="image\scriptmanage\paste.png" />
+    <Resource Remove="image\scriptmanage\reduceindentation.png" />
+    <Resource Remove="image\scriptmanage\refreshreport.png" />
+    <Resource Remove="image\scriptmanage\relativepath.png" />
+    <Resource Remove="image\scriptmanage\restore.png" />
+    <Resource Remove="image\scriptmanage\revoke.png" />
+    <Resource Remove="image\scriptmanage\save.png" />
+    <Resource Remove="image\scriptmanage\search.png" />
+    <Resource Remove="image\scriptmanage\selectcolumn.png" />
+    <Resource Remove="image\scriptmanage\selectreportname.png" />
+    <Resource Remove="image\scriptmanage\selectreportvalue.png" />
+    <Resource Remove="image\scriptmanage\selectrow.png" />
+    <Resource Remove="image\scriptmanage\setviewproperty.png" />
+    <Resource Remove="image\scriptmanage\solidline.png" />
+    <Resource Remove="image\scriptmanage\sqlite.png" />
+    <Resource Remove="image\scriptmanage\tank.png" />
+    <Resource Remove="image\scriptmanage\text.png" />
+    <Resource Remove="image\scriptmanage\textdecorations.png" />
+    <Resource Remove="image\scriptmanage\transparency.png" />
+    <Resource Remove="image\scriptmanage\uncomment.png" />
+    <Resource Remove="image\scriptmanage\upsearch.png" />
+    <Resource Remove="image\scriptmanage\variablereference.png" />
+    <Resource Remove="image\scriptmanage\viewaction.png" />
+    <Resource Remove="image\showprojectpictures.png" />
+    <Resource Remove="image\syc_ico.ico" />
+    <Resource Remove="image\syc_ico.png" />
+    <Resource Remove="image\tabmodule\delete.png" />
+    <Resource Remove="image\tabmodule\listimage.png" />
+    <Resource Remove="image\tabmodule\write.png" />
+    <Resource Remove="image\tdtoolmenu\compose.png" />
+    <Resource Remove="image\tdtoolmenu\concealmentdown.png" />
+    <Resource Remove="image\tdtoolmenu\concealmentright.png" />
+    <Resource Remove="image\tdtoolmenu\concealmentup.png" />
+    <Resource Remove="image\tdtoolmenu\file.png" />
+    <Resource Remove="image\tdtoolmenu\group.png" />
+    <Resource Remove="image\tdtoolmenu\groupitem.png" />
+    <Resource Remove="image\tdtoolmenu\observer.png" />
+    <Resource Remove="image\tdtoolmenu\open.png" />
+    <Resource Remove="image\tdtoolmenu\position.png" />
+    <Resource Remove="image\tdtoolmenu\rotate.png" />
+    <Resource Remove="image\tdtoolmenu\save.png" />
+    <Resource Remove="image\tdtoolmenu\saveas.png" />
+    <Resource Remove="image\tdtoolmenu\size.png" />
+    <Resource Remove="image\tdtoolmenu\split.png" />
+    <Resource Remove="image\timerpicker.png" />
+    <Resource Remove="image\toolmenu\alignbottom.png" />
+    <Resource Remove="image\toolmenu\aligntop.png" />
+    <Resource Remove="image\toolmenu\backupdatabase.png" />
+    <Resource Remove="image\toolmenu\bottom.png" />
+    <Resource Remove="image\toolmenu\combination.png" />
+    <Resource Remove="image\toolmenu\copy.png" />
+    <Resource Remove="image\toolmenu\dissolvinggroup.png" />
+    <Resource Remove="image\toolmenu\function.png" />
+    <Resource Remove="image\toolmenu\history.png" />
+    <Resource Remove="image\toolmenu\horizontaldistribution.png" />
+    <Resource Remove="image\toolmenu\horizontally.png" />
+    <Resource Remove="image\toolmenu\justified.png" />
+    <Resource Remove="image\toolmenu\leftalignment.png" />
+    <Resource Remove="image\toolmenu\menu_debug-2x.png" />
+    <Resource Remove="image\toolmenu\menu_debug.png" />
+    <Resource Remove="image\toolmenu\newlybuild.png" />
+    <Resource Remove="image\toolmenu\open.png" />
+    <Resource Remove="image\toolmenu\paste.png" />
+    <Resource Remove="image\toolmenu\plugin.png" />
+    <Resource Remove="image\toolmenu\preservation.png" />
+    <Resource Remove="image\toolmenu\public.png" />
+    <Resource Remove="image\toolmenu\recovery.png" />
+    <Resource Remove="image\toolmenu\replace.png" />
+    <Resource Remove="image\toolmenu\restoredatabase.png" />
+    <Resource Remove="image\toolmenu\revoke.png" />
+    <Resource Remove="image\toolmenu\rightalignment.png" />
+    <Resource Remove="image\toolmenu\shear.png" />
+    <Resource Remove="image\toolmenu\stopit.png" />
+    <Resource Remove="image\toolmenu\topfloor.png" />
+    <Resource Remove="image\toolmenu\unalignbottom.png" />
+    <Resource Remove="image\toolmenu\unaligntop.png" />
+    <Resource Remove="image\toolmenu\unbottom.png" />
+    <Resource Remove="image\toolmenu\unhorizontaldistribution.png" />
+    <Resource Remove="image\toolmenu\unhorizontally.png" />
+    <Resource Remove="image\toolmenu\unjustified.png" />
+    <Resource Remove="image\toolmenu\unleftalignment.png" />
+    <Resource Remove="image\toolmenu\unrightalignment.png" />
+    <Resource Remove="image\toolmenu\untopfloor.png" />
+    <Resource Remove="image\toolmenu\unupanddownalignment.png" />
+    <Resource Remove="image\toolmenu\unverticalcenter.png" />
+    <Resource Remove="image\toolmenu\unverticaldistribution.png" />
+    <Resource Remove="image\toolmenu\upanddownalignment.png" />
+    <Resource Remove="image\toolmenu\verticalcenter.png" />
+    <Resource Remove="image\toolmenu\verticaldistribution.png" />
+    <Resource Remove="image\warning.png" />
+    <Resource Remove="image\windowimage\bmaximization.png" />
+    <Resource Remove="image\windowimage\bminimization.png" />
+    <Resource Remove="image\windowimage\bnarrow.png" />
+    <Resource Remove="image\windowimage\bwindowclose.png" />
+    <Resource Remove="image\windowimage\close.png" />
+    <Resource Remove="image\windowimage\maximization.png" />
+    <Resource Remove="image\windowimage\maximumrecovery.png" />
+    <Resource Remove="image\windowimage\minimize.png" />
+    <Resource Remove="image\windowimage\windowclose.png" />
+    <Resource Remove="resources\sourcehansanscnbold.ttf" />
+    <Resource Remove="resources\sourcehansanscnnormal.ttf" />
+    <Resource Remove="syc_ico.ico" />
+    <Resource Include="desktop_sycico.ico" LogicalName="desktop_sycico.ico" />
+    <Resource Include="fodyweavers.xml" LogicalName="fodyweavers.xml" />
+    <Resource Include="image\aboutus\aboutlogo.png" LogicalName="image/aboutus/aboutlogo.png" />
+    <Resource Include="image\aboutus\helpdocumentation.png" LogicalName="image/aboutus/helpdocumentation.png" />
+    <Resource Include="image\aboutus\ico.png" LogicalName="image/aboutus/ico.png" />
+    <Resource Include="image\aboutus\line.png" LogicalName="image/aboutus/line.png" />
+    <Resource Include="image\aboutus\official-account.png" LogicalName="image/aboutus/official account.png" />
+    <Resource Include="image\aboutus\versiongray.png" LogicalName="image/aboutus/versiongray.png" />
+    <Resource Include="image\aboutus\versionwhite.png" LogicalName="image/aboutus/versionwhite.png" />
+    <Resource Include="image\add.png" LogicalName="image/add.png" />
+    <Resource Include="image\addround.png" LogicalName="image/addround.png" />
+    <Resource Include="image\addround_blue.png" LogicalName="image/addround_blue.png" />
+    <Resource Include="image\animation\fail.png" LogicalName="image/animation/fail.png" />
+    <Resource Include="image\animation\pass.png" LogicalName="image/animation/pass.png" />
+    <Resource Include="image\animation\popupdown.png" LogicalName="image/animation/popupdown.png" />
+    <Resource Include="image\animation\popupdownclick.png" LogicalName="image/animation/popupdownclick.png" />
+    <Resource Include="image\animation\popuplow.png" LogicalName="image/animation/popuplow.png" />
+    <Resource Include="image\animation\popuplowclick.png" LogicalName="image/animation/popuplowclick.png" />
+    <Resource Include="image\animation\popuptop.png" LogicalName="image/animation/popuptop.png" />
+    <Resource Include="image\animation\popuptopclick.png" LogicalName="image/animation/popuptopclick.png" />
+    <Resource Include="image\animation\popupup.png" LogicalName="image/animation/popupup.png" />
+    <Resource Include="image\animation\popupupclick.png" LogicalName="image/animation/popupupclick.png" />
+    <Resource Include="image\animation\tips.png" LogicalName="image/animation/tips.png" />
+    <Resource Include="image\app\anzhuo-2x.png" LogicalName="image/app/anzhuo@2x.png" />
+    <Resource Include="image\app\anzhuo.png" LogicalName="image/app/anzhuo.png" />
+    <Resource Include="image\app\huamian-2x.png" LogicalName="image/app/huamian@2x.png" />
+    <Resource Include="image\app\huamian.png" LogicalName="image/app/huamian.png" />
+    <Resource Include="image\app\lajitong_active-2x.png" LogicalName="image/app/lajitong_active@2x.png" />
+    <Resource Include="image\app\lajitong_active.png" LogicalName="image/app/lajitong_active.png" />
+    <Resource Include="image\app\lajitong_normal-2x.png" LogicalName="image/app/lajitong_normal@2x.png" />
+    <Resource Include="image\app\lajitong_normal.png" LogicalName="image/app/lajitong_normal.png" />
+    <Resource Include="image\app\lajitong_pressed-2x.png" LogicalName="image/app/lajitong_pressed@2x.png" />
+    <Resource Include="image\app\lajitong_pressed.png" LogicalName="image/app/lajitong_pressed.png" />
+    <Resource Include="image\app\shanchu.png" LogicalName="image/app/shanchu.png" />
+    <Resource Include="image\app\shouye-2x.png" LogicalName="image/app/shouye@2x.png" />
+    <Resource Include="image\app\shouye.png" LogicalName="image/app/shouye.png" />
+    <Resource Include="image\app\yidongduan-2x.png" LogicalName="image/app/yidongduan@2x.png" />
+    <Resource Include="image\app\yidongduan.png" LogicalName="image/app/yidongduan.png" />
+    <Resource Include="image\associate\dataset.png" LogicalName="image/associate/dataset.png" />
+    <Resource Include="image\associate\field.png" LogicalName="image/associate/field.png" />
+    <Resource Include="image\attributeimage\borderleft.png" LogicalName="image/attributeimage/borderleft.png" />
+    <Resource Include="image\attributeimage\borderright.png" LogicalName="image/attributeimage/borderright.png" />
+    <Resource Include="image\attributeimage\bottomborder.png" LogicalName="image/attributeimage/bottomborder.png" />
+    <Resource Include="image\attributeimage\horizontalcenteralignment.png" LogicalName="image/attributeimage/horizontalcenteralignment.png" />
+    <Resource Include="image\attributeimage\horizontalleftalignment.png" LogicalName="image/attributeimage/horizontalleftalignment.png" />
+    <Resource Include="image\attributeimage\horizontalrightalignment.png" LogicalName="image/attributeimage/horizontalrightalignment.png" />
+    <Resource Include="image\attributeimage\innershadowchecked.png" LogicalName="image/attributeimage/innershadowchecked.png" />
+    <Resource Include="image\attributeimage\innershadowunchecked.png" LogicalName="image/attributeimage/innershadowunchecked.png" />
+    <Resource Include="image\attributeimage\link.png" LogicalName="image/attributeimage/link.png" />
+    <Resource Include="image\attributeimage\minimize.png" LogicalName="image/attributeimage/minimize.png" />
+    <Resource Include="image\attributeimage\noborder.png" LogicalName="image/attributeimage/noborder.png" />
+    <Resource Include="image\attributeimage\outershadowchecked.png" LogicalName="image/attributeimage/outershadowchecked.png" />
+    <Resource Include="image\attributeimage\outershadowunchecked.png" LogicalName="image/attributeimage/outershadowunchecked.png" />
+    <Resource Include="image\attributeimage\rotate.png" LogicalName="image/attributeimage/rotate.png" />
+    <Resource Include="image\attributeimage\rotateswaph.png" LogicalName="image/attributeimage/rotateswaph.png" />
+    <Resource Include="image\attributeimage\rotateswapv.png" LogicalName="image/attributeimage/rotateswapv.png" />
+    <Resource Include="image\attributeimage\thickening.png" LogicalName="image/attributeimage/thickening.png" />
+    <Resource Include="image\attributeimage\topframe.png" LogicalName="image/attributeimage/topframe.png" />
+    <Resource Include="image\attributeimage\triangledown.png" LogicalName="image/attributeimage/triangledown.png" />
+    <Resource Include="image\attributeimage\underline.png" LogicalName="image/attributeimage/underline.png" />
+    <Resource Include="image\attributeimage\verticalbottomalignment.png" LogicalName="image/attributeimage/verticalbottomalignment.png" />
+    <Resource Include="image\attributeimage\verticalcenteralignment.png" LogicalName="image/attributeimage/verticalcenteralignment.png" />
+    <Resource Include="image\attributeimage\verticaltopalignment.png" LogicalName="image/attributeimage/verticaltopalignment.png" />
+    <Resource Include="image\back.png" LogicalName="image/back.png" />
+    <Resource Include="image\btn_more_menu.png" LogicalName="image/btn_more_menu.png" />
+    <Resource Include="image\calendar.png" LogicalName="image/calendar.png" />
+    <Resource Include="image\componentbox\alarminfo.png" LogicalName="image/componentbox/alarminfo.png" />
+    <Resource Include="image\componentbox\alarminfo2.png" LogicalName="image/componentbox/alarminfo2.png" />
+    <Resource Include="image\componentbox\areachart.png" LogicalName="image/componentbox/areachart.png" />
+    <Resource Include="image\componentbox\areacharticon.png" LogicalName="image/componentbox/areacharticon.png" />
+    <Resource Include="image\componentbox\associatenumerical.png" LogicalName="image/componentbox/associatenumerical.png" />
+    <Resource Include="image\componentbox\brokenline.png" LogicalName="image/componentbox/brokenline.png" />
+    <Resource Include="image\componentbox\changebutton.png" LogicalName="image/componentbox/changebutton.png" />
+    <Resource Include="image\componentbox\choice.png" LogicalName="image/componentbox/choice.png" />
+    <Resource Include="image\componentbox\circular.png" LogicalName="image/componentbox/circular.png" />
+    <Resource Include="image\componentbox\circularbutton.png" LogicalName="image/componentbox/circularbutton.png" />
+    <Resource Include="image\componentbox\columnchart.png" LogicalName="image/componentbox/columnchart.png" />
+    <Resource Include="image\componentbox\columncharticon.png" LogicalName="image/componentbox/columncharticon.png" />
+    <Resource Include="image\componentbox\combobox.png" LogicalName="image/componentbox/combobox.png" />
+    <Resource Include="image\componentbox\commonbutton.png" LogicalName="image/componentbox/commonbutton.png" />
+    <Resource Include="image\componentbox\componentboxconcealment.png" LogicalName="image/componentbox/componentboxconcealment.png" />
+    <Resource Include="image\componentbox\componentboxdeployment.png" LogicalName="image/componentbox/componentboxdeployment.png" />
+    <Resource Include="image\componentbox\dashboard.png" LogicalName="image/componentbox/dashboard.png" />
+    <Resource Include="image\componentbox\dashboardicon.png" LogicalName="image/componentbox/dashboardicon.png" />
+    <Resource Include="image\componentbox\datapanel.png" LogicalName="image/componentbox/datapanel.png" />
+    <Resource Include="image\componentbox\dateandtime.png" LogicalName="image/componentbox/dateandtime.png" />
+    <Resource Include="image\componentbox\displaybox.png" LogicalName="image/componentbox/displaybox.png" />
+    <Resource Include="image\componentbox\dynamic.png" LogicalName="image/componentbox/dynamic.png" />
+    <Resource Include="image\componentbox\dynamicpicture.png" LogicalName="image/componentbox/dynamicpicture.png" />
+    <Resource Include="image\componentbox\dynamicpmflow.png" LogicalName="image/componentbox/dynamicpmflow.png" />
+    <Resource Include="image\componentbox\ellipsis.png" LogicalName="image/componentbox/ellipsis.png" />
+    <Resource Include="image\componentbox\fpflow.png" LogicalName="image/componentbox/fpflow.png" />
+    <Resource Include="image\componentbox\indicatorblock.png" LogicalName="image/componentbox/indicatorblock.png" />
+    <Resource Include="image\componentbox\indicatorlight.png" LogicalName="image/componentbox/indicatorlight.png" />
+    <Resource Include="image\componentbox\input.png" LogicalName="image/componentbox/input.png" />
+    <Resource Include="image\componentbox\inputbox.png" LogicalName="image/componentbox/inputbox.png" />
+    <Resource Include="image\componentbox\inputbox2.png" LogicalName="image/componentbox/inputbox2.png" />
+    <Resource Include="image\componentbox\label.png" LogicalName="image/componentbox/label.png" />
+    <Resource Include="image\componentbox\lamp.png" LogicalName="image/componentbox/lamp.png" />
+    <Resource Include="image\componentbox\linechart.png" LogicalName="image/componentbox/linechart.png" />
+    <Resource Include="image\componentbox\linecharticon.png" LogicalName="image/componentbox/linecharticon.png" />
+    <Resource Include="image\componentbox\matrix.png" LogicalName="image/componentbox/matrix.png" />
+    <Resource Include="image\componentbox\mediaplayer.png" LogicalName="image/componentbox/mediaplayer.png" />
+    <Resource Include="image\componentbox\mediaplayer2.png" LogicalName="image/componentbox/mediaplayer2.png" />
+    <Resource Include="image\componentbox\ordinarybutton.png" LogicalName="image/componentbox/ordinarybutton.png" />
+    <Resource Include="image\componentbox\output.png" LogicalName="image/componentbox/output.png" />
+    <Resource Include="image\componentbox\outputbutton.png" LogicalName="image/componentbox/outputbutton.png" />
+    <Resource Include="image\componentbox\parameterreport.png" LogicalName="image/componentbox/parameterreport.png" />
+    <Resource Include="image\componentbox\parameterreporticon.png" LogicalName="image/componentbox/parameterreporticon.png" />
+    <Resource Include="image\componentbox\pic.png" LogicalName="image/componentbox/pic.png" />
+    <Resource Include="image\componentbox\picture.png" LogicalName="image/componentbox/picture.png" />
+    <Resource Include="image\componentbox\picturescripticon.png" LogicalName="image/componentbox/picturescripticon.png" />
+    <Resource Include="image\componentbox\piechart.png" LogicalName="image/componentbox/piechart.png" />
+    <Resource Include="image\componentbox\piecharticon.png" LogicalName="image/componentbox/piecharticon.png" />
+    <Resource Include="image\componentbox\pmflow.png" LogicalName="image/componentbox/pmflow.png" />
+    <Resource Include="image\componentbox\polygon.png" LogicalName="image/componentbox/polygon.png" />
+    <Resource Include="image\componentbox\polylinecolumn.png" LogicalName="image/componentbox/polylinecolumn.png" />
+    <Resource Include="image\componentbox\polylinecolumnicon.png" LogicalName="image/componentbox/polylinecolumnicon.png" />
+    <Resource Include="image\componentbox\popupbutton.png" LogicalName="image/componentbox/popupbutton.png" />
+    <Resource Include="image\componentbox\printingbutton.png" LogicalName="image/componentbox/printingbutton.png" />
+    <Resource Include="image\componentbox\querybutton.png" LogicalName="image/componentbox/querybutton.png" />
+    <Resource Include="image\componentbox\rectangle.png" LogicalName="image/componentbox/rectangle.png" />
+    <Resource Include="image\componentbox\roundedrectangle.png" LogicalName="image/componentbox/roundedrectangle.png" />
+    <Resource Include="image\componentbox\rw.png" LogicalName="image/componentbox/rw.png" />
+    <Resource Include="image\componentbox\scatterplot.png" LogicalName="image/componentbox/scatterplot.png" />
+    <Resource Include="image\componentbox\scatterploticon.png" LogicalName="image/componentbox/scatterploticon.png" />
+    <Resource Include="image\componentbox\setmatrix.png" LogicalName="image/componentbox/setmatrix.png" />
+    <Resource Include="image\componentbox\straightline.png" LogicalName="image/componentbox/straightline.png" />
+    <Resource Include="image\componentbox\switchbutton.png" LogicalName="image/componentbox/switchbutton.png" />
+    <Resource Include="image\componentbox\switchbutton2.png" LogicalName="image/componentbox/switchbutton2.png" />
+    <Resource Include="image\componentbox\tank.png" LogicalName="image/componentbox/tank.png" />
+    <Resource Include="image\componentbox\tdwindow.png" LogicalName="image/componentbox/tdwindow.png" />
+    <Resource Include="image\componentbox\tdwindowicon.png" LogicalName="image/componentbox/tdwindowicon.png" />
+    <Resource Include="image\componentbox\textblock.png" LogicalName="image/componentbox/textblock.png" />
+    <Resource Include="image\componentbox\textimport.png" LogicalName="image/componentbox/textimport.png" />
+    <Resource Include="image\componentbox\timepicker.png" LogicalName="image/componentbox/timepicker.png" />
+    <Resource Include="image\datamanage\dataset.png" LogicalName="image/datamanage/dataset.png" />
+    <Resource Include="image\datamanage\datasource.png" LogicalName="image/datamanage/datasource.png" />
+    <Resource Include="image\datamanage\field.png" LogicalName="image/datamanage/field.png" />
+    <Resource Include="image\debugview\list_icon_project.png" LogicalName="image/debugview/list_icon_project.png" />
+    <Resource Include="image\delete.png" LogicalName="image/delete.png" />
+    <Resource Include="image\desktop_sycico.ico" LogicalName="image/desktop_sycico.ico" />
+    <Resource Include="image\device.png" LogicalName="image/device.png" />
+    <Resource Include="image\direction.png" LogicalName="image/direction.png" />
+    <Resource Include="image\dynamicpicture.png" LogicalName="image/dynamicpicture.png" />
+    <Resource Include="image\dynamic\icon_down.png" LogicalName="image/dynamic/icon_down.png" />
+    <Resource Include="image\dynamic\icon_up.png" LogicalName="image/dynamic/icon_up.png" />
+    <Resource Include="image\dynamic\jiantou.png" LogicalName="image/dynamic/jiantou.png" />
+    <Resource Include="image\editview\normaldown.png" LogicalName="image/editview/normaldown.png" />
+    <Resource Include="image\editview\normalup.png" LogicalName="image/editview/normalup.png" />
+    <Resource Include="image\editview\overdown.png" LogicalName="image/editview/overdown.png" />
+    <Resource Include="image\editview\overup.png" LogicalName="image/editview/overup.png" />
+    <Resource Include="image\editview\presseddown.png" LogicalName="image/editview/presseddown.png" />
+    <Resource Include="image\editview\pressedup.png" LogicalName="image/editview/pressedup.png" />
+    <Resource Include="image\editview\上.png" LogicalName="image/editview/上.png" />
+    <Resource Include="image\editview\下.png" LogicalName="image/editview/下.png" />
+    <Resource Include="image\error.png" LogicalName="image/error.png" />
+    <Resource Include="image\folder.png" LogicalName="image/folder.png" />
+    <Resource Include="image\icons\icon_blue_add.png" LogicalName="image/icons/icon_blue_add.png" />
+    <Resource Include="image\icons\icon_gray_del.png" LogicalName="image/icons/icon_gray_del.png" />
+    <Resource Include="image\icons\icon_gray_edit.png" LogicalName="image/icons/icon_gray_edit.png" />
+    <Resource Include="image\icons\icon_user.png" LogicalName="image/icons/icon_user.png" />
+    <Resource Include="image\languagemanage\notselect.png" LogicalName="image/languagemanage/notselect.png" />
+    <Resource Include="image\languagemanage\notselectmouseover.png" LogicalName="image/languagemanage/notselectmouseover.png" />
+    <Resource Include="image\languagemanage\notselectpressed.png" LogicalName="image/languagemanage/notselectpressed.png" />
+    <Resource Include="image\languagemanage\selectall.png" LogicalName="image/languagemanage/selectall.png" />
+    <Resource Include="image\languagemanage\selectallmouseover.png" LogicalName="image/languagemanage/selectallmouseover.png" />
+    <Resource Include="image\languagemanage\selectallpressed.png" LogicalName="image/languagemanage/selectallpressed.png" />
+    <Resource Include="image\leftmenu\concealmentdown.png" LogicalName="image/leftmenu/concealmentdown.png" />
+    <Resource Include="image\leftmenu\concealmentup.png" LogicalName="image/leftmenu/concealmentup.png" />
+    <Resource Include="image\leftmenu\setrunningproject_grey.png" LogicalName="image/leftmenu/setrunningproject_grey.png" />
+    <Resource Include="image\leftmenu\setrunningproject_yellow.png" LogicalName="image/leftmenu/setrunningproject_yellow.png" />
+    <Resource Include="image\logopreview\buttonshadow.png" LogicalName="image/logopreview/buttonshadow.png" />
+    <Resource Include="image\logopreview\close.png" LogicalName="image/logopreview/close.png" />
+    <Resource Include="image\logopreview\exit.png" LogicalName="image/logopreview/exit.png" />
+    <Resource Include="image\logopreview\loginperson.png" LogicalName="image/logopreview/loginperson.png" />
+    <Resource Include="image\logopreview\logologin.png" LogicalName="image/logopreview/logologin.png" />
+    <Resource Include="image\logopreview\logomain.png" LogicalName="image/logopreview/logomain.png" />
+    <Resource Include="image\logopreview\mainmodel.png" LogicalName="image/logopreview/mainmodel.png" />
+    <Resource Include="image\logopreview\rloginperson.png" LogicalName="image/logopreview/rloginperson.png" />
+    <Resource Include="image\logopreview\syclogo.png" LogicalName="image/logopreview/syclogo.png" />
+    <Resource Include="image\mediaplayer.png" LogicalName="image/mediaplayer.png" />
+    <Resource Include="image\message.png" LogicalName="image/message.png" />
+    <Resource Include="image\newcalendar.png" LogicalName="image/newcalendar.png" />
+    <Resource Include="image\picnew\choiceellipsis.png" LogicalName="image/picnew/choiceellipsis.png" />
+    <Resource Include="image\picnew\lateraldirection.png" LogicalName="image/picnew/lateraldirection.png" />
+    <Resource Include="image\picnew\longitudinaldirection.png" LogicalName="image/picnew/longitudinaldirection.png" />
+    <Resource Include="image\picnew\newtitle.png" LogicalName="image/picnew/newtitle.png" />
+    <Resource Include="image\picnew\showsize.png" LogicalName="image/picnew/showsize.png" />
+    <Resource Include="image\picture.png" LogicalName="image/picture.png" />
+    <Resource Include="image\protocol.png" LogicalName="image/protocol.png" />
+    <Resource Include="image\qrcode.png" LogicalName="image/qrcode.png" />
+    <Resource Include="image\question.png" LogicalName="image/question.png" />
+    <Resource Include="image\questionmark.png" LogicalName="image/questionmark.png" />
+    <Resource Include="image\rotate.png" LogicalName="image/rotate.png" />
+    <Resource Include="image\roundclosure.png" LogicalName="image/roundclosure.png" />
+    <Resource Include="image\scriptmanage\absolutepath.png" LogicalName="image/scriptmanage/absolutepath.png" />
+    <Resource Include="image\scriptmanage\alarm.png" LogicalName="image/scriptmanage/alarm.png" />
+    <Resource Include="image\scriptmanage\background.png" LogicalName="image/scriptmanage/background.png" />
+    <Resource Include="image\scriptmanage\bold.png" LogicalName="image/scriptmanage/bold.png" />
+    <Resource Include="image\scriptmanage\border.png" LogicalName="image/scriptmanage/border.png" />
+    <Resource Include="image\scriptmanage\bordercolor.png" LogicalName="image/scriptmanage/bordercolor.png" />
+    <Resource Include="image\scriptmanage\combox.png" LogicalName="image/scriptmanage/combox.png" />
+    <Resource Include="image\scriptmanage\comment.png" LogicalName="image/scriptmanage/comment.png" />
+    <Resource Include="image\scriptmanage\copy.png" LogicalName="image/scriptmanage/copy.png" />
+    <Resource Include="image\scriptmanage\corner.png" LogicalName="image/scriptmanage/corner.png" />
+    <Resource Include="image\scriptmanage\cut.png" LogicalName="image/scriptmanage/cut.png" />
+    <Resource Include="image\scriptmanage\databasereference.png" LogicalName="image/scriptmanage/databasereference.png" />
+    <Resource Include="image\scriptmanage\dataread.png" LogicalName="image/scriptmanage/dataread.png" />
+    <Resource Include="image\scriptmanage\datawrite.png" LogicalName="image/scriptmanage/datawrite.png" />
+    <Resource Include="image\scriptmanage\datetime.png" LogicalName="image/scriptmanage/datetime.png" />
+    <Resource Include="image\scriptmanage\downsearch.png" LogicalName="image/scriptmanage/downsearch.png" />
+    <Resource Include="image\scriptmanage\efficacy.png" LogicalName="image/scriptmanage/efficacy.png" />
+    <Resource Include="image\scriptmanage\fillcolor.png" LogicalName="image/scriptmanage/fillcolor.png" />
+    <Resource Include="image\scriptmanage\flowpipe.png" LogicalName="image/scriptmanage/flowpipe.png" />
+    <Resource Include="image\scriptmanage\font.png" LogicalName="image/scriptmanage/font.png" />
+    <Resource Include="image\scriptmanage\fontsize.png" LogicalName="image/scriptmanage/fontsize.png" />
+    <Resource Include="image\scriptmanage\foreground.png" LogicalName="image/scriptmanage/foreground.png" />
+    <Resource Include="image\scriptmanage\formula.png" LogicalName="image/scriptmanage/formula.png" />
+    <Resource Include="image\scriptmanage\function.png" LogicalName="image/scriptmanage/function.png" />
+    <Resource Include="image\scriptmanage\getreportvalue.png" LogicalName="image/scriptmanage/getreportvalue.png" />
+    <Resource Include="image\scriptmanage\getviewproperty.png" LogicalName="image/scriptmanage/getviewproperty.png" />
+    <Resource Include="image\scriptmanage\increaseindentation.png" LogicalName="image/scriptmanage/increaseindentation.png" />
+    <Resource Include="image\scriptmanage\inputtext.png" LogicalName="image/scriptmanage/inputtext.png" />
+    <Resource Include="image\scriptmanage\isenabled.png" LogicalName="image/scriptmanage/isenabled.png" />
+    <Resource Include="image\scriptmanage\linecolor.png" LogicalName="image/scriptmanage/linecolor.png" />
+    <Resource Include="image\scriptmanage\linewidth.png" LogicalName="image/scriptmanage/linewidth.png" />
+    <Resource Include="image\scriptmanage\move.png" LogicalName="image/scriptmanage/move.png" />
+    <Resource Include="image\scriptmanage\mysql.png" LogicalName="image/scriptmanage/mysql.png" />
+    <Resource Include="image\scriptmanage\opacity.png" LogicalName="image/scriptmanage/opacity.png" />
+    <Resource Include="image\scriptmanage\open.png" LogicalName="image/scriptmanage/open.png" />
+    <Resource Include="image\scriptmanage\paste.png" LogicalName="image/scriptmanage/paste.png" />
+    <Resource Include="image\scriptmanage\reduceindentation.png" LogicalName="image/scriptmanage/reduceindentation.png" />
+    <Resource Include="image\scriptmanage\refreshreport.png" LogicalName="image/scriptmanage/refreshreport.png" />
+    <Resource Include="image\scriptmanage\relativepath.png" LogicalName="image/scriptmanage/relativepath.png" />
+    <Resource Include="image\scriptmanage\restore.png" LogicalName="image/scriptmanage/restore.png" />
+    <Resource Include="image\scriptmanage\revoke.png" LogicalName="image/scriptmanage/revoke.png" />
+    <Resource Include="image\scriptmanage\save.png" LogicalName="image/scriptmanage/save.png" />
+    <Resource Include="image\scriptmanage\search.png" LogicalName="image/scriptmanage/search.png" />
+    <Resource Include="image\scriptmanage\selectcolumn.png" LogicalName="image/scriptmanage/selectcolumn.png" />
+    <Resource Include="image\scriptmanage\selectreportname.png" LogicalName="image/scriptmanage/selectreportname.png" />
+    <Resource Include="image\scriptmanage\selectreportvalue.png" LogicalName="image/scriptmanage/selectreportvalue.png" />
+    <Resource Include="image\scriptmanage\selectrow.png" LogicalName="image/scriptmanage/selectrow.png" />
+    <Resource Include="image\scriptmanage\setviewproperty.png" LogicalName="image/scriptmanage/setviewproperty.png" />
+    <Resource Include="image\scriptmanage\solidline.png" LogicalName="image/scriptmanage/solidline.png" />
+    <Resource Include="image\scriptmanage\sqlite.png" LogicalName="image/scriptmanage/sqlite.png" />
+    <Resource Include="image\scriptmanage\tank.png" LogicalName="image/scriptmanage/tank.png" />
+    <Resource Include="image\scriptmanage\text.png" LogicalName="image/scriptmanage/text.png" />
+    <Resource Include="image\scriptmanage\textdecorations.png" LogicalName="image/scriptmanage/textdecorations.png" />
+    <Resource Include="image\scriptmanage\transparency.png" LogicalName="image/scriptmanage/transparency.png" />
+    <Resource Include="image\scriptmanage\uncomment.png" LogicalName="image/scriptmanage/uncomment.png" />
+    <Resource Include="image\scriptmanage\upsearch.png" LogicalName="image/scriptmanage/upsearch.png" />
+    <Resource Include="image\scriptmanage\variablereference.png" LogicalName="image/scriptmanage/variablereference.png" />
+    <Resource Include="image\scriptmanage\viewaction.png" LogicalName="image/scriptmanage/viewaction.png" />
+    <Resource Include="image\showprojectpictures.png" LogicalName="image/showprojectpictures.png" />
+    <Resource Include="image\syc_ico.ico" LogicalName="image/syc_ico.ico" />
+    <Resource Include="image\syc_ico.png" LogicalName="image/syc_ico.png" />
+    <Resource Include="image\tabmodule\delete.png" LogicalName="image/tabmodule/delete.png" />
+    <Resource Include="image\tabmodule\listimage.png" LogicalName="image/tabmodule/listimage.png" />
+    <Resource Include="image\tabmodule\write.png" LogicalName="image/tabmodule/write.png" />
+    <Resource Include="image\tdtoolmenu\compose.png" LogicalName="image/tdtoolmenu/compose.png" />
+    <Resource Include="image\tdtoolmenu\concealmentdown.png" LogicalName="image/tdtoolmenu/concealmentdown.png" />
+    <Resource Include="image\tdtoolmenu\concealmentright.png" LogicalName="image/tdtoolmenu/concealmentright.png" />
+    <Resource Include="image\tdtoolmenu\concealmentup.png" LogicalName="image/tdtoolmenu/concealmentup.png" />
+    <Resource Include="image\tdtoolmenu\file.png" LogicalName="image/tdtoolmenu/file.png" />
+    <Resource Include="image\tdtoolmenu\group.png" LogicalName="image/tdtoolmenu/group.png" />
+    <Resource Include="image\tdtoolmenu\groupitem.png" LogicalName="image/tdtoolmenu/groupitem.png" />
+    <Resource Include="image\tdtoolmenu\observer.png" LogicalName="image/tdtoolmenu/observer.png" />
+    <Resource Include="image\tdtoolmenu\open.png" LogicalName="image/tdtoolmenu/open.png" />
+    <Resource Include="image\tdtoolmenu\position.png" LogicalName="image/tdtoolmenu/position.png" />
+    <Resource Include="image\tdtoolmenu\rotate.png" LogicalName="image/tdtoolmenu/rotate.png" />
+    <Resource Include="image\tdtoolmenu\save.png" LogicalName="image/tdtoolmenu/save.png" />
+    <Resource Include="image\tdtoolmenu\saveas.png" LogicalName="image/tdtoolmenu/saveas.png" />
+    <Resource Include="image\tdtoolmenu\size.png" LogicalName="image/tdtoolmenu/size.png" />
+    <Resource Include="image\tdtoolmenu\split.png" LogicalName="image/tdtoolmenu/split.png" />
+    <Resource Include="image\timerpicker.png" LogicalName="image/timerpicker.png" />
+    <Resource Include="image\toolmenu\alignbottom.png" LogicalName="image/toolmenu/alignbottom.png" />
+    <Resource Include="image\toolmenu\aligntop.png" LogicalName="image/toolmenu/aligntop.png" />
+    <Resource Include="image\toolmenu\backupdatabase.png" LogicalName="image/toolmenu/backupdatabase.png" />
+    <Resource Include="image\toolmenu\bottom.png" LogicalName="image/toolmenu/bottom.png" />
+    <Resource Include="image\toolmenu\combination.png" LogicalName="image/toolmenu/combination.png" />
+    <Resource Include="image\toolmenu\copy.png" LogicalName="image/toolmenu/copy.png" />
+    <Resource Include="image\toolmenu\dissolvinggroup.png" LogicalName="image/toolmenu/dissolvinggroup.png" />
+    <Resource Include="image\toolmenu\function.png" LogicalName="image/toolmenu/function.png" />
+    <Resource Include="image\toolmenu\history.png" LogicalName="image/toolmenu/history.png" />
+    <Resource Include="image\toolmenu\horizontaldistribution.png" LogicalName="image/toolmenu/horizontaldistribution.png" />
+    <Resource Include="image\toolmenu\horizontally.png" LogicalName="image/toolmenu/horizontally.png" />
+    <Resource Include="image\toolmenu\justified.png" LogicalName="image/toolmenu/justified.png" />
+    <Resource Include="image\toolmenu\leftalignment.png" LogicalName="image/toolmenu/leftalignment.png" />
+    <Resource Include="image\toolmenu\menu_debug-2x.png" LogicalName="image/toolmenu/menu_debug@2x.png" />
+    <Resource Include="image\toolmenu\menu_debug.png" LogicalName="image/toolmenu/menu_debug.png" />
+    <Resource Include="image\toolmenu\newlybuild.png" LogicalName="image/toolmenu/newlybuild.png" />
+    <Resource Include="image\toolmenu\open.png" LogicalName="image/toolmenu/open.png" />
+    <Resource Include="image\toolmenu\paste.png" LogicalName="image/toolmenu/paste.png" />
+    <Resource Include="image\toolmenu\plugin.png" LogicalName="image/toolmenu/plugin.png" />
+    <Resource Include="image\toolmenu\preservation.png" LogicalName="image/toolmenu/preservation.png" />
+    <Resource Include="image\toolmenu\public.png" LogicalName="image/toolmenu/public.png" />
+    <Resource Include="image\toolmenu\recovery.png" LogicalName="image/toolmenu/recovery.png" />
+    <Resource Include="image\toolmenu\replace.png" LogicalName="image/toolmenu/replace.png" />
+    <Resource Include="image\toolmenu\restoredatabase.png" LogicalName="image/toolmenu/restoredatabase.png" />
+    <Resource Include="image\toolmenu\revoke.png" LogicalName="image/toolmenu/revoke.png" />
+    <Resource Include="image\toolmenu\rightalignment.png" LogicalName="image/toolmenu/rightalignment.png" />
+    <Resource Include="image\toolmenu\shear.png" LogicalName="image/toolmenu/shear.png" />
+    <Resource Include="image\toolmenu\stopit.png" LogicalName="image/toolmenu/stopit.png" />
+    <Resource Include="image\toolmenu\topfloor.png" LogicalName="image/toolmenu/topfloor.png" />
+    <Resource Include="image\toolmenu\unalignbottom.png" LogicalName="image/toolmenu/unalignbottom.png" />
+    <Resource Include="image\toolmenu\unaligntop.png" LogicalName="image/toolmenu/unaligntop.png" />
+    <Resource Include="image\toolmenu\unbottom.png" LogicalName="image/toolmenu/unbottom.png" />
+    <Resource Include="image\toolmenu\unhorizontaldistribution.png" LogicalName="image/toolmenu/unhorizontaldistribution.png" />
+    <Resource Include="image\toolmenu\unhorizontally.png" LogicalName="image/toolmenu/unhorizontally.png" />
+    <Resource Include="image\toolmenu\unjustified.png" LogicalName="image/toolmenu/unjustified.png" />
+    <Resource Include="image\toolmenu\unleftalignment.png" LogicalName="image/toolmenu/unleftalignment.png" />
+    <Resource Include="image\toolmenu\unrightalignment.png" LogicalName="image/toolmenu/unrightalignment.png" />
+    <Resource Include="image\toolmenu\untopfloor.png" LogicalName="image/toolmenu/untopfloor.png" />
+    <Resource Include="image\toolmenu\unupanddownalignment.png" LogicalName="image/toolmenu/unupanddownalignment.png" />
+    <Resource Include="image\toolmenu\unverticalcenter.png" LogicalName="image/toolmenu/unverticalcenter.png" />
+    <Resource Include="image\toolmenu\unverticaldistribution.png" LogicalName="image/toolmenu/unverticaldistribution.png" />
+    <Resource Include="image\toolmenu\upanddownalignment.png" LogicalName="image/toolmenu/upanddownalignment.png" />
+    <Resource Include="image\toolmenu\verticalcenter.png" LogicalName="image/toolmenu/verticalcenter.png" />
+    <Resource Include="image\toolmenu\verticaldistribution.png" LogicalName="image/toolmenu/verticaldistribution.png" />
+    <Resource Include="image\warning.png" LogicalName="image/warning.png" />
+    <Resource Include="image\windowimage\bmaximization.png" LogicalName="image/windowimage/bmaximization.png" />
+    <Resource Include="image\windowimage\bminimization.png" LogicalName="image/windowimage/bminimization.png" />
+    <Resource Include="image\windowimage\bnarrow.png" LogicalName="image/windowimage/bnarrow.png" />
+    <Resource Include="image\windowimage\bwindowclose.png" LogicalName="image/windowimage/bwindowclose.png" />
+    <Resource Include="image\windowimage\close.png" LogicalName="image/windowimage/close.png" />
+    <Resource Include="image\windowimage\maximization.png" LogicalName="image/windowimage/maximization.png" />
+    <Resource Include="image\windowimage\maximumrecovery.png" LogicalName="image/windowimage/maximumrecovery.png" />
+    <Resource Include="image\windowimage\minimize.png" LogicalName="image/windowimage/minimize.png" />
+    <Resource Include="image\windowimage\windowclose.png" LogicalName="image/windowimage/windowclose.png" />
+    <Resource Include="resources\sourcehansanscnbold.ttf" LogicalName="resources/sourcehansanscnbold.ttf" />
+    <Resource Include="resources\sourcehansanscnnormal.ttf" LogicalName="resources/sourcehansanscnnormal.ttf" />
+    <Resource Include="syc_ico.ico" LogicalName="syc_ico.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="CefSharp.Wpf" Version="81.3.100" />
+    <Reference Include="Stylet">
+      <HintPath>..\third_party\Stylet.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core" />
+    <Reference Include="System.IdentityModel" />
+    <Reference Include="NPOI.OpenXml4Net" />
+    <Reference Include="PresentationFramework.Aero" />
+    <Reference Include="unvell.ReoGrid" />
+    <Reference Include="SYCDateAndTimePicker">
+      <HintPath>..\SYCDateAndTimePicker\bin\Release\net452\SYCDateAndTimePicker.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Remoting" />
+    <Reference Include="Prism">
+      <HintPath>..\third_party\Prism.dll</HintPath>
+    </Reference>
+    <Reference Include="SIOTExplorer.NodeDb">
+      <HintPath>..\SIOTExplorer.NodeDb\bin\Release\net452\SIOTExplorer.NodeDb.dll</HintPath>
+    </Reference>
+    <Reference Include="SIOTExplorer.BaseDb">
+      <HintPath>..\SIOTExplorer.BaseDb\bin\Release\net452\SIOTExplorer.BaseDb.dll</HintPath>
+    </Reference>
+    <Reference Include="SIOTGatewayAPI">
+      <HintPath>..\SIOTGatewayAPI\bin\Release\net452\SIOTGatewayAPI.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework">
+      <HintPath>..\third_party\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.PluginsManager">
+      <HintPath>..\SYC.PluginsManager\bin\Release\net452\SYC.PluginsManager.dll</HintPath>
+    </Reference>
+    <Reference Include="ProtocalManagement">
+      <HintPath>..\ProtocalManagement\bin\Release\net452\ProtocalManagement.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI">
+      <HintPath>..\third_party\NPOI.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.Common">
+      <HintPath>..\SYC.Common\bin\Release\net452\SYC.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.DataSetModel">
+      <HintPath>..\SYC.DataSetModel\bin\Release\net452\SYC.DataSetModel.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.Tool.Model.Chart">
+      <HintPath>..\SYC.Tool.Model.Chart\bin\Release\net452\SYC.Tool.Model.Chart.dll</HintPath>
+    </Reference>
+    <Reference Include="ICSharpCode.SharpZipLib" />
+    <Reference Include="SIOTExplorer.ScmsDb">
+      <HintPath>..\SIOTExplorer.ScmsDb\bin\Release\net452\SIOTExplorer.ScmsDb.dll</HintPath>
+    </Reference>
+    <Reference Include="SYCCustomControl">
+      <HintPath>..\SYCCustomControl\bin\Release\net452\SYCCustomControl.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Transactions" />
+    <Reference Include="NPOI.OOXML">
+      <HintPath>..\third_party\NPOI.OOXML.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\third_party\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.SelfAdaption">
+      <HintPath>..\SYC.SelfAdaption\bin\Release\net452\SYC.SelfAdaption.dll</HintPath>
+    </Reference>
+    <Reference Include="LanguageHelper">
+      <HintPath>..\LanguageHelper\bin\Release\net452\LanguageHelper.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.AuthManager">
+      <HintPath>..\SYC.AuthManager\bin\Release\net452\SYC.AuthManager.dll</HintPath>
+    </Reference>
+    <Reference Include="SCMSExplorerData">
+      <HintPath>..\SCMSExplorerData\bin\Release\net452\SCMSExplorerData.dll</HintPath>
+    </Reference>
+    <Reference Include="Chart.Pie">
+      <HintPath>..\Chart.Pie\bin\Release\net452\Chart.Pie.dll</HintPath>
+    </Reference>
+    <Reference Include="Chart.Dashboard">
+      <HintPath>..\Chart.Dashboard\bin\Release\net452\Chart.Dashboard.dll</HintPath>
+    </Reference>
+    <Reference Include="Chart.Line">
+      <HintPath>..\Chart.Line\bin\Release\net452\Chart.Line.dll</HintPath>
+    </Reference>
+    <Reference Include="Chart.Bar">
+      <HintPath>..\Chart.Bar\bin\Release\net452\Chart.Bar.dll</HintPath>
+    </Reference>
+    <Reference Include="Chart.LineBar">
+      <HintPath>..\Chart.LineBar\bin\Release\net452\Chart.LineBar.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.SCMS.AttributeInfo">
+      <HintPath>..\SYC.SCMS.AttributeInfo\bin\Release\net452\SYC.SCMS.AttributeInfo.dll</HintPath>
+    </Reference>
+    <Reference Include="SIOTDriverSdk">
+      <HintPath>..\SIOTDriverSdk\bin\Release\net452\SIOTDriverSdk.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.DBConnectionHelper">
+      <HintPath>..\SYC.DBConnectionHelper\bin\Release\net452\SYC.DBConnectionHelper.dll</HintPath>
+    </Reference>
+    <Reference Include="ICSharpCode.AvalonEdit">
+      <HintPath>..\third_party\ICSharpCode.AvalonEdit.dll</HintPath>
+    </Reference>
+    <Reference Include="SYCUserControl">
+      <HintPath>..\SYCUserControl\bin\Release\net452\SYCUserControl.dll</HintPath>
+    </Reference>
+    <Reference Include="zxing">
+      <HintPath>..\third_party\zxing.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="Script">
+      <HintPath>..\Script\bin\Release\net452\Script.dll</HintPath>
+    </Reference>
+    <Reference Include="ProductFlow">
+      <HintPath>..\ProductFlow\bin\Release\net452\ProductFlow.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.Tool.Model">
+      <HintPath>..\SYC.Tool.Model\bin\Release\net452\SYC.Tool.Model.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.HMIControlProperty">
+      <HintPath>..\SYC.HMIControlProperty\bin\Release\net452\SYC.HMIControlProperty.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.PopUpControls">
+      <HintPath>..\SYC.PopUpControls\bin\Release\net452\SYC.PopUpControls.dll</HintPath>
+    </Reference>
+    <Reference Include="Chart">
+      <HintPath>..\Chart\bin\Release\net452\Chart.dll</HintPath>
+    </Reference>
+    <Reference Include="Xceed.Wpf.Toolkit">
+      <HintPath>..\third_party\Xceed.Wpf.Toolkit.dll</HintPath>
+    </Reference>
+    <Reference Include="MQTTnet.Extensions.ManagedClient">
+      <HintPath>..\third_party\MQTTnet.Extensions.ManagedClient.dll</HintPath>
+    </Reference>
+    <Reference Include="MQTTnet">
+      <HintPath>..\third_party\MQTTnet.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.Authorization">
+      <HintPath>..\third_party\SYC.Authorization.dll</HintPath>
+    </Reference>
+    <Reference Include="Opc.Ua.Client">
+      <HintPath>..\third_party\Opc.Ua.Client.dll</HintPath>
+    </Reference>
+    <Reference Include="Opc.Ua.Core">
+      <HintPath>..\third_party\Opc.Ua.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.CustomMessageBox">
+      <HintPath>..\SYC.CustomMessageBox\bin\Release\net452\SYC.CustomMessageBox.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.LogToFile">
+      <HintPath>..\SYC.LogToFile\bin\Release\net452\SYC.LogToFile.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Unity">
+      <HintPath>..\third_party\Microsoft.Practices.Unity.dll</HintPath>
+    </Reference>
+    <Reference Include="Prism.Wpf">
+      <HintPath>..\third_party\Prism.Wpf.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.ProgressBar">
+      <HintPath>..\SYC.ProgressBar\bin\Release\net452\SYC.ProgressBar.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="SYC.MYSQl">
+      <HintPath>..\SYC.MYSQl\bin\Release\net452\SYC.MYSQl.dll</HintPath>
+    </Reference>
+    <Reference Include="Chart.Pip">
+      <HintPath>..\Chart.Pip\bin\Release\net452\Chart.Pip.dll</HintPath>
+    </Reference>
+    <Reference Include="WpfAnimatedGif">
+      <HintPath>..\third_party\WpfAnimatedGif.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions">
+      <HintPath>..\third_party\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.DataSetHelper">
+      <HintPath>..\SYC.DataSetHelper\bin\Release\net452\SYC.DataSetHelper.dll</HintPath>
+    </Reference>
+    <Reference Include="Quartz">
+      <HintPath>..\third_party\Quartz.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.DataService">
+      <HintPath>..\SYC.DataService\bin\Release\net452\SYC.DataService.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.IOService">
+      <HintPath>..\SYC.IOService\bin\Release\net452\SYC.IOService.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.ExcelHelper">
+      <HintPath>..\SYC.ExcelHelper\bin\Release\net452\SYC.ExcelHelper.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ObjectModel" />
+  </ItemGroup>
+</Project>

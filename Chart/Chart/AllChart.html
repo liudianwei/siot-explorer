@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>SIOT AllChart</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #181818; color: #e6e6e6; font-family: "Microsoft YaHei", sans-serif; overflow: hidden; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 8px; padding: 8px; width: 100%; height: 100%; box-sizing: border-box; }
+  .card { background: #252526; border: 1px solid #3c3c3c; display: flex; flex-direction: column; padding: 6px; box-sizing: border-box; }
+  .ctitle { font-size: 12px; color: #dcdcaa; margin-bottom: 4px; }
+  canvas { flex: 1; width: 100%; height: 100%; display: block; }
+</style>
+</head>
+<body>
+<div class="grid">
+  <div class="card"><div class="ctitle" id="tt_LineChart">LineChart</div><canvas id="cv_LineChart"></canvas></div>
+  <div class="card"><div class="ctitle" id="tt_BarChart">BarChart</div><canvas id="cv_BarChart"></canvas></div>
+  <div class="card"><div class="ctitle" id="tt_LineBarChart">LineBarChart</div><canvas id="cv_LineBarChart"></canvas></div>
+  <div class="card"><div class="ctitle" id="tt_PieChart">PieChart</div><canvas id="cv_PieChart"></canvas></div>
+</div>
+<script>
+window.__state = {};
+var colors = ['#4fc3f7', '#81c784', '#ffb74d', '#e57373'];
+
+function drawCard(kind, item) {
+  var canvas = document.getElementById('cv_' + kind);
+  if (!canvas || !item) return;
+  var rect = canvas.getBoundingClientRect();
+  canvas.width = Math.max(240, Math.floor(rect.width));
+  canvas.height = Math.max(150, Math.floor(rect.height));
+  var ctx = canvas.getContext('2d');
+  var w = canvas.width, h = canvas.height;
+  ctx.fillStyle = '#252526';
+  ctx.fillRect(0, 0, w, h);
+
+  var xData = item.XData || [];
+  var seriesList = item.YDataCollection || [];
+  var tt = document.getElementById('tt_' + kind);
+  if (tt && item.name) tt.textContent = kind + ' - ' + item.name;
+
+  if (kind === 'PieChart') {
+    var cx = w / 2, cy = h / 2 + 4, rad = Math.min(w, h) * 0.34;
+    var items = [];
+    for (var s = 0; s < seriesList.length; s++) {
+      var arr = seriesList[s].YData || [];
+      var lastVal = arr.length ? Number(arr[arr.length - 1]) : 0;
+      items.push({ name: seriesList[s].name || ('S' + s), val: Math.max(0.01, isNaN(lastVal) ? 0 : lastVal) });
+    }
+    var total = items.reduce(function(a, b) { return a + b.val; }, 0) || 1;
+    var ang = -Math.PI / 2;
+    ctx.font = '11px Microsoft YaHei, sans-serif';
+    for (var pi = 0; pi < items.length; pi++) {
+      var slice = (items[pi].val / total) * Math.PI * 2;
+      ctx.fillStyle = colors[pi % colors.length];
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, rad, ang, ang + slice); ctx.closePath(); ctx.fill();
+      var mid = ang + slice / 2;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(items[pi].name + ': ' + items[pi].val, cx + Math.cos(mid) * (rad * 0.62) - 18, cy + Math.sin(mid) * (rad * 0.62));
+      ang += slice;
+    }
+    return;
+  }
+
+  var padL = 44, padR = 18, padT = 22, padB = 26;
+  var pw = Math.max(40, w - padL - padR), ph = Math.max(40, h - padT - padB);
+  var allVals = [];
+  for (var si = 0; si < seriesList.length; si++) {
+    var yd = seriesList[si].YData || [];
+    for (var vi = 0; vi < yd.length; vi++) { var n = Number(yd[vi]); if (!isNaN(n)) allVals.push(n); }
+  }
+  var minY = 0, maxY = allVals.length ? Math.ceil(Math.max.apply(null, allVals) * 1.15) : 100;
+  if (maxY <= 0) maxY = 100;
+
+  ctx.strokeStyle = '#383838'; ctx.fillStyle = '#b0b0b0'; ctx.font = '10px Microsoft YaHei, sans-serif';
+  for (var gy = 0; gy <= 3; gy++) {
+    var yy = padT + (ph * gy / 3);
+    ctx.beginPath(); ctx.moveTo(padL, yy); ctx.lineTo(padL + pw, yy); ctx.stroke();
+    ctx.fillText((maxY * (3 - gy) / 3).toFixed(0), 4, yy + 3);
+  }
+  ctx.strokeStyle = '#888';
+  ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + ph); ctx.lineTo(padL + pw, padT + ph); ctx.stroke();
+
+  var xCnt = Math.max(xData.length, 1);
+  var slotW = pw / xCnt;
+  for (var xi = 0; xi < xData.length; xi++) {
+    var lbl = String(xData[xi]).replace(/^\d{4}-\d{2}-\d{2}\s+/, '');
+    var lx = (kind === 'LineChart') ? (padL + (xCnt > 1 ? (pw * xi / (xCnt - 1)) : pw / 2) - 16) : (padL + xi * slotW + 2);
+    ctx.fillText(lbl, Math.max(padL, lx), padT + ph + 14);
+  }
+
+  for (var s2 = 0; s2 < seriesList.length; s2++) {
+    var ser = seriesList[s2];
+    var yArr = ser.YData || [];
+    var col = colors[s2 % colors.length];
+    var isLine = (kind === 'LineChart') || (kind === 'LineBarChart' && s2 === seriesList.length - 1);
+    if (isLine) {
+      ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (var i = 0; i < yArr.length; i++) {
+        var px = (kind === 'LineChart') ? (padL + (yArr.length > 1 ? (pw * i / (yArr.length - 1)) : pw / 2)) : (padL + i * slotW + slotW / 2);
+        var py = padT + ph - (Number(yArr[i]) / maxY) * ph;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      for (var j = 0; j < yArr.length; j++) {
+        var px2 = (kind === 'LineChart') ? (padL + (yArr.length > 1 ? (pw * j / (yArr.length - 1)) : pw / 2)) : (padL + j * slotW + slotW / 2);
+        var py2 = padT + ph - (Number(yArr[j]) / maxY) * ph;
+        ctx.beginPath(); ctx.arc(px2, py2, 3, 0, Math.PI * 2); ctx.fill();
+        ctx.fillText(String(yArr[j]), px2 + 3, py2 - 4);
+      }
+    } else {
+      var barSeries = (kind === 'LineBarChart') ? Math.max(1, seriesList.length - 1) : Math.max(1, seriesList.length);
+      var bw = Math.max(4, (slotW * 0.7) / barSeries);
+      ctx.fillStyle = col;
+      for (var i2 = 0; i2 < yArr.length; i2++) {
+        var bh = (Number(yArr[i2]) / maxY) * ph;
+        var bx = padL + i2 * slotW + slotW * 0.15 + s2 * bw;
+        ctx.fillRect(bx, padT + ph - bh, bw - 1, bh);
+      }
+    }
+    ctx.fillRect(padL + s2 * 70, 4, 8, 8);
+    ctx.fillText(String(ser.name || ''), padL + s2 * 70 + 11, 12);
+  }
+}
+
+function testall(jsonStr) {}
+function auth(jsonStr) {}
+
+function changeallchart(jsonStr) {
+  try {
+    var payload = (typeof jsonStr === 'string') ? JSON.parse(jsonStr) : jsonStr;
+    var kinds = ['LineChart', 'BarChart', 'LineBarChart', 'PieChart'];
+    for (var i = 0; i < kinds.length; i++) {
+      var k = kinds[i];
+      if (payload[k] && payload[k].length > 0) {
+        window.__state[k] = payload[k][0];
+        drawCard(k, payload[k][0]);
+      }
+    }
+  } catch (e) {}
+}
+
+window.addEventListener('resize', function() {
+  for (var k in window.__state) { drawCard(k, window.__state[k]); }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,286 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="SYCDateAndTimePicker.SYCCalendar" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local="clr-namespace:SYCDateAndTimePicker">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <Style x:Key="NoThisMonthStyle" TargetType="{x:Type RadioButton}">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Background" Value="#00FFFFFF" />
+        <Setter Property="BorderBrush" Value="#00FFFFFF" />
+        <Setter Property="Foreground" Value="#999999" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="Margin" Value="1 2" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type RadioButton}">
+              <Border Name="border" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" CornerRadius="4" Margin="{TemplateBinding FrameworkElement.Margin}" Padding="{TemplateBinding Control.Padding}">
+                <Grid Name="templateRoot" SnapsToDevicePixels="True">
+                  <ContentPresenter Name="contentPresenter" Grid.Column="1" Focusable="False" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" Margin="0" />
+                </Grid>
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter TargetName="border" Property="Border.Background" Value="#801647c6" />
+                  <Setter TargetName="border" Property="Border.BorderBrush" Value="#801647c6" />
+                  <Setter Property="Foreground" Value="#ffffff" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                  <Setter Property="UIElement.Opacity" Value="0.3" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter Property="UIElement.Opacity" Value="0.9" />
+                </Trigger>
+                <Trigger Property="ToggleButton.IsChecked" Value="true">
+                  <Setter Property="Background" Value="#1647c6" />
+                  <Setter Property="BorderBrush" Value="#1647c6" />
+                  <Setter Property="Foreground" Value="#ffffff" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="ThisMonthStyle" TargetType="{x:Type RadioButton}">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Background" Value="#00FFFFFF" />
+        <Setter Property="BorderBrush" Value="#00FFFFFF" />
+        <Setter Property="Foreground" Value="#333333" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="Margin" Value="1 2" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type RadioButton}">
+              <Border Name="border" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" CornerRadius="4" Margin="{TemplateBinding FrameworkElement.Margin}" Padding="{TemplateBinding Control.Padding}">
+                <Grid Name="templateRoot" SnapsToDevicePixels="True">
+                  <ContentPresenter Name="contentPresenter" Grid.Column="1" Focusable="False" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" />
+                </Grid>
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter TargetName="border" Property="Border.Background" Value="#801647c6" />
+                  <Setter TargetName="border" Property="Border.BorderBrush" Value="#801647c6" />
+                  <Setter Property="Foreground" Value="#ffffff" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                  <Setter Property="UIElement.Opacity" Value="0.3" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter Property="UIElement.Opacity" Value="0.9" />
+                </Trigger>
+                <Trigger Property="ToggleButton.IsChecked" Value="true">
+                  <Setter Property="Background" Value="#1647c6" />
+                  <Setter Property="BorderBrush" Value="#1647c6" />
+                  <Setter Property="Foreground" Value="#ffffff" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="TodayStyle" TargetType="{x:Type RadioButton}">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Background" Value="#00FFFFFF" />
+        <Setter Property="BorderBrush" Value="#1647c6" />
+        <Setter Property="Foreground" Value="#1647c6" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="Margin" Value="1 2" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type RadioButton}">
+              <Border Name="border" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" CornerRadius="4" Margin="{TemplateBinding FrameworkElement.Margin}" Padding="{TemplateBinding Control.Padding}">
+                <Grid Name="templateRoot" SnapsToDevicePixels="True">
+                  <ContentPresenter Name="contentPresenter" Grid.Column="1" Focusable="False" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" />
+                </Grid>
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter TargetName="border" Property="Border.Background" Value="#801647c6" />
+                  <Setter TargetName="border" Property="Border.BorderBrush" Value="#801647c6" />
+                  <Setter Property="Foreground" Value="#ffffff" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                  <Setter Property="UIElement.Opacity" Value="0.3" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter Property="UIElement.Opacity" Value="0.9" />
+                </Trigger>
+                <Trigger Property="ToggleButton.IsChecked" Value="true">
+                  <Setter Property="Background" Value="#1647c6" />
+                  <Setter Property="BorderBrush" Value="#1647c6" />
+                  <Setter Property="Foreground" Value="#ffffff" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="Empty_Button" TargetType="{x:Type Button}">
+        <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+        <Setter Property="FrameworkElement.Tag" Value="0" />
+        <Setter Property="UIElement.Opacity" Value="1" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Name="border" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Background="{TemplateBinding Control.Background}" SnapsToDevicePixels="True" CornerRadius="{Binding Path=Tag, RelativeSource={RelativeSource TemplatedParent}}">
+                <ContentPresenter Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" Margin="{TemplateBinding Control.Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" />
+              </Border>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="EmptyTriggers_Button" TargetType="{x:Type Button}" BasedOn="{StaticResource Empty_Button}">
+        <Style.Triggers>
+          <Trigger Property="UIElement.IsMouseOver" Value="True">
+            <Setter Property="UIElement.Opacity" Value="0.95" />
+          </Trigger>
+          <Trigger Property="IsPressed" Value="True">
+            <Setter Property="UIElement.Opacity" Value="0.9" />
+          </Trigger>
+          <Trigger Property="IsEnabled" Value="False">
+            <Setter Property="UIElement.Opacity" Value="0.4" />
+            <Setter Property="FrameworkElement.Cursor" Value="Arrow" />
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+      <Style x:Key="Transparent_Button" TargetType="{x:Type Button}" BasedOn="{StaticResource EmptyTriggers_Button}">
+        <Setter Property="Background" Value="#00FFFFFF" />
+        <Setter Property="BorderBrush" Value="#00FFFFFF" />
+        <Setter Property="BorderThickness" Value="0" />
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Width="230">
+    <Border Grid.Row="1" Padding="5" Background="#ffffff">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="33" />
+          <RowDefinition Height="auto" />
+          <RowDefinition Height="auto" />
+        </Grid.RowDefinitions>
+        <Border Padding="10 0" Background="#e3e7ec">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="auto" />
+              <ColumnDefinition />
+              <ColumnDefinition Width="auto" />
+            </Grid.ColumnDefinitions>
+            <Button Name="upButton" Style="{StaticResource Transparent_Button}" Click="UpClick">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition />
+                  <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <Path Data="M288.75,232.25 L288.75,240.625 L283,236.625" Fill="#FF333333" Height="8" Width="5" Stretch="Fill" VerticalAlignment="Center" />
+                <Path Grid.Column="1" Data="M288.75,232.25 L288.75,240.625 L283,236.625" Fill="#FF333333" Height="8" Width="5" Stretch="Fill" VerticalAlignment="Center" />
+              </Grid>
+            </Button>
+            <Button Name="button" Grid.Column="1" Style="{StaticResource Transparent_Button}" Margin="10 0" FontSize="14" Foreground="#333333" FontWeight="Bold" Click="TopButton_Click" />
+            <Button Name="downButton" Grid.Column="2" Style="{StaticResource Transparent_Button}" Click="DownClick">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition />
+                  <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <Path Name="path" Data="M282.875,231.875 L282.875,240.375 L288.625,236" Fill="#FF333333" Height="8" Width="5" Stretch="Fill" VerticalAlignment="Center" />
+                <Path Name="path2" Grid.Column="1" Data="M282.875,231.875 L282.875,240.375 L288.625,236" Fill="#FF333333" Height="8" Width="5" Stretch="Fill" VerticalAlignment="Center" />
+              </Grid>
+            </Button>
+          </Grid>
+        </Border>
+        <Border Name="cnWeekGrid" Grid.Row="1" Background="#80e3e7ec" Height="24" Visibility="Visible">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition />
+              <ColumnDefinition />
+              <ColumnDefinition />
+              <ColumnDefinition />
+              <ColumnDefinition />
+              <ColumnDefinition />
+              <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="0" FontSize="14" Foreground="#333333">一</TextBlock>
+            <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="1" FontSize="14" Foreground="#333333">二</TextBlock>
+            <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="2" FontSize="14" Foreground="#333333">三</TextBlock>
+            <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="3" FontSize="14" Foreground="#333333">四</TextBlock>
+            <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="4" FontSize="14" Foreground="#333333">五</TextBlock>
+            <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="5" FontSize="14" Foreground="#333333">六</TextBlock>
+            <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="6" FontSize="14" Foreground="#333333">日</TextBlock>
+          </Grid>
+        </Border>
+        <Border Name="enWeekGrid" Grid.Row="1" Background="#80e3e7ec" Height="24" Visibility="Collapsed">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition />
+              <ColumnDefinition />
+              <ColumnDefinition />
+              <ColumnDefinition />
+              <ColumnDefinition />
+              <ColumnDefinition />
+              <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="0" FontSize="14" Foreground="#333333">Mon</TextBlock>
+            <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="1" FontSize="14" Foreground="#333333">Tue</TextBlock>
+            <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="2" FontSize="14" Foreground="#333333">Wed</TextBlock>
+            <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="3" FontSize="14" Foreground="#333333">Thu</TextBlock>
+            <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="4" FontSize="14" Foreground="#333333">Fri</TextBlock>
+            <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="5" FontSize="14" Foreground="#333333">Sat</TextBlock>
+            <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="6" FontSize="14" Foreground="#333333">Sun</TextBlock>
+          </Grid>
+        </Border>
+        <Grid Name="dayGrid" Row="2" Visibility="Visible">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+        </Grid>
+        <Grid Name="mouthGrid" Row="2" Visibility="Collapsed" Margin="20 10">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition />
+            <ColumnDefinition />
+            <ColumnDefinition />
+          </Grid.ColumnDefinitions>
+          <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition />
+            <RowDefinition />
+          </Grid.RowDefinitions>
+        </Grid>
+        <Grid Name="yearGrid" Row="2" Visibility="Collapsed" Margin="15 10">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition />
+            <ColumnDefinition />
+            <ColumnDefinition />
+          </Grid.ColumnDefinitions>
+          <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition />
+            <RowDefinition />
+          </Grid.RowDefinitions>
+        </Grid>
+      </Grid>
+    </Border>
+  </Grid>
+</UserControl>

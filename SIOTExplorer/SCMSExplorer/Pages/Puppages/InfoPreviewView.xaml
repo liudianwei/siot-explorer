@@ -1,0 +1,97 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="SCMSExplorer.Pages.Puppages.InfoPreviewView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:SCMSExplorer.Pages.Puppages" xmlns:s="https://github.com/canton7/Stylet" WindowStartupLocation="CenterScreen" Style="{StaticResource CommonWindowStyle}" Width="1910" Height="1080" Loaded="{s:Action Window_Loaded}">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <Style x:Key="WindowClose_Button" TargetType="{x:Type Button}">
+        <Setter Property="Width" Value="25" />
+        <Setter Property="Height" Value="25" />
+        <Setter Property="Background" Value="#00FFFFFF" />
+        <Setter Property="BorderBrush" Value="#00FFFFFF" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="HorizontalAlignment" Value="Right" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+        <Setter Property="Margin" Value="0 0 18 0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="UIElement.Opacity" Value="0.7" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Name="border" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Background="{TemplateBinding Control.Background}" SnapsToDevicePixels="True">
+                <Viewbox Stretch="Uniform" VerticalAlignment="Center" HorizontalAlignment="Center">
+                  <Grid>
+                    <Image Name="hh" Source="pack://application:,,,/Image/LogoPreview/Close.png" Height="24" />
+                    <ContentPresenter Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" Margin="{TemplateBinding Control.Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" />
+                  </Grid>
+                </Viewbox>
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter Property="UIElement.Opacity" Value="0.5" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter Property="UIElement.Opacity" Value="1" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="TextBlockStyle1" TargetType="{x:Type TextBlock}">
+        <Setter Property="Foreground" Value="#333333" />
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="Background" Value="#00FFFFFF" />
+        <Setter Property="Margin" Value="20 0 0 0" />
+        <Setter Property="TextBlock.Padding" Value="0" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="TextTrimming" Value="None" />
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Border>
+    <Grid>
+      <ScrollViewer Name="ContentScrollViewer" VerticalScrollBarVisibility="Hidden">
+        <Grid Width="1910" Height="1080" Visibility="{Binding LoginVisibility}" MouseDown="{s:Action Grid_MouseDown}">
+          <Panel.Background>
+            <ImageBrush ImageSource="pack://application:,,,/Image/LogoPreview/MainModel.png" />
+          </Panel.Background>
+          <Border Height="500" Width="800" Margin="20">
+            <UIElement.Effect>
+              <DropShadowEffect ShadowDepth="0" Color="#2d2e2e" BlurRadius="20" Opacity="0.8" />
+            </UIElement.Effect>
+            <Grid Background="#eeeeee" Height="500" Width="800">
+              <Grid.RowDefinitions>
+                <RowDefinition Height="60" />
+                <RowDefinition Height="*" />
+              </Grid.RowDefinitions>
+              <Label Name="label_name" Grid.Row="0" Grid.ColumnSpan="2" Content="关于软件" Background="#386df0" Foreground="#ffffff" FontSize="20" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" />
+              <Button Style="{StaticResource WindowClose_Button}" />
+              <Grid Row="1" Margin="40 40 40 35">
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="*" />
+                  <RowDefinition Height="1" />
+                  <RowDefinition Height="auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="400" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid>
+                  <Image Stretch="None" HorizontalAlignment="Center" VerticalAlignment="Center" Source="{Binding ImageSource}" />
+                </Grid>
+                <TextBlock Grid.Column="1" Style="{DynamicResource TextBlockStyle1}" Text="{Binding InfoText}" />
+                <Border Grid.Row="1" Grid.ColumnSpan="2" BorderBrush="#cccccc" BorderThickness="1" />
+                <TextBlock Grid.Row="2" Text="Powered by SYC" FontSize="16" Foreground="#333333" VerticalAlignment="Center" Margin="20 40 0 0" />
+                <Image Grid.Row="2" Grid.Column="1" Height="30" HorizontalAlignment="Right" Margin="0 35 20 0" Source="pack://application:,,,/Image/LogoPreview/SYCLogo.png" />
+              </Grid>
+            </Grid>
+          </Border>
+        </Grid>
+      </ScrollViewer>
+    </Grid>
+  </Border>
+</Window>

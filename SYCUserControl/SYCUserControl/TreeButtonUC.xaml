@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="SYCUserControl.TreeButtonUC" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local="clr-namespace:SYCUserControl">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <Style x:Key="ButtonStyle1" TargetType="{x:Type Button}">
+        <Setter Property="Background" Value="#ffffff" />
+        <Setter Property="BorderBrush" Value="#cccccc" />
+        <Setter Property="Foreground" Value="#222222" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Padding" Value="10 0 0 0" />
+        <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Name="border" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Background="{TemplateBinding Control.Background}" SnapsToDevicePixels="True">
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition Width="30" />
+                  </Grid.ColumnDefinitions>
+                  <ContentPresenter Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" Margin="{TemplateBinding Control.Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" />
+                  <Viewbox Grid.Column="1" Margin="0 0 10 0">
+                    <Path Name="arrow" Data="M0,0 L12,0 L6,6" Fill="#888888" Margin="4" />
+                  </Viewbox>
+                </Grid>
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter Property="UIElement.Opacity" Value="0.95" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter Property="UIElement.Opacity" Value="0.9" />
+                  <Setter TargetName="arrow" Property="Shape.Fill" Value="#777777" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid>
+    <Button Name="button" Style="{StaticResource ButtonStyle1}" Content="{Binding ShowContent, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type UserControl}}}" Click="Button_Click" />
+    <Popup Name="popup" MaxHeight="500" MaxWidth="500" AllowsTransparency="True" PopupAnimation="Fade" Margin="0" Placement="Bottom" HorizontalOffset="0" StaysOpen="False" MinWidth="{Binding Width, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type UserControl}}}" PlacementTarget="{Binding ElementName=button}">
+      <TreeView Name="treeView" Style="{StaticResource wPicTreeViewStyle}" MinWidth="{Binding Width, ElementName=button}" ItemsSource="{Binding TreeItems, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type UserControl}}}" TreeViewItem.Selected="treeView_Selected">
+        <ItemsControl.ItemTemplate>
+          <HierarchicalDataTemplate ItemsSource="{Binding Children, UpdateSourceTrigger=PropertyChanged}">
+            <TextBlock Text="{Binding Name}" />
+          </HierarchicalDataTemplate>
+        </ItemsControl.ItemTemplate>
+      </TreeView>
+    </Popup>
+  </Grid>
+</UserControl>

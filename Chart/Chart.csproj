@@ -1,0 +1,98 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Chart</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <UseWPF>True</UseWPF>
+    <TargetFramework>net452</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup>
+    <ApplicationConfig Remove="Chart.dll.config" />
+    <ApplicationConfig Include="Chart.dll.config" />
+    <Page Remove="Chart\AllChart.xaml" />
+    <Page Remove="Chart\BarChartUserControl.xaml" />
+    <Page Remove="Chart\DashBoardUserControl.xaml" />
+    <Page Remove="Chart\LineBarChartUserControl.xaml" />
+    <Page Remove="Chart\LineChartUserControl.xaml" />
+    <Page Remove="Chart\PieChartUserControl.xaml" />
+    <Page Remove="Chart\ScatterChartUserControl.xaml" />
+    <Page Remove="Chart\TDUserControl.xaml" />
+    <Page Include="Chart\AllChart.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="allchart.xaml" />
+    <Page Include="Chart\BarChartUserControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="barchartusercontrol.xaml" />
+    <Page Include="Chart\DashBoardUserControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="dashboardusercontrol.xaml" />
+    <Page Include="Chart\LineBarChartUserControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="linebarchartusercontrol.xaml" />
+    <Page Include="Chart\LineChartUserControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="linechartusercontrol.xaml" />
+    <Page Include="Chart\PieChartUserControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="piechartusercontrol.xaml" />
+    <Page Include="Chart\ScatterChartUserControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="scatterchartusercontrol.xaml" />
+    <Page Include="Chart\TDUserControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="tdusercontrol.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="SYC.Tool.Model.Chart">
+      <HintPath>..\SYC.Tool.Model.Chart\bin\Release\net452\SYC.Tool.Model.Chart.dll</HintPath>
+    </Reference>
+    <Reference Include="Chart.Bar">
+      <HintPath>..\Chart.Bar\bin\Release\net452\Chart.Bar.dll</HintPath>
+    </Reference>
+    <Reference Include="Ao.Core">
+      <HintPath>..\third_party\Ao.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Ao.Middleware" />
+    <Reference Include="SYC.Tool.Model">
+      <HintPath>..\SYC.Tool.Model\bin\Release\net452\SYC.Tool.Model.dll</HintPath>
+    </Reference>
+    <Reference Include="Chart.Line">
+      <HintPath>..\Chart.Line\bin\Release\net452\Chart.Line.dll</HintPath>
+    </Reference>
+    <Reference Include="Chart.LineBar">
+      <HintPath>..\Chart.LineBar\bin\Release\net452\Chart.LineBar.dll</HintPath>
+    </Reference>
+    <Reference Include="Chart.Pie">
+      <HintPath>..\Chart.Pie\bin\Release\net452\Chart.Pie.dll</HintPath>
+    </Reference>
+    <Reference Include="HMIChart">
+      <HintPath>..\HMIChart\bin\Release\net452\HMIChart.dll</HintPath>
+    </Reference>
+    <Reference Include="Chart.Pip">
+      <HintPath>..\Chart.Pip\bin\Release\net452\Chart.Pip.dll</HintPath>
+    </Reference>
+    <Reference Include="Chart.Dashboard">
+      <HintPath>..\Chart.Dashboard\bin\Release\net452\Chart.Dashboard.dll</HintPath>
+    </Reference>
+    <PackageReference Include="CefSharp.Wpf" Version="81.3.100" />
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\third_party\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions">
+      <HintPath>..\third_party\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core" />
+    <Reference Include="SCMSExplorerData">
+      <HintPath>..\SCMSExplorerData\bin\Release\net452\SCMSExplorerData.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.LogToFile">
+      <HintPath>..\SYC.LogToFile\bin\Release\net452\SYC.LogToFile.dll</HintPath>
+    </Reference>
+    <Reference Include="StatisticsDataBase">
+      <HintPath>..\StatisticsDataBase\bin\Release\net452\StatisticsDataBase.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.Common">
+      <HintPath>..\SYC.Common\bin\Release\net452\SYC.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.MYSQl">
+      <HintPath>..\SYC.MYSQl\bin\Release\net452\SYC.MYSQl.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.CustomMessageBox">
+      <HintPath>..\SYC.CustomMessageBox\bin\Release\net452\SYC.CustomMessageBox.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="chart\*.html">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+</Project>

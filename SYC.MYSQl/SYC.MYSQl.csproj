@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>SYC.MYSQl</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net452</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup />
+  <ItemGroup>
+    <Reference Include="MySql.Data">
+      <HintPath>..\third_party\MySql.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="SYC.Common">
+      <HintPath>..\SYC.Common\bin\Release\net452\SYC.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.LogToFile">
+      <HintPath>..\SYC.LogToFile\bin\Release\net452\SYC.LogToFile.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

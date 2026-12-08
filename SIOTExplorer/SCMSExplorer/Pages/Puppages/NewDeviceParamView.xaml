@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="SCMSExplorer.Pages.Puppages.NewDeviceParamView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:SCMSExplorer.Pages.Puppages" xmlns:s="https://github.com/canton7/Stylet" xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity" xmlns:protocalmanagement="clr-namespace:ProtocalManagement;assembly=ProtocalManagement" xmlns:sycusercontrol="clr-namespace:SYCUserControl;assembly=SYCUserControl">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <Style x:Key="TextBlockStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="Foreground" Value="#A8A8A8" />
+        <Setter Property="FontSize" Value="14" />
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid>
+    <local:ParamSettingControl Grid.Row="2" />
+  </Grid>
+</UserControl>

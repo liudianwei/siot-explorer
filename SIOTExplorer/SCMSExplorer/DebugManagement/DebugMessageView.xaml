@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="SCMSExplorer.DebugManagement.DebugMessageView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:s="https://github.com/canton7/Stylet" xmlns:local="clr-namespace:SCMSExplorer.DebugManagement" xmlns:uc="clr-namespace:SYCUserControl;assembly=SYCUserControl" IsVisibleChanged="{s:Action VisibleChanged}">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <Style x:Key="DataGrid_TextBlockWithTooltip" TargetType="{x:Type TextBlock}">
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="TextBlock.TextAlignment" Value="Left" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        <Setter Property="FrameworkElement.ToolTip" Value="{Binding Text, RelativeSource={RelativeSource Mode=Self}}" />
+        <Setter Property="Foreground" Value="{Binding Foreground}" />
+        <Setter Property="TextBlock.Padding" Value="10 0 10 0" />
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="auto" />
+      <RowDefinition />
+    </Grid.RowDefinitions>
+    <Grid Margin="0,15">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+        <CheckBox Style="{StaticResource CheckBoxStyle}" Width="auto" Margin="0,0,0,0" Content="只显示异常信息" IsChecked="{Binding OnlyShowErrorMessages}" />
+        <CheckBox Style="{StaticResource CheckBoxStyle}" Width="auto" Margin="20,0,10,0" Content="自动滚屏" IsChecked="{Binding IsAutoRefresh}" />
+        <Button Content="清空列表" Style="{StaticResource CommonButton2}" Padding="20,0" Margin="10,0" Height="26" VerticalAlignment="Center" BorderThickness="0" Background="#EC9830" Foreground="{StaticResource ItemDefaultForeground}" Command="{s:Action ClearClicked}" />
+        <Button Content="保存报文" Style="{StaticResource CommonButton2}" Padding="20,0" Height="26" VerticalAlignment="Center" BorderThickness="0" Background="#287DCB" Foreground="{StaticResource ItemDefaultForeground}" Command="{s:Action ExportClicked}" />
+      </StackPanel>
+      <TextBlock Style="{StaticResource PopupTextBlock_Right}" VerticalAlignment="Bottom" HorizontalAlignment="Right" Text="{Binding DataItems.Count, StringFormat=总条数：{0}}" />
+    </Grid>
+    <DataGrid Name="dataGrid" AutoGenerateColumns="False" AlternationCount="1" Grid.Row="1" Loaded="{s:Action DataGridLoaded}" ItemsSource="{Binding DataItems, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" SelectedItem="{Binding SeletedItem}">
+      <FrameworkElement.Style>
+        <Style BasedOn="{StaticResource CommonDataGrid}" TargetType="{x:Type DataGrid}">
+          <Setter Property="Background" Value="#2A2A2A" />
+          <Setter Property="BorderBrush" Value="#404040" />
+          <Setter Property="DataGrid.MinColumnWidth" Value="50" />
+          <Setter Property="FontSize" Value="14" />
+          <Setter Property="BorderThickness" Value="1" />
+          <Setter Property="DataGrid.RowHeight" Value="36" />
+          <Setter Property="DataGrid.ColumnHeaderStyle">
+            <Setter.Value>
+              <Style BasedOn="{StaticResource DataGrid_SmallColumnHeaderStyle}" TargetType="{x:Type DataGridColumnHeader}">
+                <Setter Property="HorizontalContentAlignment" Value="Left" />
+              </Style>
+            </Setter.Value>
+          </Setter>
+          <Setter Property="DataGrid.RowStyle">
+            <Setter.Value>
+              <Style TargetType="{x:Type DataGridRow}">
+                <Setter Property="Background" Value="#2A2A2A" />
+              </Style>
+            </Setter.Value>
+          </Setter>
+          <Setter Property="DataGrid.CellStyle">
+            <Setter.Value>
+              <Style BasedOn="{StaticResource CommonDataGrid_CellStyle}" TargetType="{x:Type DataGridCell}">
+                <Setter Property="BorderThickness" Value="0" />
+              </Style>
+            </Setter.Value>
+          </Setter>
+          <Setter Property="Margin" Value="0" />
+        </Style>
+      </FrameworkElement.Style>
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="时间" Width="auto" MinWidth="180" IsReadOnly="True" ElementStyle="{StaticResource DataGrid_TextBlockWithTooltip}" EditingElementStyle="{StaticResource DataGrid_TextBox}" Binding="{Binding stringTime, UpdateSourceTrigger=PropertyChanged}" />
+        <DataGridTextColumn Header="设备" Width="180" IsReadOnly="True" ElementStyle="{StaticResource DataGrid_TextBlockWithTooltip}" EditingElementStyle="{StaticResource DataGrid_TextBox}" Binding="{Binding deviceName, UpdateSourceTrigger=PropertyChanged}" />
+        <DataGridTextColumn Header="读写" Width="auto" MinWidth="70" IsReadOnly="True" ElementStyle="{StaticResource DataGrid_TextBlockWithTooltip}" EditingElementStyle="{StaticResource DataGrid_TextBox}" Binding="{Binding modeDesc, UpdateSourceTrigger=PropertyChanged}" />
+        <DataGridTextColumn Header="方向" Width="auto" MinWidth="70" IsReadOnly="True" ElementStyle="{StaticResource DataGrid_TextBlockWithTooltip}" EditingElementStyle="{StaticResource DataGrid_TextBox}" Binding="{Binding directionDesc, UpdateSourceTrigger=PropertyChanged}" />
+        <DataGridTextColumn Header="通讯描述" Width="310" IsReadOnly="True" ElementStyle="{StaticResource DataGrid_TextBlockWithTooltip}" EditingElementStyle="{StaticResource DataGrid_TextBox}" Binding="{Binding desc, UpdateSourceTrigger=PropertyChanged}" />
+        <DataGridTextColumn Header="数据报文" MinWidth="310" Width="auto" IsReadOnly="True" ElementStyle="{StaticResource DataGrid_TextBlockWithTooltip}" EditingElementStyle="{StaticResource DataGrid_TextBox}" Binding="{Binding msg, UpdateSourceTrigger=PropertyChanged}" />
+      </DataGrid.Columns>
+    </DataGrid>
+  </Grid>
+</UserControl>

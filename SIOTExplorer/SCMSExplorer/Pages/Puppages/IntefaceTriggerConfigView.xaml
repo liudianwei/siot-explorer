@@ -1,0 +1,110 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="SCMSExplorer.Pages.Puppages.IntefaceTriggerConfigView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:SCMSExplorer.Pages.Puppages" xmlns:dtpick="clr-namespace:SYCDateAndTimePicker;assembly=SYCDateAndTimePicker" xmlns:s="https://github.com/canton7/Stylet" Title="InterfaceTriggerConfigView" Width="524" Height="370" WindowStartupLocation="CenterScreen" Style="{StaticResource CommonWindowStyle}" Loaded="{s:Action Window_Loaded}">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <local:TriggerTypeConverter x:Key="triggerTypeConverter" />
+      <local:TriggerTypeVisiablityConverter x:Key="TriggerTypeVisiablityConverter" />
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Border Style="{StaticResource Border_Shadow}">
+    <Grid Background="{StaticResource VariablePopup_RightBackground}">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="40" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="60" />
+      </Grid.RowDefinitions>
+      <Grid Row="0">
+        <Label Style="{StaticResource Popoup_TilteLabel}" Content="{Binding Title, UpdateSourceTrigger=PropertyChanged}" MouseMove="{s:Action Window_MouseMove}" />
+        <Button Style="{StaticResource WindowClose_Button}" Click="{s:Action CloseWindow}" />
+      </Grid>
+      <Grid Row="1" Margin="30 30 30 0">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="*" />
+          <RowDefinition Height="*" />
+          <RowDefinition Height="*" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="auto" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="触发类型：" Style="{StaticResource PopupTextBlock_Right}" FontSize="14" />
+        <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal">
+          <RadioButton Content="定周期执行" FontSize="12" Width="auto" Style="{StaticResource RadioButtonStyle}" GroupName="trigger" IsChecked="{Binding ScmsIntefaceHttp.TriggerType, Converter={StaticResource triggerTypeConverter}, ConverterParameter=1}" />
+          <RadioButton Content="数据变化时" FontSize="12" Width="auto" Style="{StaticResource RadioButtonStyle}" GroupName="trigger" Margin="36,0,0,0" IsChecked="{Binding ScmsIntefaceHttp.TriggerType, Converter={StaticResource triggerTypeConverter}, ConverterParameter=2}" />
+          <RadioButton Content="接口返回时" FontSize="12" Width="auto" Style="{StaticResource RadioButtonStyle}" GroupName="trigger" Margin="36,0,36,0" IsChecked="{Binding ScmsIntefaceHttp.TriggerType, Converter={StaticResource triggerTypeConverter}, ConverterParameter=3}" />
+        </StackPanel>
+        <RadioButton Grid.Row="1" Grid.Column="1" Content="无" FontSize="12" Width="auto" Style="{StaticResource RadioButtonStyle}" GroupName="trigger" Margin="0,0,0,0" IsChecked="{Binding ScmsIntefaceHttp.TriggerType, Converter={StaticResource triggerTypeConverter}}" />
+        <Grid Row="2" Column="0" ColumnSpan="2" RowSpan="2" Visibility="{Binding ScmsIntefaceHttp.TriggerType, Converter={StaticResource TriggerTypeVisiablityConverter}, ConverterParameter=1}">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="auto" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Row="0" Grid.Column="0" Text="起始时间：" Style="{StaticResource PopupTextBlock_Right}" />
+          <dtpick:SYCDateTimePicker FontSize="14" Grid.Row="0" Grid.Column="1" Height="36" SYCLanguage="CN" SYCFormat="yyyy/MM/dd HH:mm:ss" SYCShowModel="All" SYCType="DateTimePicker" Background="#333333" Foreground="#F5F5F5" BorderBrush="#404040" SelectedItem="{Binding ScmsIntefaceHttp.TriggerConfigurationPeriodObj.StartTime, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+          <TextBlock Grid.Row="1" Grid.Column="0" Text="间隔时间：" Style="{StaticResource PopupTextBlock_Right}" />
+          <Grid Row="1" Column="1">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="2*" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBox Grid.Row="0" Grid.Column="0" Height="36" Style="{StaticResource WaterMarkTextBox2}" Text="{Binding ScmsIntefaceHttp.TriggerConfigurationPeriodObj.IntervalStr, UpdateSourceTrigger=PropertyChanged}" />
+            <ComboBox Grid.Row="0" Grid.Column="1" Height="36" Margin="10,0,0,0" Style="{StaticResource Popup_ComboBoxStyle}" ItemContainerStyle="{StaticResource Popup_ComboBoxItemStyle}" IsEditable="False" ItemsSource="{Binding UnitTypes}" SelectedValue="{Binding ScmsIntefaceHttp.TriggerConfigurationPeriodObj.Unit}" IsEnabled="{Binding IsNew}" />
+          </Grid>
+        </Grid>
+        <Grid Row="2" Column="0" ColumnSpan="2" RowSpan="2" Visibility="{Binding ScmsIntefaceHttp.TriggerType, Converter={StaticResource TriggerTypeVisiablityConverter}, ConverterParameter=2}">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="auto" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Row="0" Grid.Column="0" Text="关联变量：" Style="{StaticResource PopupTextBlock_Right}" />
+          <Grid Row="0" Column="1">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="auto" />
+            </Grid.ColumnDefinitions>
+            <TextBox Grid.Row="0" Grid.Column="0" Height="36" Style="{StaticResource WaterMarkTextBox2}" IsReadOnly="True" ToolTip="{Binding ScmsIntefaceHttp.TriggerConfigurationDataChangeObj.DisplayTags}" Text="{Binding ScmsIntefaceHttp.TriggerConfigurationDataChangeObj.DisplayTags, Mode=OneWay, UpdateSourceTrigger=PropertyChanged}" />
+            <Button Grid.Row="0" Grid.Column="1" BorderBrush="{StaticResource CompanyForeground}" Foreground="{StaticResource CompanyForeground}" Margin="20,0,0,0" Style="{StaticResource VariablePopup_WhiteButtonStyle}" Width="40" Height="30" Command="{s:Action SelectVariable}">
+              <StackPanel Orientation="Horizontal">
+                <Ellipse Width="4" Height="4" Fill="{StaticResource CompanyForeground}" />
+                <Ellipse Width="4" Height="4" Fill="{StaticResource CompanyForeground}" Margin="4 0" />
+                <Ellipse Width="4" Height="4" Fill="{StaticResource CompanyForeground}" />
+              </StackPanel>
+            </Button>
+          </Grid>
+        </Grid>
+        <Grid Row="2" Column="0" ColumnSpan="2" RowSpan="2" Visibility="{Binding ScmsIntefaceHttp.TriggerType, Converter={StaticResource TriggerTypeVisiablityConverter}, ConverterParameter=3}">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="auto" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Row="0" Grid.Column="0" Text="关联接口：" Style="{StaticResource PopupTextBlock_Right}" />
+          <Grid Row="0" Column="1">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <ComboBox Grid.Row="0" Grid.Column="0" Height="36" Margin="10,0,0,0" Style="{StaticResource Popup_ComboBoxStyle}" ItemContainerStyle="{StaticResource Popup_ComboBoxItemStyle}" DisplayMemberPath="Name" SelectedValuePath="Id" IsEditable="False" ItemsSource="{Binding IntefaceGroups}" SelectedItem="{Binding SelectedIntefaceGroup}" SelectedValue="{Binding ScmsIntefaceHttp.TriggerConfigurationLinkIntefaceObj.IntefaceGroupId}" />
+            <ComboBox Grid.Row="0" Grid.Column="1" Height="36" Margin="10,0,0,0" Style="{StaticResource Popup_ComboBoxStyle}" ItemContainerStyle="{StaticResource Popup_ComboBoxItemStyle}" DisplayMemberPath="Name" SelectedValuePath="Id" IsEditable="False" ItemsSource="{Binding Intefaces}" SelectionChanged="{s:Action IntefaceSelectionChanged}" SelectedValue="{Binding ScmsIntefaceHttp.TriggerConfigurationLinkIntefaceObj.IntefaceId}" />
+          </Grid>
+        </Grid>
+      </Grid>
+      <StackPanel Grid.Row="5" Margin="0 0 30 20" Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Right">
+        <Button Content="取消" Style="{StaticResource PopupCloseButton}" Margin="0 0 20 0" Command="{s:Action Close}" />
+        <Button Content="保存" Style="{StaticResource PopupConfimButton}" IsDefault="True" Command="{s:Action Save}" />
+      </StackPanel>
+    </Grid>
+  </Border>
+</Window>

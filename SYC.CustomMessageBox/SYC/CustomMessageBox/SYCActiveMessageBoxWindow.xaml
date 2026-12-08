@@ -1,0 +1,91 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="SYC.CustomMessageBox.SYCActiveMessageBoxWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:system="clr-namespace:System;assembly=mscorlib" xmlns:local="clr-namespace:SYC.CustomMessageBox" x:Name="messageBoxWindow" WindowStartupLocation="CenterScreen" AllowsTransparency="True" Background="#00FFFFFF" WindowStyle="None" ResizeMode="NoResize" SizeToContent="Height" Width="380">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <FontFamily x:Key="SiYuanHei">pack://application;,,,/Resources/#思源黑体 CN Normal</FontFamily>
+      <FontFamily x:Key="SiYuanHeiBold">pack://application;,,,/Resources/#思源黑体 CN Bold</FontFamily>
+      <Style x:Key="ToActive_ButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="FontFamily" Value="{StaticResource SiYuanHei}" />
+        <Setter Property="BorderBrush" Value="#00FFFFFF" />
+        <Setter Property="Background" Value="#F7C978" />
+        <Setter Property="Foreground" Value="#222222" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Name="border" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Background="{TemplateBinding Control.Background}" SnapsToDevicePixels="True">
+                <ContentPresenter Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" Margin="{TemplateBinding Control.Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter TargetName="border" Property="Border.Background" Value="#daaf62" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="ToTrial_ButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="FontFamily" Value="{StaticResource SiYuanHei}" />
+        <Setter Property="BorderBrush" Value="#00FFFFFF" />
+        <Setter Property="Background" Value="#888888" />
+        <Setter Property="Foreground" Value="#FFFFFF" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Name="border" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Background="{TemplateBinding Control.Background}" SnapsToDevicePixels="True">
+                <ContentPresenter Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" Margin="{TemplateBinding Control.Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter TargetName="border" Property="Border.Background" Value="#777777" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Viewbox>
+    <Grid Width="380">
+      <Border Margin="10" Background="#f4f4f4" CornerRadius="2" BorderThickness="1" BorderBrush="#333333">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="40" />
+            <RowDefinition Height="auto" MinHeight="65" />
+            <RowDefinition Height="45" />
+            <RowDefinition Height="57" />
+          </Grid.RowDefinitions>
+          <Grid Row="0" Background="#e89e0e" MouseMove="Grid_MouseMove">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+              <Image Name="iconbutton" Width="22" Source="pack://application:,,,/SYC.CustomMessageBox;component/Image/Warning.png" />
+              <Label FontSize="16" Foreground="#ffffff" Content="提示" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" FontFamily="{StaticResource SiYuanHei}" />
+            </StackPanel>
+          </Grid>
+          <TextBlock Grid.Row="1" Text="当前检测到软件未激活，请激活后使用！" FontSize="16" FontFamily="{StaticResource SiYuanHei}" Foreground="#333333" Margin="34 36 15 10" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          <TextBlock Grid.Row="2" Text="*本软件支持序列号及硬件狗激活授权" FontSize="12" FontFamily="{StaticResource SiYuanHei}" Foreground="#EE4141" Margin="46 0 46 32" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          <Grid Row="3" Margin="30 0 30 27">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Button Name="ToTrialButton" Grid.Column="0" Style="{StaticResource ToTrial_ButtonStyle}" Content="试用2小时" Margin="2 0" Width="158" Click="ToTrialButton_Click" />
+            <Button Name="ToActiveButton" IsDefault="True" Grid.Column="1" Style="{StaticResource ToActive_ButtonStyle}" Content="序列号激活" Margin="2 0" Width="158" Click="ToActive_Click" />
+          </Grid>
+        </Grid>
+      </Border>
+    </Grid>
+  </Viewbox>
+</Window>

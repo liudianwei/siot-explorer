@@ -1,0 +1,8 @@
+namespace SIOTDriverSdk;
+
+public enum UA_variableType
+{
+	UA_VARIABLETYPE_VARIABLE,
+	UA_VARIABLETYPE_ARRAY,
+	UA_VARIABLETYPE_STRUCT
+}

@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="SCMSExplorer.Development.Windows.ExternalFieldChoseView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:SCMSExplorer.Development.Windows" xmlns:chart="http://www.shengyc.com/SCMS/Chart" xmlns:s="https://github.com/canton7/Stylet" Height="220" WindowStartupLocation="CenterScreen" Style="{StaticResource CommonWindowStyle}" Width="{Binding WindowWidth}" Loaded="{s:Action Window_Loaded}">
+  <Border Style="{StaticResource Border_Shadow}">
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="40" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+      <Grid ColumnSpan="2">
+        <Label Content="筛选控件选择" Style="{StaticResource Popoup_TilteLabel}" MouseMove="{s:Action Window_MouseMove}" />
+        <Button HorizontalAlignment="Right" Style="{StaticResource WindowClose_Button}" Click="{s:Action Cancel}" />
+      </Grid>
+      <Grid Row="1">
+        <Grid Background="{StaticResource PicNew_RightBackground}">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <Grid Row="1" Margin="25,30">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="*" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <StackPanel Orientation="Horizontal">
+              <FrameworkElement.Style>
+                <Style TargetType="{x:Type StackPanel}">
+                  <Setter Property="Visibility" Value="Collapsed" />
+                  <Style.Triggers>
+                    <DataTrigger Value="{x:Static chart:FilterTypes.Text}" Binding="{Binding FieldChoseType}">
+                      <Setter Property="Visibility" Value="Visible" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </FrameworkElement.Style>
+              <Label Style="{StaticResource Property_Label2}" HorizontalAlignment="Left" VerticalAlignment="Top" Content="筛选字段: " />
+              <ComboBox Width="140" Style="{StaticResource Popup_ComboBoxStyle}" IsReadOnly="True" VerticalAlignment="Top" DisplayMemberPath="Name" ItemsSource="{Binding TextNames}" SelectedItem="{Binding SelectedText}" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+              <FrameworkElement.Style>
+                <Style TargetType="{x:Type StackPanel}">
+                  <Setter Property="Visibility" Value="Collapsed" />
+                  <Style.Triggers>
+                    <DataTrigger Value="{x:Static chart:FilterTypes.Number}" Binding="{Binding FieldChoseType}">
+                      <Setter Property="Visibility" Value="Visible" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </FrameworkElement.Style>
+              <Label Style="{StaticResource Property_Label2}" HorizontalAlignment="Left" VerticalAlignment="Top" Content="筛选字段: " />
+              <ComboBox Width="140" Style="{StaticResource Popup_ComboBoxStyle}" IsReadOnly="True" VerticalAlignment="Top" DisplayMemberPath="Name" ItemsSource="{Binding NumericalNames}" SelectedItem="{Binding SelectedNumerical, Mode=TwoWay}" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+              <FrameworkElement.Style>
+                <Style TargetType="{x:Type StackPanel}">
+                  <Setter Property="Visibility" Value="Collapsed" />
+                  <Style.Triggers>
+                    <DataTrigger Value="{x:Static chart:FilterTypes.Date}" Binding="{Binding FieldChoseType}">
+                      <Setter Property="Visibility" Value="Visible" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </FrameworkElement.Style>
+              <Label Style="{StaticResource Property_Label2}" HorizontalAlignment="Left" VerticalAlignment="Top" Content="开始时间: " />
+              <ComboBox Width="140" Style="{StaticResource Popup_ComboBoxStyle}" IsReadOnly="True" VerticalAlignment="Top" DisplayMemberPath="Name" ItemsSource="{Binding DateTimeNames}" SelectedItem="{Binding SelectedBeginDateTime, Mode=TwoWay}" />
+              <Label Style="{StaticResource Property_Label2}" HorizontalAlignment="Left" VerticalAlignment="Top" Content="结束时间: " Margin="6,0,0,0" />
+              <ComboBox Width="140" Style="{StaticResource Popup_ComboBoxStyle}" IsReadOnly="True" DisplayMemberPath="Name" VerticalAlignment="Top" ItemsSource="{Binding DateTimeNames}" SelectedItem="{Binding SelectedEndDateTime, Mode=TwoWay}" />
+            </StackPanel>
+            <StackPanel Grid.Row="1" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
+              <Button Content="确认" Style="{StaticResource PopupConfimButton}" Margin="0,0,15,0" Click="{s:Action Comfirm}" />
+              <Button Style="{StaticResource PopupCloseButton}" Content="关闭" Click="{s:Action Cancel}" />
+            </StackPanel>
+          </Grid>
+        </Grid>
+      </Grid>
+    </Grid>
+  </Border>
+</Window>

@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Chart.Line</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net452</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup>
+    <ApplicationConfig Remove="Chart.Line.dll.config" />
+    <ApplicationConfig Include="Chart.Line.dll.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Ao.Middleware">
+      <HintPath>..\third_party\Ao.Middleware.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.Tool.Model">
+      <HintPath>..\SYC.Tool.Model\bin\Release\net452\SYC.Tool.Model.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.Tool.Model.Chart">
+      <HintPath>..\SYC.Tool.Model.Chart\bin\Release\net452\SYC.Tool.Model.Chart.dll</HintPath>
+    </Reference>
+    <Reference Include="Chart.Pip">
+      <HintPath>..\Chart.Pip\bin\Release\net452\Chart.Pip.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions">
+      <HintPath>..\third_party\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\third_party\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="System.Core" />
+  </ItemGroup>
+</Project>

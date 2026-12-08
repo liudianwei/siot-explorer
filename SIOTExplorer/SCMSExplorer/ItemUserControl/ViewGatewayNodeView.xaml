@@ -1,0 +1,115 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="SCMSExplorer.ItemUserControl.ViewGatewayNodeView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local="clr-namespace:SCMSExplorer.ItemUserControl" xmlns:s="https://github.com/canton7/Stylet" xmlns:cvt="clr-namespace:SCMSExplorer" xmlns:uc="clr-namespace:SYCUserControl;assembly=SYCUserControl" Height="210" Width="350">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <DropShadowEffect x:Key="MouseMoveShadow" ShadowDepth="4" BlurRadius="8" RenderingBias="Performance" Opacity="0.51" />
+      <cvt:IntToVisibilityConverter x:Key="IntToVisibilityConverter" />
+      <cvt:StringIsNullConverter x:Key="StringIsNullConverter" />
+      <cvt:ReverseVisibilityConverter x:Key="ReverseVisibilityConverter" />
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Border>
+    <FrameworkElement.Style>
+      <Style TargetType="{x:Type Border}">
+        <Setter Property="Background" Value="#2F2F2F" />
+        <Setter Property="Border.CornerRadius" Value="6" />
+        <Style.Triggers>
+          <Trigger Property="UIElement.IsMouseOver" Value="True">
+            <Setter Property="UIElement.Effect" Value="{StaticResource MouseMoveShadow}" />
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+    </FrameworkElement.Style>
+    <uc:SimplePanel>
+      <DockPanel Margin="20,18,20,0">
+        <DockPanel Dock="Top" Height="26">
+          <uc:ImageButton DockPanel.Dock="Right" Background="#00FFFFFF" Cursor="Hand" BorderThickness="0" Width="20" Height="20" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Click="ImageButton_Click">
+            <FrameworkElement.ContextMenu>
+              <ContextMenu Placement="Bottom" IsOpen="False" Style="{StaticResource ContextMenuStyle}">
+                <MenuItem Header="下发配置" HorizontalContentAlignment="Center" Command="{s:Action ConfigDown}" />
+                <MenuItem Header="上载配置" HorizontalContentAlignment="Center" Command="{s:Action ConfigUp}" />
+                <MenuItem Header="重命名" HorizontalContentAlignment="Center" Command="{s:Action RenameGatewayNode}" />
+                <MenuItem Header="删除" HorizontalContentAlignment="Center" Command="{s:Action RemoveGatewayNode}" />
+                <MenuItem Header="创建副本" HorizontalContentAlignment="Center" Command="{s:Action CloneGatewayNode}" />
+              </ContextMenu>
+            </FrameworkElement.ContextMenu>
+            <Image Source="../Image/btn_more_menu.png" Stretch="Uniform" RenderOptions.BitmapScalingMode="LowQuality" SnapsToDevicePixels="False" UseLayoutRounding="False" />
+          </uc:ImageButton>
+          <Grid Margin="0,0,10,0" HorizontalAlignment="Left">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="54" MaxWidth="54" MinWidth="54" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Margin="0,0,6,0" VerticalAlignment="Center" Foreground="#ffffff" FontSize="18" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Text="{Binding nName}" ToolTip="{Binding nName}" />
+            <uc:SimplePanel Grid.Column="1" TextBlock.FontSize="12" TextBlock.TextAlignment="Center" Height="24" Margin="0,2,0,0">
+              <Border BorderBrush="#EC9830" BorderThickness="1" CornerRadius="12" Visibility="{Binding nAuthState, Converter={StaticResource IntToVisibilityConverter}, ConverterParameter=2}">
+                <TextBlock Text="已授权" Foreground="#EC9830" VerticalAlignment="Center" />
+              </Border>
+              <Border BorderBrush="#424242" BorderThickness="1" CornerRadius="12" Visibility="{Binding nAuthState, Converter={StaticResource IntToVisibilityConverter}, ConverterParameter=1}">
+                <TextBlock Text="试用" Foreground="#FFFFFF" VerticalAlignment="Center" />
+              </Border>
+              <Border BorderBrush="#424242" BorderThickness="1" CornerRadius="12" Visibility="{Binding nAuthState, Converter={StaticResource IntToVisibilityConverter}, ConverterParameter=0}">
+                <TextBlock Text="未知" Foreground="#FFFFFF" VerticalAlignment="Center" />
+              </Border>
+            </uc:SimplePanel>
+          </Grid>
+        </DockPanel>
+        <uc:SimplePanel DockPanel.Dock="Bottom" Height="48" TextBlock.FontSize="14">
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" TextBlock.Foreground="{Binding nStateColor}">
+            <TextBlock Text="状态:" VerticalAlignment="Center" />
+            <TextBlock VerticalAlignment="Center" Text="{Binding nStateText}" />
+            <uc:SimplePanel HorizontalAlignment="Right" Width="18" IsHitTestVisible="False" Margin="4,0,0,0">
+              <Ellipse Opacity="0.4" Fill="{Binding nStateColor}" />
+              <Ellipse Width="14" Height="14" Fill="{Binding nStateColor}" />
+            </uc:SimplePanel>
+          </StackPanel>
+          <uc:SimplePanel TextBlock.Foreground="#838383">
+            <TextBlock Name="tbIsPermanentAuth" VerticalAlignment="Center" Text="永久授权" Visibility="{Binding nIsPermanentAuth, Converter={StaticResource BoolToVisibilityConverter}}" />
+            <uc:SimplePanel Visibility="{Binding Visibility, Converter={StaticResource ReverseVisibilityConverter}, ElementName=tbIsPermanentAuth}">
+              <TextBlock Name="tbAuthTime" VerticalAlignment="Center" Text="{Binding nAuthTime, StringFormat='{}{0:yyyy-MM-dd HH:mm:ss}到期'}" Foreground="{Binding nAuthTime, Converter={StaticResource AuthTimeToColorConverter}}" Visibility="{Binding nAuthState, Converter={StaticResource IntToVisibilityConverter}, ConverterParameter=2}" />
+              <TextBlock VerticalAlignment="Center" Text="-" Visibility="{Binding Visibility, Converter={StaticResource ReverseVisibilityConverter}, ElementName=tbAuthTime}" />
+            </uc:SimplePanel>
+          </uc:SimplePanel>
+        </uc:SimplePanel>
+        <Rectangle Height="1" Fill="#464646" DockPanel.Dock="Bottom" />
+        <Grid Margin="0,10,0,5" VerticalAlignment="Stretch">
+          <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition />
+            <RowDefinition />
+          </Grid.RowDefinitions>
+          <DockPanel TextBlock.FontSize="16" TextBlock.Foreground="#838383" VerticalAlignment="Top">
+            <TextBlock Text="IP地址：" DockPanel.Dock="Left" />
+            <TextBlock TextWrapping="NoWrap" Text="{Binding nIP}" />
+          </DockPanel>
+          <DockPanel Grid.Row="1" TextBlock.FontSize="16" TextBlock.Foreground="#838383" VerticalAlignment="Top">
+            <TextBlock Text="序列号：" DockPanel.Dock="Left" VerticalAlignment="Top" />
+            <DockPanel HorizontalAlignment="Left">
+              <Button Grid.Column="1" DockPanel.Dock="Right" Cursor="Hand" Height="25" Width="25" Margin="5,0" Command="{s:Action ShowQRCode}" Visibility="{Binding Visibility, Converter={StaticResource ReverseVisibilityConverter}, ElementName=tbSN}">
+                <Control.Background>
+                  <ImageBrush ImageSource="../Image/qrcode.png" />
+                </Control.Background>
+              </Button>
+              <Grid>
+                <Button Foreground="#838383" Background="#00FFFFFF" FontSize="16" ToolTip="点击复制" Content="{Binding nSN}" Visibility="{Binding Visibility, Converter={StaticResource ReverseVisibilityConverter}, ElementName=tbSN}" Command="{s:Action Copy2Clipboard}" />
+                <TextBlock Name="tbSN" Text="-" Visibility="{Binding nState, Converter={StaticResource IntToVisibilityConverter}, ConverterParameter=0}" />
+              </Grid>
+            </DockPanel>
+          </DockPanel>
+          <DockPanel Grid.Row="2" TextBlock.FontSize="16" TextBlock.Foreground="#838383" VerticalAlignment="Top">
+            <TextBlock Text="版本号：" DockPanel.Dock="Left" VerticalAlignment="Top" />
+            <TextBlock TextWrapping="Wrap" Text="{Binding nVersion, Converter={StaticResource StringIsNullConverter}}" />
+          </DockPanel>
+        </Grid>
+      </DockPanel>
+      <Border Background="#aa000000" CornerRadius="6" Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibilityConverter}}">
+        <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+          <Viewbox Width="60" Height="60" Stretch="Uniform">
+            <uc:BusyCircularBar IsBusy="{Binding IsBusy}" />
+          </Viewbox>
+          <TextBlock Margin="0,8,0,0" TextAlignment="Center" FontSize="14" Foreground="#ffc000" Text="{Binding BusyText}" />
+        </StackPanel>
+      </Border>
+    </uc:SimplePanel>
+  </Border>
+</UserControl>

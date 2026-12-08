@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="SCMSExplorer.Pages.Puppages.DataSetPreviewView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:SCMSExplorer.Pages.Puppages" xmlns:s="https://github.com/canton7/Stylet" Title="DataSetPreviewView" Height="640" Width="840" WindowStartupLocation="CenterScreen" Style="{StaticResource CommonWindowStyle}" Loaded="{s:Action Window_Loaded}">
+  <Border Style="{StaticResource Border_Shadow}">
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="40" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+      <Grid Row="0">
+        <Label Content="数据集预览" Style="{StaticResource Popoup_TilteLabel}" MouseMove="{s:Action Window_MouseMove}" />
+        <Button HorizontalAlignment="Right" Style="{StaticResource WindowClose_Button}" Click="{s:Action CloseWindow}" />
+      </Grid>
+      <ScrollViewer Name="ContentScrollViewer" Grid.Row="1" VerticalScrollBarVisibility="Hidden">
+        <Grid Height="560" Width="800" Background="{StaticResource Popup_Background}">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="60" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <Grid Row="1" Margin="40 0 40 0">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition />
+              <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Orientation="Horizontal">
+              <Label Name="prolabel" Width="80" Margin="0 0 5 0" HorizontalContentAlignment="Left" Content="预览行数：" Style="{StaticResource PicNew_Label}" />
+              <TextBox Width="200" Style="{StaticResource WaterMarkTextBox2}" Text="{Binding RowCount, UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>
+            <Button Grid.Column="1" Content="刷新" HorizontalAlignment="Right" Style="{StaticResource VariablePopup_WhiteButtonStyle}" Height="30" Width="60" FontSize="14" Foreground="#fefefe" Background="#004499" BorderBrush="#004499" Click="{s:Action RefreshCommand}" />
+          </Grid>
+          <Border Grid.Row="2" Margin="40 0 40 40" BorderBrush="#404040" BorderThickness="1">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+              <DataGrid VirtualizingPanel.ScrollUnit="Pixel" IsReadOnly="True" AutoGenerateColumns="False" BorderThickness="0" Style="{StaticResource PopupDataGrid}" VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Disabled" Loaded="{s:Action DataGrid_Loaded}" ItemsSource="{Binding DtDataSet}" />
+            </ScrollViewer>
+          </Border>
+        </Grid>
+      </ScrollViewer>
+    </Grid>
+  </Border>
+</Window>

@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>SYCCustomControl</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <UseWPF>True</UseWPF>
+    <TargetFramework>net452</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup>
+    <Page Remove="themes\generic.xaml" />
+    <Page Remove="themes\window\popupwindowstyle.xaml" />
+    <Page Remove="themes\window\shellwindowstyle.xaml" />
+    <Page Remove="themes\window\windowtitlebarstyle.xaml" />
+    <Page Include="themes\generic.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="themes/generic.xaml" />
+    <Page Include="themes\window\popupwindowstyle.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="themes/window/popupwindowstyle.xaml" />
+    <Page Include="themes\window\shellwindowstyle.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="themes/window/shellwindowstyle.xaml" />
+    <Page Include="themes\window\windowtitlebarstyle.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="themes/window/windowtitlebarstyle.xaml" />
+    <Resource Remove="image\input.png" />
+    <Resource Remove="image\output.png" />
+    <Resource Remove="image\rw.png" />
+    <Resource Remove="image\timerpicker.png" />
+    <Resource Include="image\input.png" LogicalName="image/input.png" />
+    <Resource Include="image\output.png" LogicalName="image/output.png" />
+    <Resource Include="image\rw.png" LogicalName="image/rw.png" />
+    <Resource Include="image\timerpicker.png" LogicalName="image/timerpicker.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Core" />
+    <Reference Include="WpfAnimatedGif" />
+  </ItemGroup>
+</Project>

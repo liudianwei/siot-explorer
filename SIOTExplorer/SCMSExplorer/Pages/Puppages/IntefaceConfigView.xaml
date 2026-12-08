@@ -1,0 +1,654 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="SCMSExplorer.Pages.Puppages.IntefaceConfigView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:SCMSExplorer.Pages.Puppages" xmlns:s="https://github.com/canton7/Stylet" xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit" Title="IntefaceConfigView" Height="960" Width="1240" FontSize="18" WindowStartupLocation="CenterScreen" Style="{StaticResource CommonWindowStyle}" Loaded="{s:Action Window_Loaded}">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="../../../Resources/IntefaceResources.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Border Style="{StaticResource Border_Shadow}">
+    <Grid Background="{StaticResource VariablePopup_RightBackground}" IsSharedSizeScope="True">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="40" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+      <Grid Row="0">
+        <Label Style="{StaticResource Popoup_TilteLabel}" Content="{Binding Title, UpdateSourceTrigger=PropertyChanged}" MouseMove="{s:Action Window_MouseMove}" />
+        <Button Style="{StaticResource WindowClose_Button}" Click="{s:Action CloseWindow}" />
+      </Grid>
+      <Grid Row="1" Margin="20,15,15,20">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="28" />
+          <RowDefinition Height="28" />
+          <RowDefinition Height="40" />
+          <RowDefinition Height="auto" />
+          <RowDefinition Height="auto" />
+          <RowDefinition Height="auto" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="auto" SharedSizeGroup="LeftPart" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="20" />
+          <ColumnDefinition Width="auto" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="接口名称：" Style="{StaticResource WhitePopupTextBlock_Left}" />
+        <TextBlock Grid.Row="0" Grid.Column="1" Style="{StaticResource PopupTextBlock_Left}" Foreground="#F59A23" Text="{Binding ScmsIntefaceHttp.Name}" ToolTip="{Binding ScmsIntefaceHttp.Name}" />
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="接口描述：" Style="{StaticResource WhitePopupTextBlock_Left}" />
+        <TextBlock Grid.Row="1" Grid.Column="1" Style="{StaticResource WhitePopupTextBlock_Left}" Text="{Binding ScmsIntefaceHttp.Description}" ToolTip="{Binding ScmsIntefaceHttp.Description}" />
+        <Label Background="#2E3C40" Grid.Row="2" Grid.Column="0" HorizontalAlignment="Stretch" Height="26" HorizontalContentAlignment="Center" Margin="0,0,16,0" Padding="0" Content="{Binding ScmsIntefaceHttp.RequestType}">
+          <FrameworkElement.Style>
+            <Style BasedOn="{StaticResource PopupLabel1}" TargetType="{x:Type Label}">
+              <Style.Triggers>
+                <Trigger Property="Content" Value="GET">
+                  <Setter Property="Foreground" Value="#54DDFF" />
+                </Trigger>
+                <Trigger Property="Content" Value="POST">
+                  <Setter Property="Foreground" Value="#FF7F7F" />
+                </Trigger>
+              </Style.Triggers>
+            </Style>
+          </FrameworkElement.Style>
+        </Label>
+        <StackPanel Orientation="Horizontal" Grid.Row="2" Grid.Column="1">
+          <TextBlock Padding="0" Style="{StaticResource WhitePopupTextBlock_Left}" MaxWidth="800" Background="#00FFFFFF" ToolTip="点击复制" Cursor="Hand" Text="{Binding ScmsIntefaceHttp.URL}" MouseLeftButtonDown="{s:Action CopyURL}" />
+          <Label Background="#333333" Grid.Row="2" Grid.Column="0" Height="28" Width="80" Margin="25,0,16,0" Padding="0" Foreground="#DADADA" HorizontalContentAlignment="Center" BorderThickness="0">
+            <FrameworkElement.Style>
+              <Style BasedOn="{StaticResource PopupLabel1}" TargetType="{x:Type Label}">
+                <Setter Property="Content" Value="外部调用" />
+                <Style.Triggers>
+                  <DataTrigger Value="true" Binding="{Binding IsLocal}">
+                    <Setter Property="Content" Value="本地发布" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </FrameworkElement.Style>
+          </Label>
+        </StackPanel>
+        <Grid Row="3" Column="0" ColumnSpan="2">
+          <FrameworkElement.Style>
+            <Style TargetType="{x:Type Grid}">
+              <Style.Triggers>
+                <MultiDataTrigger>
+                  <MultiDataTrigger.Setters>
+                    <Setter Property="Visibility" Value="Collapsed" />
+                  </MultiDataTrigger.Setters>
+                  <MultiDataTrigger.Conditions>
+                    <Condition Value="true" Binding="{Binding IsHttpGet}" />
+                    <Condition Value="true" Binding="{Binding IsLocal}" />
+                  </MultiDataTrigger.Conditions>
+                </MultiDataTrigger>
+              </Style.Triggers>
+            </Style>
+          </FrameworkElement.Style>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="auto" />
+          </Grid.RowDefinitions>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="auto" SharedSizeGroup="LeftPart" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Row="0" Grid.Column="0" Text="请求参数" Style="{StaticResource WhitePopupTextBlock_Left}" Margin="0,0,0,5" />
+          <Image Grid.Row="0" Grid.Column="1" Source="/Image/QuestionMark.png" Width="20" Height="20" Margin="5,0,0,5" HorizontalAlignment="Left" ToolTip="{Binding ToolTipsParam}" />
+          <TabControl Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" FontSize="14" Height="326" Margin="-2,0,0,0" Loaded="{s:Action TabControl_Loaded}">
+            <TabItem Style="{StaticResource TabItem}" MinWidth="100">
+              <HeaderedContentControl.Header>
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="Body " />
+                  <TextBlock Foreground="#FF7F7F" Text="{Binding NumOfRequestBody}" />
+                </StackPanel>
+              </HeaderedContentControl.Header>
+              <Grid>
+                <TabControl Margin="-2,0,0,0" Tag="requestbody" Loaded="{s:Action ResponseTabControl_Loaded}">
+                  <TabItem Header="数据结构" Style="{StaticResource TabItem}">
+                    <DataGrid Style="{StaticResource PopupDataGrid}" Grid.Row="1" Loaded="{s:Action RequestBodyDataGrid_Loaded}" ItemsSource="{Binding RequestBody}" SelectedItem="{Binding SelectedRequestBody}">
+                      <DataGrid.RowStyle>
+                        <Style BasedOn="{StaticResource PopupDataGrid_RowStyle}" TargetType="{x:Type DataGridRow}">
+                          <Style.Triggers>
+                            <DataTrigger Value="True" Binding="{Binding Hide}">
+                              <Setter Property="Visibility" Value="Collapsed" />
+                            </DataTrigger>
+                          </Style.Triggers>
+                        </Style>
+                      </DataGrid.RowStyle>
+                      <DataGrid.Columns>
+                        <DataGridTemplateColumn Width="1.3*" Header="参数ID">
+                          <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                              <Grid Margin="10,0,0,0">
+                                <Grid.ColumnDefinitions>
+                                  <ColumnDefinition Width="auto" />
+                                  <ColumnDefinition Width="auto" />
+                                  <ColumnDefinition Width="auto" />
+                                  <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock VerticalAlignment="Center" Padding="0,0,0,0" Foreground="#2A2A2A" FontSize="10" Text="{Binding TreeNode}" />
+                                <Button Grid.Column="1" FontSize="10" VerticalAlignment="Center" Foreground="#F59A23" Tag="requestbody" Content="{Binding TreeIcon}" Click="{s:Action ConfigDataGrid_Fold}">
+                                  <FrameworkElement.Style>
+                                    <Style BasedOn="{StaticResource btnOperation}" TargetType="{x:Type Button}">
+                                      <Style.Triggers>
+                                        <DataTrigger Value="false" Binding="{Binding HasChildren}">
+                                          <Setter Property="Visibility" Value="Hidden" />
+                                        </DataTrigger>
+                                      </Style.Triggers>
+                                    </Style>
+                                  </FrameworkElement.Style>
+                                </Button>
+                                <TextBlock Grid.Column="2" Text="■" VerticalAlignment="Center" FontSize="5" Margin="5,0,0,0">
+                                  <FrameworkElement.Style>
+                                    <Style TargetType="{x:Type TextBlock}">
+                                      <Style.Triggers>
+                                        <DataTrigger Value="true" Binding="{Binding HasChildren}">
+                                          <Setter Property="Foreground" Value="#F59A23" />
+                                        </DataTrigger>
+                                      </Style.Triggers>
+                                    </Style>
+                                  </FrameworkElement.Style>
+                                </TextBlock>
+                                <TextBox Grid.Column="3" Padding="0,0,0,0" Margin="0,0,0,0" Text="{Binding Key, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                                  <FrameworkElement.Style>
+                                    <Style BasedOn="{StaticResource PopupDataGrid_TextBox}" TargetType="{x:Type TextBox}">
+                                      <Style.Triggers>
+                                        <DataTrigger Value="true" Binding="{Binding HasChildren}">
+                                          <Setter Property="Foreground" Value="#F59A23" />
+                                        </DataTrigger>
+                                        <DataTrigger Value="true" Binding="{Binding KeyDisable}">
+                                          <Setter Property="IsEnabled" Value="False" />
+                                        </DataTrigger>
+                                      </Style.Triggers>
+                                    </Style>
+                                  </FrameworkElement.Style>
+                                </TextBox>
+                              </Grid>
+                            </DataTemplate>
+                          </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="70" Header="必填">
+                          <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                              <CheckBox Style="{StaticResource checkBox}" Margin="20 0" IsChecked="{Binding IsRequired, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            </DataTemplate>
+                          </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="100" Header="类型">
+                          <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                              <ComboBox Style="{StaticResource DataGrid_ComboBoxStyle1}" Tag="requestbody" ItemsSource="{Binding Path=NodeTypes}" SelectedItem="{Binding Path=NodeType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" SelectionChanged="{s:Action NodeTypeSelectionChanged}" />
+                            </DataTemplate>
+                          </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="120" Header="属性">
+                          <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                              <ComboBox Style="{StaticResource DataGrid_ComboBoxStyle1}" Tag="requestbody" ItemsSource="{Binding Path=NodeProperties}" SelectedItem="{Binding Path=NodeProperty, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" SelectionChanged="{s:Action NodePropertySelectionChanged}" />
+                            </DataTemplate>
+                          </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="1*">
+                          <DataGridColumn.Header>
+                            <StackPanel Orientation="Horizontal">
+                              <ComboBox Margin="5,0,0,0" Width="80" Style="{StaticResource DataGrid_ComboBoxStyle1}" Tag="responsebody" ItemsSource="{Binding Path=DataContext.RequestActions, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" SelectedItem="{Binding Path=DataContext.CurrentRequestAction, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" />
+                              <TextBlock Text="参数值" VerticalAlignment="Center" Margin="5,0,0,0" />
+                              <Image Source="/Image/QuestionMark.png" Width="20" Height="20" Margin="5,0,0,0" ToolTip="{Binding DataContext.ToolTipsValue, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" />
+                            </StackPanel>
+                          </DataGridColumn.Header>
+                          <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                              <Grid Margin="10 0">
+                                <Grid.ColumnDefinitions>
+                                  <ColumnDefinition />
+                                  <ColumnDefinition Width="auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBox Margin="0" Text="{Binding Value, UpdateSourceTrigger=PropertyChanged}">
+                                  <FrameworkElement.Style>
+                                    <Style BasedOn="{StaticResource PopupDataGrid_TextBox}" TargetType="{x:Type TextBox}">
+                                      <Style.Triggers>
+                                        <DataTrigger Value="true" Binding="{Binding ValueDisable}">
+                                          <Setter Property="IsEnabled" Value="False" />
+                                        </DataTrigger>
+                                      </Style.Triggers>
+                                    </Style>
+                                  </FrameworkElement.Style>
+                                </TextBox>
+                                <Button Grid.Column="1" BorderBrush="{StaticResource CompanyForeground}" Foreground="{StaticResource CompanyForeground}" Margin="0" Tag="requestbody" Style="{StaticResource VariablePopup_WhiteButtonStyle}" Width="40" Height="24" Click="{s:Action SelectVariable}" Visibility="{Binding ValueDisable, Converter={StaticResource NotBoolToVisibilityConverter}}">
+                                  <StackPanel Orientation="Horizontal">
+                                    <Ellipse Width="4" Height="4" Fill="{StaticResource CompanyForeground}" />
+                                    <Ellipse Width="4" Height="4" Fill="{StaticResource CompanyForeground}" Margin="4 0" />
+                                    <Ellipse Width="4" Height="4" Fill="{StaticResource CompanyForeground}" />
+                                  </StackPanel>
+                                </Button>
+                              </Grid>
+                            </DataTemplate>
+                          </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="1*" Header="参数描述">
+                          <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                              <TextBox Style="{StaticResource PopupDataGrid_TextBox}" Text="{Binding Description, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            </DataTemplate>
+                          </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="80">
+                          <DataGridColumn.Header>
+                            <Button Style="{StaticResource btnOperation}" HorizontalAlignment="Right" Tag="requestbody" Click="{s:Action AddItemHeader}">
+                              <Image Source="/Image/AddRound_Blue.png" Width="22" Height="22" />
+                            </Button>
+                          </DataGridColumn.Header>
+                          <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                              <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button Style="{StaticResource btnOperation}" Tag="requestbody" Click="{s:Action DeleteItem}">
+                                  <Image Source="/Image/Delete.png" Width="22" Height="22" />
+                                </Button>
+                                <Button Name="requestBodyAddBtn" Style="{StaticResource btnOperation}" Margin="4,0,9,0" Tag="requestbody" Click="{s:Action AddItem}">
+                                  <Image Source="/Image/AddRound.png" Width="22" Height="22" Margin="0" />
+                                </Button>
+                                <Popup Name="menuPop" StaysOpen="False" PopupAnimation="Fade" Margin="0" AllowsTransparency="True" PlacementTarget="{Binding ElementName=requestBodyAddBtn}">
+                                  <Grid HorizontalAlignment="Left">
+                                    <Border BorderThickness="0" CornerRadius="0" Background="#FFFFFFFF" Margin="2">
+                                      <StackPanel Margin="0">
+                                        <MenuItem Style="{StaticResource poupMenu}" Header="添加相邻节点" Tag="requestbody" Click="{s:Action AddItem}" IsEnabled="{Binding Path=DataContext.CanAddBrother, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Window}}}" />
+                                        <Border Height="3" BorderThickness="1" Background="#CCCCCC" />
+                                        <MenuItem Style="{StaticResource poupMenu}" Header="添加子节点" Tag="requestbody" Click="{s:Action AddItem}" IsEnabled="{Binding Path=DataContext.CanAddChild, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Window}}}" />
+                                      </StackPanel>
+                                    </Border>
+                                  </Grid>
+                                </Popup>
+                              </StackPanel>
+                            </DataTemplate>
+                          </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                      </DataGrid.Columns>
+                    </DataGrid>
+                  </TabItem>
+                  <TabItem Header="示例值" Style="{StaticResource TabItem}">
+                    <Grid Background="#454545">
+                      <Grid.RowDefinitions>
+                        <RowDefinition Height="auto" />
+                        <RowDefinition />
+                      </Grid.RowDefinitions>
+                      <StackPanel Background="#454545" Orientation="Horizontal" HorizontalAlignment="Right" Margin="3">
+                        <Button Grid.Column="2" BorderBrush="{StaticResource CompanyForeground}" Foreground="{StaticResource CompanyForeground}" Margin="0" Content="格式化" FontSize="14" Height="26" Style="{StaticResource VariablePopup_WhiteButtonStyle}" Width="80" Tag="requestbody" Click="{s:Action JsonFormat}" />
+                        <Button BorderBrush="#F79A14" Foreground="#F79A14" Content="解析" Margin="20,0,0,0" FontSize="14" Height="26" Tag="requestbody" Style="{StaticResource VariablePopup_WhiteButtonStyle}" Width="80" Click="{s:Action ConvertJson}" />
+                      </StackPanel>
+                      <avalonEdit:TextEditor Name="requestBodyTextEditor" Grid.Row="1" FontSize="13" Padding="0,10" SyntaxHighlighting="JavaScript" Background="#535353" BorderBrush="#404040" BorderThickness="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Loaded="{s:Action RequestBodyTextEditor_Loaded}" />
+                    </Grid>
+                  </TabItem>
+                </TabControl>
+                <Button HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,0,4,0" Content="tag配置" FontSize="14" Height="26" Foreground="#F5F5F5" Width="80" Click="{s:Action TagConfiguration}">
+                  <FrameworkElement.Style>
+                    <Style BasedOn="{StaticResource PopupCommonButton}" TargetType="{x:Type Button}">
+                      <Setter Property="Visibility" Value="Collapsed" />
+                      <Style.Triggers>
+                        <MultiDataTrigger>
+                          <MultiDataTrigger.Conditions>
+                            <Condition Value="false" Binding="{Binding IsLocal}" />
+                            <Condition Value="false" Binding="{Binding IsHttpGet}" />
+                          </MultiDataTrigger.Conditions>
+                          <MultiDataTrigger.Setters>
+                            <Setter Property="Visibility" Value="Visible" />
+                          </MultiDataTrigger.Setters>
+                        </MultiDataTrigger>
+                      </Style.Triggers>
+                    </Style>
+                  </FrameworkElement.Style>
+                </Button>
+              </Grid>
+            </TabItem>
+            <TabItem Style="{StaticResource TabItem}">
+              <HeaderedContentControl.Header>
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="Params " />
+                  <TextBlock Foreground="#FF7F7F" Text="{Binding NumOfParam}" />
+                </StackPanel>
+              </HeaderedContentControl.Header>
+              <DataGrid Style="{StaticResource PopupDataGrid}" Grid.Row="1" Loaded="{s:Action ParamDataGrid_Loaded}" ItemsSource="{Binding Params}" SelectedItem="{Binding SelectedParam}">
+                <DataGrid.Columns>
+                  <DataGridTemplateColumn Width="0.8*" Header="参数ID">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <TextBox Style="{StaticResource PopupDataGrid_TextBox}" Text="{Binding Key, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                  <DataGridTemplateColumn Width="70" Header="必填">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <CheckBox Style="{StaticResource checkBox}" Margin="20 0" IsChecked="{Binding IsRequired, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                  <DataGridTemplateColumn Width="1.2*">
+                    <DataGridColumn.Header>
+                      <StackPanel Orientation="Horizontal">
+                        <ComboBox Margin="5,0,0,0" Width="80" Style="{StaticResource DataGrid_ComboBoxStyle1}" SelectedIndex="0" ItemsSource="{Binding Path=DataContext.ReadActions, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" />
+                        <TextBlock Text="参数值" VerticalAlignment="Center" Margin="5,0,0,0" />
+                        <Image Source="/Image/QuestionMark.png" Width="20" Height="20" Margin="5,0,0,0" ToolTip="可输入固定值，或关联变量" />
+                      </StackPanel>
+                    </DataGridColumn.Header>
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <Grid Margin="10 0">
+                          <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition Width="auto" />
+                            <ColumnDefinition Width="auto" />
+                          </Grid.ColumnDefinitions>
+                          <TextBox Margin="0" Style="{StaticResource PopupDataGrid_TextBox}" Text="{Binding Value, UpdateSourceTrigger=PropertyChanged}" />
+                          <Border Grid.Column="1" BorderBrush="#666666" BorderThickness="1" Width="1" Height="30" Opacity="0.5" Margin="10 0" />
+                          <Button Grid.Column="2" BorderBrush="{StaticResource CompanyForeground}" Foreground="{StaticResource CompanyForeground}" Margin="0" Tag="param" Style="{StaticResource VariablePopup_WhiteButtonStyle}" Width="40" Height="24" Click="{s:Action SelectVariable}">
+                            <StackPanel Orientation="Horizontal">
+                              <Ellipse Width="4" Height="4" Fill="{StaticResource CompanyForeground}" />
+                              <Ellipse Width="4" Height="4" Fill="{StaticResource CompanyForeground}" Margin="4 0" />
+                              <Ellipse Width="4" Height="4" Fill="{StaticResource CompanyForeground}" />
+                            </StackPanel>
+                          </Button>
+                        </Grid>
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                  <DataGridTemplateColumn Width="1.5*" Header="参数描述">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <TextBox Style="{StaticResource PopupDataGrid_TextBox}" Text="{Binding Description, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                  <DataGridTemplateColumn Width="80">
+                    <DataGridColumn.Header>
+                      <Button Style="{StaticResource btnOperation}" BorderThickness="0" HorizontalAlignment="Right" Tag="param" Click="{s:Action AddItemHeader}">
+                        <Image Source="/Image/AddRound_Blue.png" Width="22" Height="22" />
+                      </Button>
+                    </DataGridColumn.Header>
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                          <Button Style="{StaticResource btnOperation}" BorderThickness="0" Margin="5,0,0,0" Tag="param" Click="{s:Action DeleteItem}">
+                            <Image Source="/Image/Delete.png" Width="22" Height="22" />
+                          </Button>
+                          <Button Style="{StaticResource btnOperation}" BorderThickness="0" Margin="10,2,8,0" Tag="param" Click="{s:Action AddItem}">
+                            <Image Source="/Image/AddRound.png" Width="22" Height="22" />
+                          </Button>
+                        </StackPanel>
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                </DataGrid.Columns>
+              </DataGrid>
+            </TabItem>
+            <TabItem Style="{StaticResource TabItem}">
+              <HeaderedContentControl.Header>
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="Headers " />
+                  <TextBlock Foreground="#FF7F7F" Text="{Binding NumOfHeader}" />
+                </StackPanel>
+              </HeaderedContentControl.Header>
+              <DataGrid Style="{StaticResource PopupDataGrid}" Grid.Row="1" Loaded="{s:Action HeaderDataGrid_Loaded}" ItemsSource="{Binding Headers}" SelectedItem="{Binding SelectedHeader}">
+                <DataGrid.RowStyle>
+                  <Style BasedOn="{StaticResource PopupDataGrid_RowStyle}" TargetType="{x:Type DataGridRow}">
+                    <Style.Triggers>
+                      <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                          <Condition Value="Content-Type" Binding="{Binding Key}" />
+                          <Condition Value="false" Binding="{Binding IsNew}" />
+                        </MultiDataTrigger.Conditions>
+                        <MultiDataTrigger.Setters>
+                          <Setter Property="IsEnabled" Value="False" />
+                        </MultiDataTrigger.Setters>
+                      </MultiDataTrigger>
+                    </Style.Triggers>
+                  </Style>
+                </DataGrid.RowStyle>
+                <DataGrid.Columns>
+                  <DataGridTemplateColumn Width="0.8*" Header="参数ID">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <TextBox Style="{StaticResource PopupDataGrid_TextBox}" Text="{Binding Key, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                  <DataGridTemplateColumn Width="70" Header="必填">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <CheckBox Style="{StaticResource checkBox}" Margin="20 0" IsChecked="{Binding IsRequired, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                  <DataGridTemplateColumn Width="1.2*">
+                    <DataGridColumn.Header>
+                      <StackPanel Orientation="Horizontal">
+                        <ComboBox Name="headerCB" Margin="5,0,0,0" Width="80" Style="{StaticResource DataGrid_ComboBoxStyle1}" SelectedIndex="0" />
+                        <TextBlock Text="参数值" VerticalAlignment="Center" Margin="5,0,0,0" />
+                        <Image Source="/Image/QuestionMark.png" Width="20" Height="20" Margin="5,0,0,0" ToolTip="可输入固定值，或关联变量" />
+                      </StackPanel>
+                    </DataGridColumn.Header>
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <Grid Margin="10 0">
+                          <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition Width="auto" />
+                            <ColumnDefinition Width="auto" />
+                          </Grid.ColumnDefinitions>
+                          <TextBox Margin="0" Style="{StaticResource PopupDataGrid_TextBox}" Text="{Binding Value, UpdateSourceTrigger=PropertyChanged}" />
+                          <Border Grid.Column="1" BorderBrush="#666666" BorderThickness="1" Width="1" Height="30" Opacity="0.5" Margin="10 0" />
+                          <Button Grid.Column="2" BorderBrush="{StaticResource CompanyForeground}" Foreground="{StaticResource CompanyForeground}" Margin="0" Tag="header" Style="{StaticResource VariablePopup_WhiteButtonStyle}" Width="40" Height="24" Click="{s:Action SelectVariable}">
+                            <StackPanel Orientation="Horizontal">
+                              <Ellipse Width="4" Height="4" Fill="{StaticResource CompanyForeground}" />
+                              <Ellipse Width="4" Height="4" Fill="{StaticResource CompanyForeground}" Margin="4 0" />
+                              <Ellipse Width="4" Height="4" Fill="{StaticResource CompanyForeground}" />
+                            </StackPanel>
+                          </Button>
+                        </Grid>
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                  <DataGridTemplateColumn Width="1.5*" Header="参数描述">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <TextBox Style="{StaticResource PopupDataGrid_TextBox}" Text="{Binding Description, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                  <DataGridTemplateColumn Width="80">
+                    <DataGridColumn.Header>
+                      <Button Style="{StaticResource btnOperation}" HorizontalAlignment="Right" Tag="header" Click="{s:Action AddItemHeader}">
+                        <Image Source="/Image/AddRound_Blue.png" Width="22" Height="22" />
+                      </Button>
+                    </DataGridColumn.Header>
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                          <Button Style="{StaticResource btnOperation}" Margin="5,0,0,0" Tag="header" Click="{s:Action DeleteItem}">
+                            <Image Source="/Image/Delete.png" Width="22" Height="22" />
+                          </Button>
+                          <Button Style="{StaticResource btnOperation}" Margin="10,2,8,0" Tag="header" Click="{s:Action AddItem}">
+                            <Image Source="/Image/AddRound.png" Width="22" Height="22" />
+                          </Button>
+                        </StackPanel>
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                </DataGrid.Columns>
+              </DataGrid>
+            </TabItem>
+          </TabControl>
+        </Grid>
+        <TextBlock Grid.Row="5" Grid.Column="0" Text="响应结果" Style="{StaticResource WhitePopupTextBlock_Left}" Margin="0,5,0,5" />
+        <TabControl Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" FontSize="14" Tag="responsebody" Margin="-2,0,0,0" Loaded="{s:Action ResponseTabControl_Loaded}">
+          <TabItem Header="数据结构" Style="{StaticResource TabItem}">
+            <DataGrid Style="{StaticResource PopupDataGrid}" Grid.Row="1" Loaded="{s:Action ResponseBodyDataGrid_Loaded}" ItemsSource="{Binding ResponseBody}" SelectedItem="{Binding SelectedResponseBody}">
+              <DataGrid.RowStyle>
+                <Style BasedOn="{StaticResource PopupDataGrid_RowStyle}" TargetType="{x:Type DataGridRow}">
+                  <Style.Triggers>
+                    <DataTrigger Value="True" Binding="{Binding Hide}">
+                      <Setter Property="Visibility" Value="Collapsed" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </DataGrid.RowStyle>
+              <DataGrid.Columns>
+                <DataGridTemplateColumn Width="1.3*" Header="参数ID">
+                  <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                      <Grid Margin="10,0,0,0">
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="auto" />
+                          <ColumnDefinition Width="auto" />
+                          <ColumnDefinition Width="auto" />
+                          <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock VerticalAlignment="Center" Padding="0,0,0,0" Foreground="#2A2A2A" FontSize="10" Text="{Binding TreeNode}" />
+                        <Button Grid.Column="1" FontSize="10" VerticalAlignment="Center" Foreground="#F59A23" Tag="responsebody" Content="{Binding TreeIcon}" Click="{s:Action ConfigDataGrid_Fold}">
+                          <FrameworkElement.Style>
+                            <Style BasedOn="{StaticResource btnOperation}" TargetType="{x:Type Button}">
+                              <Style.Triggers>
+                                <DataTrigger Value="false" Binding="{Binding HasChildren}">
+                                  <Setter Property="Visibility" Value="Hidden" />
+                                </DataTrigger>
+                              </Style.Triggers>
+                            </Style>
+                          </FrameworkElement.Style>
+                        </Button>
+                        <TextBlock Grid.Column="2" Text="■" VerticalAlignment="Center" FontSize="5" Margin="5,0,0,0">
+                          <FrameworkElement.Style>
+                            <Style TargetType="{x:Type TextBlock}">
+                              <Style.Triggers>
+                                <DataTrigger Value="true" Binding="{Binding HasChildren}">
+                                  <Setter Property="Foreground" Value="#F59A23" />
+                                </DataTrigger>
+                              </Style.Triggers>
+                            </Style>
+                          </FrameworkElement.Style>
+                        </TextBlock>
+                        <TextBox Grid.Column="3" Padding="0,0,0,0" Margin="0,0,0,0" Text="{Binding Key, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                          <FrameworkElement.Style>
+                            <Style BasedOn="{StaticResource PopupDataGrid_TextBox}" TargetType="{x:Type TextBox}">
+                              <Style.Triggers>
+                                <DataTrigger Value="true" Binding="{Binding HasChildren}">
+                                  <Setter Property="Foreground" Value="#F59A23" />
+                                </DataTrigger>
+                                <DataTrigger Value="true" Binding="{Binding KeyDisable}">
+                                  <Setter Property="IsEnabled" Value="False" />
+                                </DataTrigger>
+                              </Style.Triggers>
+                            </Style>
+                          </FrameworkElement.Style>
+                        </TextBox>
+                      </Grid>
+                    </DataTemplate>
+                  </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Width="70" Header="必填">
+                  <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                      <CheckBox Style="{StaticResource checkBox}" Margin="20 0" IsChecked="{Binding IsRequired, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    </DataTemplate>
+                  </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Width="100" Header="类型">
+                  <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                      <ComboBox Style="{StaticResource DataGrid_ComboBoxStyle1}" Tag="responsebody" ItemsSource="{Binding Path=NodeTypes, UpdateSourceTrigger=PropertyChanged}" SelectedItem="{Binding Path=NodeType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" SelectionChanged="{s:Action NodeTypeSelectionChanged}" />
+                    </DataTemplate>
+                  </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Width="120" Header="属性">
+                  <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                      <ComboBox Style="{StaticResource DataGrid_ComboBoxStyle1}" Tag="responsebody" ItemsSource="{Binding Path=NodeProperties}" SelectedItem="{Binding Path=NodeProperty, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" SelectionChanged="{s:Action NodePropertySelectionChanged}" />
+                    </DataTemplate>
+                  </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Width="1*">
+                  <DataGridColumn.Header>
+                    <StackPanel Orientation="Horizontal">
+                      <ComboBox Margin="5,0,0,0" Width="80" Style="{StaticResource DataGrid_ComboBoxStyle1}" Tag="responsebody" ItemsSource="{Binding Path=DataContext.ResponseActions, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" SelectedItem="{Binding Path=DataContext.CurrentResponseAction, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" />
+                      <TextBlock Text="参数值" VerticalAlignment="Center" Margin="5,0,0,0" />
+                      <Image Source="/Image/QuestionMark.png" Width="20" Height="20" Margin="5,0,0,0" ToolTip="{Binding DataContext.ToolTipsValue, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" />
+                    </StackPanel>
+                  </DataGridColumn.Header>
+                  <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                      <Grid Margin="10 0">
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition />
+                          <ColumnDefinition Width="auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox Margin="0" Style="{StaticResource PopupDataGrid_TextBox}" Text="{Binding Value, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding ValueDisable, Converter={StaticResource NotBoolConverter}}" />
+                        <Button Grid.Column="1" BorderBrush="{StaticResource CompanyForeground}" Foreground="{StaticResource CompanyForeground}" Margin="0" Tag="responsebody" Style="{StaticResource VariablePopup_WhiteButtonStyle}" Width="40" Height="24" Click="{s:Action SelectVariable}" Visibility="{Binding ValueDisable, Converter={StaticResource NotBoolToVisibilityConverter}}">
+                          <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="4" Height="4" Fill="{StaticResource CompanyForeground}" />
+                            <Ellipse Width="4" Height="4" Fill="{StaticResource CompanyForeground}" Margin="4 0" />
+                            <Ellipse Width="4" Height="4" Fill="{StaticResource CompanyForeground}" />
+                          </StackPanel>
+                        </Button>
+                      </Grid>
+                    </DataTemplate>
+                  </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Width="1*" Header="参数描述">
+                  <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                      <TextBox Style="{StaticResource PopupDataGrid_TextBox}" Text="{Binding Description, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    </DataTemplate>
+                  </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Width="80">
+                  <DataGridColumn.Header>
+                    <Button Style="{StaticResource btnOperation}" HorizontalAlignment="Right" Tag="responsebody" Click="{s:Action AddItemHeader}">
+                      <Image Source="/Image/AddRound_Blue.png" Width="22" Height="22" />
+                    </Button>
+                  </DataGridColumn.Header>
+                  <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Style="{StaticResource btnOperation}" Tag="responsebody" Click="{s:Action DeleteItem}">
+                          <Image Source="/Image/Delete.png" Width="22" Height="22" />
+                        </Button>
+                        <Button Name="requestBodyAddBtn" Style="{StaticResource btnOperation}" Margin="4,0,9,0" Tag="responsebody" Click="{s:Action AddItem}">
+                          <Image Source="/Image/AddRound.png" Width="22" Height="22" />
+                        </Button>
+                        <Popup Name="menuPop" StaysOpen="False" PopupAnimation="Fade" Margin="0" AllowsTransparency="True" PlacementTarget="{Binding ElementName=requestBodyAddBtn}">
+                          <Grid HorizontalAlignment="Left">
+                            <Border BorderThickness="0" CornerRadius="0" Background="#FFFFFFFF" Margin="2">
+                              <StackPanel Margin="0">
+                                <MenuItem Style="{StaticResource poupMenu}" Header="添加相邻节点" Tag="responsebody" Click="{s:Action AddItem}" IsEnabled="{Binding Path=DataContext.CanAddBrother, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Window}}}" />
+                                <Border Height="3" BorderThickness="1" Background="#CCCCCC" />
+                                <MenuItem Style="{StaticResource poupMenu}" Header="添加子节点" Tag="responsebody" Click="{s:Action AddItem}" IsEnabled="{Binding Path=DataContext.CanAddChild, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Window}}}" />
+                              </StackPanel>
+                            </Border>
+                          </Grid>
+                        </Popup>
+                      </StackPanel>
+                    </DataTemplate>
+                  </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+              </DataGrid.Columns>
+            </DataGrid>
+          </TabItem>
+          <TabItem Header="示例值" Style="{StaticResource TabItem}">
+            <Grid Background="#454545">
+              <Grid.RowDefinitions>
+                <RowDefinition Height="auto" />
+                <RowDefinition />
+              </Grid.RowDefinitions>
+              <StackPanel Background="#454545" Orientation="Horizontal" HorizontalAlignment="Right" Margin="3">
+                <Button Grid.Column="2" BorderBrush="{StaticResource CompanyForeground}" Foreground="{StaticResource CompanyForeground}" Margin="0" Content="格式化" FontSize="14" Height="26" Style="{StaticResource VariablePopup_WhiteButtonStyle}" Width="80" Tag="responsebody" Click="{s:Action JsonFormat}" />
+                <Button BorderBrush="#F79A14" Foreground="#F79A14" Content="解析" Margin="20,0,0,0" FontSize="14" Height="26" Style="{StaticResource VariablePopup_WhiteButtonStyle}" Width="80" Tag="responsebody" Click="{s:Action ConvertJson}" />
+              </StackPanel>
+              <avalonEdit:TextEditor Name="responseBodyTextEditor" Grid.Row="1" FontSize="13" Padding="0,10" SyntaxHighlighting="JavaScript" Background="#535353" BorderBrush="#404040" BorderThickness="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Loaded="{s:Action ResponseBodyTextEditor_Loaded}" />
+            </Grid>
+          </TabItem>
+        </TabControl>
+        <Border Grid.Column="2" Grid.Row="0" Grid.RowSpan="7" BorderBrush="#404040" BorderThickness="1" Width="1" />
+        <StackPanel Grid.Column="3" Grid.Row="0" Grid.RowSpan="7" Margin="0,5,0,0" VerticalAlignment="Top" HorizontalAlignment="Right">
+          <Button Content="确认" Style="{StaticResource PopupConfimButton}" IsDefault="True" Margin="0,0,0,20" Command="{s:Action Save}" />
+          <Button Content="关闭" Style="{StaticResource PopupCloseButton}" Margin="0" Command="{s:Action Close}" />
+        </StackPanel>
+      </Grid>
+    </Grid>
+  </Border>
+</Window>

@@ -1,0 +1,89 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="SCMSExplorer.Development.Windows.Animation.Alarm.AlarmControlView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:SCMSExplorer.Development.Windows.Animation.Alarm" xmlns:s="https://github.com/canton7/Stylet" Height="770" Width="970" WindowStartupLocation="CenterScreen" Style="{StaticResource CommonWindowStyle}" Loaded="{s:Action Window_Loaded}">
+  <Border Style="{StaticResource Border_Shadow}">
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="40" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+      <Grid Row="0" ColumnSpan="2">
+        <Label Content="报警消息" Style="{StaticResource PopoupTilteLabel}" MouseMove="{s:Action Window_MouseMove}" />
+        <Button Style="{StaticResource WindowClose_Button}" Click="{s:Action CloseWindow}" />
+      </Grid>
+      <ScrollViewer Name="ContentScrollViewer" Grid.Row="1" VerticalScrollBarVisibility="Hidden">
+        <Grid Height="690" Width="930" Background="{StaticResource PopupBackgroundColor}">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="1.09*" />
+            <RowDefinition Height="46" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="120" />
+          </Grid.ColumnDefinitions>
+          <StackPanel Grid.Row="1" Grid.Column="1" Grid.RowSpan="2" Margin="0 25 0 0">
+            <Button Content="保存" Style="{StaticResource PopupConfimButton}" Click="{s:Action Confirm}" />
+            <Button Style="{StaticResource PopupCloseButton}" Margin="0 20 0 0" Content="关闭" Click="{s:Action CloseWindow}" />
+          </StackPanel>
+          <Grid Row="1">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition />
+              <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="43" />
+              <RowDefinition />
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="报警信息配置：" Foreground="#eeeeee" FontSize="12" Margin="18 20 0 0" />
+            <DataGrid Grid.Row="1" Grid.Column="0" Margin="15 0 0 0" AutoGenerateColumns="False" Style="{StaticResource PopupDataGrid}" ItemsSource="{Binding AlarmFormatList}" SelectedItem="{Binding CurrentAlarmFormat}">
+              <DataGrid.Columns>
+                <DataGridTextColumn IsReadOnly="True" Header="序号" Width="*" ElementStyle="{StaticResource DataGrid_TextBlock}" EditingElementStyle="{StaticResource DataGrid_TextBox}" Binding="{Binding NO}" />
+                <DataGridTextColumn IsReadOnly="True" Header="报警信息" Width="3*" ElementStyle="{StaticResource DataGrid_TextBlock}" EditingElementStyle="{StaticResource DataGrid_TextBox}" Binding="{Binding FormatItem}" />
+                <DataGridTemplateColumn Header="有效性" Width="100">
+                  <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                      <CheckBox Width="30" Margin="20 0" HorizontalAlignment="Left" Style="{StaticResource CheckBoxStyle}" IsChecked="{Binding IsChecked, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Click="{s:Action FormatItemClick}" />
+                    </DataTemplate>
+                  </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+              </DataGrid.Columns>
+            </DataGrid>
+            <TextBlock Grid.Row="0" Grid.Column="1" Text="展示配置：" Foreground="#eeeeee" FontSize="12" Margin="100 20 0 0" />
+            <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Vertical" Margin="100 0 0 0">
+              <CheckBox Content="显示列表字段" Foreground="#eeeeee" FontSize="12" Margin="0 9 0 0" HorizontalAlignment="Left" Style="{StaticResource CheckBoxStyle}" IsChecked="{Binding IsAlarmDataGridHeadersVisibility}" />
+              <CheckBox Content="显示消息数量" Foreground="#eeeeee" FontSize="12" Margin="0 20 0 0" HorizontalAlignment="Left" Style="{StaticResource CheckBoxStyle}" IsChecked="{Binding IsAlarmAmountVisibility}" />
+              <CheckBox Content="新消息展示在后" Foreground="#eeeeee" FontSize="12" Margin="0 20 0 0" HorizontalAlignment="Left" Style="{StaticResource CheckBoxStyle}" IsChecked="{Binding IsOrderByAsc}" />
+            </StackPanel>
+          </Grid>
+          <Grid Row="2" Margin="0 20 0 0">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="auto" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Label Grid.Column="0" Margin="18 0 0 0" Content="报警信息格式：" Foreground="#eeeeee" FontSize="12" Style="{StaticResource PopupLabel_Right2}" />
+            <TextBox Grid.Column="1" Foreground="#fefefe" FontSize="14" Style="{StaticResource WaterMarkTextBox}" Text="{Binding AlarmFormat, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+          </Grid>
+          <Grid Row="3">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="46" />
+              <RowDefinition />
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" Text="已关联报警点：" Foreground="#eeeeee" FontSize="12" Margin="18 27 0 0" />
+            <Button Content="批量选择报警点" Margin="0 20 0 0" HorizontalAlignment="Right" Width="106" Height="26" Background="#16a29d" BorderBrush="#16a29d" Foreground="#fefefe" FontSize="12" Style="{StaticResource PopupConfimButton}" Click="{s:Action AddAlarmTag}" />
+            <DataGrid Grid.Row="1" Grid.Column="0" Margin="15 10 0 20" AutoGenerateColumns="False" Style="{StaticResource PopupDataGrid}" ItemsSource="{Binding AlarmTagList}" SelectedItem="{Binding CurrentAlarmTag}">
+              <DataGrid.Columns>
+                <DataGridTextColumn IsReadOnly="True" Header="序号" Width="*" ElementStyle="{StaticResource DataGrid_TextBlock}" EditingElementStyle="{StaticResource DataGrid_TextBox}" Binding="{Binding NO}" />
+                <DataGridTextColumn IsReadOnly="True" Header="变量名" Width="3*" ElementStyle="{StaticResource DataGrid_TextBlock}" EditingElementStyle="{StaticResource DataGrid_TextBox}" Binding="{Binding TagName}" />
+                <DataGridTextColumn IsReadOnly="True" Header="报警类别" Width="3*" ElementStyle="{StaticResource DataGrid_TextBlock}" EditingElementStyle="{StaticResource DataGrid_TextBox}" Binding="{Binding AlarmType}" />
+                <DataGridTextColumn IsReadOnly="True" Header="报警文本" Width="3*" ElementStyle="{StaticResource DataGrid_TextBlock}" EditingElementStyle="{StaticResource DataGrid_TextBox}" Binding="{Binding AlarmText}" />
+                <DataGridTextColumn IsReadOnly="True" Header="报警设备" Width="3*" ElementStyle="{StaticResource DataGrid_TextBlock}" EditingElementStyle="{StaticResource DataGrid_TextBox}" Binding="{Binding AlarmDevice}" />
+                <DataGridTextColumn IsReadOnly="True" Header="报警级别" Width="3*" ElementStyle="{StaticResource DataGrid_TextBlock}" EditingElementStyle="{StaticResource DataGrid_TextBox}" Binding="{Binding AlarmLevel}" />
+              </DataGrid.Columns>
+            </DataGrid>
+          </Grid>
+        </Grid>
+      </ScrollViewer>
+    </Grid>
+  </Border>
+</Window>

@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="SCMSExplorer.Development.Windows.Animation.DataPanelConfigView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:SCMSExplorer.Development.Windows.Animation" xmlns:s="https://github.com/canton7/Stylet" WindowStartupLocation="CenterScreen" Height="740" Width="980" Style="{StaticResource CommonWindowStyle}" Loaded="{s:Action Window_Loaded}">
+  <Grid>
+    <Border Style="{StaticResource Border_Shadow}">
+      <Grid Background="{StaticResource PopupBackgroundColor}">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="40" />
+          <RowDefinition Height="auto" />
+          <RowDefinition Height="auto" />
+          <RowDefinition />
+        </Grid.RowDefinitions>
+        <Grid Row="0" ColumnSpan="2">
+          <Label Content="数据面板配置" Style="{StaticResource PopoupTilteLabel}" MouseMove="{s:Action Window_MouseMove}" />
+          <Button Style="{StaticResource WindowClose_Button}" Click="{s:Action CloseWindow}" />
+        </Grid>
+        <Grid Row="1">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="120" />
+          </Grid.ColumnDefinitions>
+          <StackPanel Grid.Row="1" Grid.Column="1" Margin="0 25 0 0">
+            <Button Content="确认" Style="{StaticResource PopupConfimButton}" Click="{s:Action Confirm}" />
+            <Button Content="关闭" Margin="0 20 0 0" Style="{StaticResource PopupCloseButton}" Click="{s:Action CloseWindow}" />
+          </StackPanel>
+          <Grid Row="1" Margin="20 0 0 0">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="auto" />
+              <RowDefinition Height="202" />
+            </Grid.RowDefinitions>
+            <StackPanel Orientation="Horizontal" Margin="10 20">
+              <Label Content="文本标签颜色：" Style="{StaticResource PopupLabel_Right3}" />
+              <Button Style="{StaticResource SelectColorButton}" Command="{s:Action SelectTextColor}" Background="{Binding TextColor, Converter={StaticResource StringToBrushConverter}}" />
+              <Border BorderBrush="#444444" BorderThickness="1" Width="2" Margin="40 5 20 5" />
+              <Label Content="单位颜色：" Style="{StaticResource PopupLabel_Right3}" />
+              <Button Style="{StaticResource SelectColorButton}" Command="{s:Action SelectUnitColor}" Background="{Binding UnitColor, Converter={StaticResource StringToBrushConverter}}" />
+              <Border BorderBrush="#444444" BorderThickness="1" Width="2" Margin="40 5 20 5" />
+              <Label Content="变量展示颜色：" Style="{StaticResource PopupLabel_Right3}" />
+              <Button Style="{StaticResource SelectColorButton}" Command="{s:Action SelectVariableColor}" Background="{Binding VariableColor, Converter={StaticResource StringToBrushConverter}}" />
+              <Label Content="最大显示位数：" Style="{StaticResource PopupLabel_Right3}" Margin="20 0 0 0" />
+              <TextBox Grid.Column="2" Style="{StaticResource WaterMarkTextBox}" Width="60" Text="{Binding MaxDisplayDigits}" />
+            </StackPanel>
+            <Grid Row="1">
+              <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition Height="36" />
+              </Grid.RowDefinitions>
+              <DataGrid AutoGenerateColumns="False" Style="{StaticResource PopupDataGrid}" SelectionMode="Single" Loaded="{s:Action DataGrid_Loaded}" ItemsSource="{Binding DataList}" SelectedItem="{Binding DataListItem}">
+                <DataGrid.Columns>
+                  <DataGridTextColumn IsReadOnly="True" Header="序号" Width="100" ElementStyle="{StaticResource DataGrid_TextBlock}" EditingElementStyle="{StaticResource DataGrid_TextBox}" Binding="{Binding NO}" />
+                  <DataGridTemplateColumn Header="文本标签" Width="1.5*">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <TextBox Style="{StaticResource PopupDataGrid_TextBox}" Text="{Binding DataText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                  <DataGridTemplateColumn Header="变量" Width="*">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <Grid>
+                          <TextBox Style="{StaticResource PopupDataGrid_TextBox}" Text="{Binding VariableName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Foreground="{Binding VariableNameForeground}" />
+                        </Grid>
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                  <DataGridTemplateColumn Header="单位" Width="*">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <TextBox Style="{StaticResource PopupDataGrid_TextBox}" Text="{Binding Unit, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                  <DataGridTemplateColumn Header="排序" Width="116">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <Grid Margin="14,0">
+                          <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                          </Grid.ColumnDefinitions>
+                          <Button Grid.Column="0" Style="{StaticResource PopupDataGrid_UpButton}" PreviewMouseLeftButtonDown="{s:Action SetItemUp}" IsEnabled="{Binding Up}" />
+                          <Button Grid.Column="1" Style="{StaticResource PopupDataGrid_DownButton}" PreviewMouseLeftButtonDown="{s:Action SetItemDown}" IsEnabled="{Binding Down}" />
+                          <Button Grid.Column="2" Style="{StaticResource PopupDataGrid_TopButton}" PreviewMouseLeftButtonDown="{s:Action SetItemTop}" IsEnabled="{Binding Up}" />
+                          <Button Grid.Column="3" Style="{StaticResource PopupDataGrid_LowButton}" PreviewMouseLeftButtonDown="{s:Action SetItemBottom}" IsEnabled="{Binding Down}" />
+                        </Grid>
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                </DataGrid.Columns>
+                <FrameworkElement.ContextMenu>
+                  <ContextMenu Style="{StaticResource ContextMenuStyle}">
+                    <MenuItem Header="删除" Click="{s:Action Delete}" />
+                  </ContextMenu>
+                </FrameworkElement.ContextMenu>
+              </DataGrid>
+              <Border Grid.Row="1" Style="{StaticResource DataGrid_PopupAddBorder}">
+                <Button Style="{StaticResource DataGrid_PopupAddButton}" Click="{s:Action Add}" />
+              </Border>
+            </Grid>
+          </Grid>
+        </Grid>
+        <Border Grid.Row="2" BorderBrush="#444444" BorderThickness="1" Opacity="0.5" Margin="0 20 0 0" />
+        <ContentControl Grid.Row="3" s:View.Model="{Binding CurrentSelectVariableUCViewModel}" />
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

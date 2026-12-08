@@ -1,0 +1,185 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:SCMSExplorer" xmlns:sycuc="clr-namespace:SYCUserControl;assembly=SYCUserControl" xmlns:syccc="clr-namespace:SYCCustomControl;assembly=SYCCustomControl" xmlns:sycs="clr-namespace:SCMSExplorerData;assembly=SCMSExplorerData">
+  <Style x:Key="ToolBoxLableStyle" TargetType="{x:Type Label}">
+    <Setter Property="Content" Value="文本显示框" />
+  </Style>
+  <Style x:Key="ToolBoxStaticTextBlockStyle" TargetType="{x:Type syccc:StaticTextBlock}">
+    <Setter Property="Foreground" Value="#FF000000" />
+  </Style>
+  <Style x:Key="ToolBoxStaticTextStyle" TargetType="{x:Type syccc:StaticText}">
+    <Setter Property="TextBox.TextWrapping" Value="Wrap" />
+    <Setter Property="TextBoxBase.AcceptsReturn" Value="True" />
+    <Setter Property="TextBoxBase.AcceptsTab" Value="True" />
+  </Style>
+  <Style x:Key="ToolBoxDataTextBlockStyle" TargetType="{x:Type syccc:DataTextBlock}">
+    <Setter Property="syccc:DataTextBlock.Text" Value="数值显示" />
+    <Setter Property="Foreground" Value="#FF000000" />
+    <Setter Property="Background" Value="#FFFFFFFF" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="BorderBrush" Value="#FF000000" />
+  </Style>
+  <Style x:Key="ToolBoxDynamicTextStyle" TargetType="{x:Type syccc:DynamicText}">
+    <Setter Property="syccc:DynamicText.Text" Value="动态文本" />
+  </Style>
+  <Style x:Key="ToolBoxButtonStyle" TargetType="{x:Type Button}">
+    <Setter Property="Foreground" Value="#FF000000" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style x:Key="ToolBoxCornerButtonStyle" TargetType="{x:Type syccc:CornerButton}">
+    <Setter Property="Foreground" Value="#FF000000" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style x:Key="ToolBoxSkipButtonStyle" TargetType="{x:Type syccc:SkipButton}">
+    <Setter Property="Foreground" Value="#FF000000" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style x:Key="ToolBoxTabModuleButtonStyle" TargetType="{x:Type syccc:TabModuleButton}">
+    <Setter Property="Foreground" Value="#FF000000" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style x:Key="ToolBoxPopupButtonStyle" TargetType="{x:Type syccc:PopupButton}">
+    <Setter Property="Foreground" Value="#FF000000" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style x:Key="ToolBoxPressButtonStyle" TargetType="{x:Type syccc:PressButton}">
+    <Setter Property="Foreground" Value="#FF000000" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style x:Key="ToolBoxSwitchButtonStyle" TargetType="{x:Type syccc:Switch}">
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style x:Key="ToolBoxTextBoxStyle" TargetType="{x:Type TextBox}">
+    <Setter Property="Text" Value="数值输入" />
+    <Setter Property="Foreground" Value="#FF000000" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+  </Style>
+  <Style x:Key="ToolBoxDataTextBoxStyle" TargetType="{x:Type syccc:DataTextBox}">
+    <Setter Property="Text" Value="数值输入" />
+    <Setter Property="TextBoxBase.IsReadOnly" Value="True" />
+    <Setter Property="Foreground" Value="#FF000000" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+  </Style>
+  <Style x:Key="ToolBoxRWTextBoxStyle" TargetType="{x:Type syccc:RWTextBox}">
+    <Setter Property="Text" Value="读写框" />
+    <Setter Property="TextBoxBase.IsReadOnly" Value="True" />
+    <Setter Property="Foreground" Value="#FF000000" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+  </Style>
+  <Style x:Key="ToolBoxMatrixGridStyle" TargetType="{x:Type syccc:MatrixGrid}">
+    <Setter Property="syccc:MatrixGrid.UseCellFill" Value="True" />
+    <Setter Property="Foreground" Value="#333333" />
+    <Setter Property="IsEnabled" Value="False" />
+  </Style>
+  <Style x:Key="ToolBoxMatrixGridSetStyle" TargetType="{x:Type syccc:MatrixGridSet}">
+    <Setter Property="syccc:MatrixGrid.UseCellFill" Value="True" />
+    <Setter Property="Foreground" Value="#333333" />
+    <Setter Property="IsEnabled" Value="False" />
+  </Style>
+  <Style x:Key="ToolBoxLineStyle" TargetType="{x:Type Line}">
+    <Setter Property="Fill" Value="#FF000000" />
+    <Setter Property="StrokeThickness" Value="2" />
+    <Setter Property="Stroke" Value="#FF000000" />
+  </Style>
+  <Style x:Key="ToolBoxRectangleStyle" TargetType="{x:Type Rectangle}">
+    <Setter Property="StrokeThickness" Value="2" />
+    <Setter Property="Stroke" Value="#FF000000" />
+    <Setter Property="Fill" Value="#FFFFFFFF" />
+  </Style>
+  <Style x:Key="ToolBoxEllipseStyle" TargetType="{x:Type Ellipse}">
+    <Setter Property="StrokeThickness" Value="2" />
+    <Setter Property="Stroke" Value="#FF000000" />
+    <Setter Property="Fill" Value="#FFFFFFFF" />
+  </Style>
+  <Style x:Key="ToolBoxSolidRectangleStyle" TargetType="{x:Type syccc:SolidRectangle}">
+    <Setter Property="syccc:SolidRectangle.StrokeThickness" Value="2" />
+    <Setter Property="syccc:SolidRectangle.Stroke" Value="#FF000000" />
+    <Setter Property="syccc:SolidRectangle.Fill" Value="#FFFFFFFF" />
+  </Style>
+  <Style x:Key="ToolBoxSolidEllipseStyle" TargetType="{x:Type syccc:SolidEllipse}">
+    <Setter Property="syccc:SolidEllipse.StrokeThickness" Value="2" />
+    <Setter Property="syccc:SolidEllipse.Stroke" Value="#FF000000" />
+    <Setter Property="syccc:SolidEllipse.Fill" Value="#FFFFFFFF" />
+  </Style>
+  <Style x:Key="ToolBoxLampStyle" TargetType="{x:Type syccc:CommonLamp}">
+    <Setter Property="Foreground" Value="#FF000000" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style x:Key="ToolBoxEllipseLampStyle" TargetType="{x:Type syccc:EllipseLamp}">
+    <Setter Property="Foreground" Value="#FF000000" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style x:Key="ToolBoxPieChartStyle" TargetType="{x:Type syccc:Charts}">
+    <Setter Property="FrameworkElement.Tag" Value="PieCharts" />
+    <Setter Property="syccc:Charts.ImageSource" Value="pack://application:,,,/Image/ComponentBox/PieChart.png" />
+  </Style>
+  <Style x:Key="ToolBoxDashBoardStyle" TargetType="{x:Type syccc:Charts}">
+    <Setter Property="FrameworkElement.Tag" Value="DashBoard" />
+    <Setter Property="syccc:Charts.ImageSource" Value="pack://application:,,,/Image/ComponentBox/DashBoard.png" />
+  </Style>
+  <Style x:Key="ToolBoxBarChartStyle" TargetType="{x:Type syccc:Charts}">
+    <Setter Property="FrameworkElement.Tag" Value="BarChart" />
+    <Setter Property="syccc:Charts.ImageSource" Value="pack://application:,,,/Image/ComponentBox/ColumnChart.png" />
+  </Style>
+  <Style x:Key="ToolBoxLineChartStyle" TargetType="{x:Type syccc:Charts}">
+    <Setter Property="FrameworkElement.Tag" Value="LineChart" />
+    <Setter Property="syccc:Charts.ImageSource" Value="pack://application:,,,/Image/ComponentBox/LineChart.png" />
+  </Style>
+  <Style x:Key="ToolBoxScatterPlotStyle" TargetType="{x:Type syccc:Charts}">
+    <Setter Property="FrameworkElement.Tag" Value="ScatterPlot" />
+    <Setter Property="syccc:Charts.ImageSource" Value="pack://application:,,,/Image/ComponentBox/ScatterPlot.png" />
+  </Style>
+  <Style x:Key="ToolBoxLineBarChartStyle" TargetType="{x:Type syccc:Charts}">
+    <Setter Property="FrameworkElement.Tag" Value="LineBarChart" />
+    <Setter Property="syccc:Charts.ImageSource" Value="pack://application:,,,/Image/ComponentBox/PolylineColumn.png" />
+  </Style>
+  <Style x:Key="ToolBoxParameterReportStyle" TargetType="{x:Type syccc:Charts}">
+    <Setter Property="FrameworkElement.Tag" Value="ParameterReport" />
+    <Setter Property="syccc:Charts.ImageSource" Value="pack://application:,,,/Image/ComponentBox/ParameterReport.png" />
+    <Setter Property="syccc:Charts.Text1" Value="1、拖拉控件，调整报表控件的大小和位置；" />
+    <Setter Property="syccc:Charts.Text2" Value="2、双击控件，在弹出窗口进行报表的配置。" />
+  </Style>
+  <Style x:Key="ToolBoxTDViewStyle" TargetType="{x:Type syccc:Charts}">
+    <Setter Property="FrameworkElement.Tag" Value="TDView" />
+    <Setter Property="syccc:Charts.ImageSource" Value="pack://application:,,,/Image/ComponentBox/TDWindow.png" />
+    <Setter Property="syccc:Charts.Text1" Value="1、拖拉控件，调整三维窗口的大小和位置；" />
+    <Setter Property="syccc:Charts.Text2" Value="2、双击控件，在弹出窗口进行三维窗口的配置。" />
+  </Style>
+  <Style x:Key="ToolBoxAlarmlStyle" TargetType="{x:Type syccc:MiddleControl}">
+    <Setter Property="syccc:MiddleControl.InitImage" Value="pack://application:,,,/Image/ComponentBox/AlarmInfo2.png" />
+    <Setter Property="syccc:MiddleControl.DesignedImage" Value="pack://application:,,,/Image/ComponentBox/AlarmInfo2.png" />
+  </Style>
+  <Style x:Key="ToolBoxSYCMediaPlayerStyle" TargetType="{x:Type syccc:MiddleControl}">
+    <Setter Property="syccc:MiddleControl.InitImage" Value="pack://application:,,,/Image/ComponentBox/MediaPlayer2.png" />
+    <Setter Property="syccc:MiddleControl.DesignedImage" Value="pack://application:,,,/Image/ComponentBox/MediaPlayer2.png" />
+  </Style>
+  <Style x:Key="ToolBoxOutputButtonStyle" TargetType="{x:Type syccc:OutputButton}">
+    <Setter Property="FrameworkElement.Tag" Value="OutputButton" />
+    <Setter Property="Foreground" Value="#FF000000" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style x:Key="ToolBoxAssociateDateTimePickerStyle" TargetType="{x:Type syccc:AssociateDateTimePicker}">
+    <Setter Property="FrameworkElement.Tag" Value="AssociateDateTimePicker" />
+  </Style>
+  <Style x:Key="ToolBoxTextImportStyle" TargetType="{x:Type syccc:TextImport}">
+    <Setter Property="FrameworkElement.Tag" Value="TextImport" />
+    <Setter Property="Foreground" Value="#FF000000" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style x:Key="ToolBoxPrintingButtonStyle" TargetType="{x:Type syccc:PrintingButton}">
+    <Setter Property="FrameworkElement.Tag" Value="PrintingButton" />
+    <Setter Property="Foreground" Value="#FF000000" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style x:Key="ToolBoxQueryButtonStyle" TargetType="{x:Type syccc:QueryButton}">
+    <Setter Property="FrameworkElement.Tag" Value="QueryButton" />
+    <Setter Property="Foreground" Value="#FF000000" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style x:Key="ToolBoxAssociateNumericalStyle" TargetType="{x:Type sycuc:AssociateNumerical}">
+    <Setter Property="FrameworkElement.Tag" Value="AssociateNumerical" />
+    <Setter Property="Foreground" Value="#FF000000" />
+  </Style>
+</ResourceDictionary>

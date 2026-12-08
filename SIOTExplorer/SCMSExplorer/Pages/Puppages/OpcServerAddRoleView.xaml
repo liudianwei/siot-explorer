@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="SCMSExplorer.Pages.Puppages.OpcServerAddRoleView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:SCMSExplorer.Pages.Puppages" xmlns:s="https://github.com/canton7/Stylet" Width="1210" Height="820" WindowStartupLocation="CenterScreen" Style="{StaticResource CommonWindowStyle}">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <Style x:Key="{x:Type TextBlock}" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource PopupTextBlock_Right}">
+        <Setter Property="Foreground" Value="#A8A8A8" />
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Border Style="{StaticResource Border_Shadow}">
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="40" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="auto" />
+      </Grid.RowDefinitions>
+      <Grid>
+        <Label Style="{StaticResource Popoup_TilteLabel}" Content="{Binding Title}" MouseMove="{s:Action Window_MouseMove}" />
+        <Button HorizontalAlignment="Right" Style="{StaticResource WindowClose_Button}" Click="{s:Action Close}" />
+      </Grid>
+      <Grid Row="1" Margin="20 10" MinHeight="220">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="auto" />
+          <RowDefinition Height="auto" />
+          <RowDefinition />
+        </Grid.RowDefinitions>
+        <TextBlock Grid.Row="1" Text="访问权限：" HorizontalAlignment="Left" />
+        <Grid Row="2" Margin="0 10">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250" />
+            <ColumnDefinition />
+          </Grid.ColumnDefinitions>
+          <TreeView HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="#343434" ItemsSource="{Binding TreeList}" TreeViewItem.Selected="{s:Action SelectedTreeItemChanged}" />
+          <DataGrid Name="dataGrid" Grid.Column="1" RowHeaderWidth="0" Margin="10 0" Style="{StaticResource CommonDataGrid}" Grid.Row="1" ItemsSource="{Binding DataItems}">
+            <DataGrid.Columns>
+              <DataGridTextColumn Width="auto" Header="序号" MinWidth="50" IsReadOnly="True" ElementStyle="{StaticResource DataGrid_TextBlockLeft}" EditingElementStyle="{StaticResource DataGrid_TextBox}" Binding="{Binding Number, UpdateSourceTrigger=PropertyChanged}" />
+              <DataGridTextColumn Width="*" Header="变量名称" IsReadOnly="True" ElementStyle="{StaticResource DataGrid_TextBlockLeft}" EditingElementStyle="{StaticResource DataGrid_TextBox}" Binding="{Binding Name}" />
+              <DataGridTextColumn Width="*" Header="描述" IsReadOnly="True" ElementStyle="{StaticResource DataGrid_TextBlockLeft}" EditingElementStyle="{StaticResource DataGrid_TextBox}" Binding="{Binding Desc}" />
+              <DataGridTextColumn Width="150" Header="数据类型" IsReadOnly="True" ElementStyle="{StaticResource DataGrid_TextBlockLeft}" EditingElementStyle="{StaticResource DataGrid_TextBox}" Binding="{Binding DataType}" />
+              <DataGridTemplateColumn Width="auto">
+                <DataGridColumn.Header>
+                  <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="允许读" Style="{StaticResource DataGrid_HeaderTextBlock}" />
+                    <CheckBox Style="{StaticResource checkBox}" Margin="5 0" IsChecked="{Binding DataContext.IsCheckedAllRead, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource AncestorType=Window}}" Checked="{s:Action SetAllRead}" Unchecked="{s:Action SetAllRead}" />
+                  </StackPanel>
+                </DataGridColumn.Header>
+                <DataGridTemplateColumn.CellTemplate>
+                  <DataTemplate>
+                    <CheckBox Style="{StaticResource checkBox}" HorizontalAlignment="Center" IsChecked="{Binding ReadEnable, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                  </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTemplateColumn Width="auto">
+                <DataGridColumn.Header>
+                  <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="允许写" Style="{StaticResource DataGrid_HeaderTextBlock}" />
+                    <CheckBox Style="{StaticResource checkBox}" Margin="5 0" IsChecked="{Binding DataContext.IsCheckedAllWrite, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource AncestorType=Window}}" Checked="{s:Action SetAllWrite}" Unchecked="{s:Action SetAllWrite}" />
+                  </StackPanel>
+                </DataGridColumn.Header>
+                <DataGridTemplateColumn.CellTemplate>
+                  <DataTemplate>
+                    <CheckBox Style="{StaticResource checkBox}" HorizontalAlignment="Center" IsChecked="{Binding WriteEnable, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                  </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+            </DataGrid.Columns>
+          </DataGrid>
+        </Grid>
+      </Grid>
+      <StackPanel Orientation="Horizontal" Grid.Row="2" HorizontalAlignment="Right" Margin="0,0,40,20">
+        <Button Style="{StaticResource PopupCloseButton}" Content="取消" Click="{s:Action Close}" />
+        <Button Content="保存" Style="{StaticResource PopupConfimButton}" Margin="20 0 0 0" IsDefault="True" Click="{s:Action Confirm}" />
+      </StackPanel>
+    </Grid>
+  </Border>
+</Window>

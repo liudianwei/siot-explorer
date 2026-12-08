@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>SYC.DataSetHelper</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net452</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup />
+  <ItemGroup>
+    <Reference Include="System.Data" />
+    <Reference Include="SYC.DataSetModel">
+      <HintPath>..\SYC.DataSetModel\bin\Release\net452\SYC.DataSetModel.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.DBConnectionHelper">
+      <HintPath>..\SYC.DBConnectionHelper\bin\Release\net452\SYC.DBConnectionHelper.dll</HintPath>
+    </Reference>
+    <Reference Include="ICSharpCode.SharpZipLib" />
+    <Reference Include="System.Core" />
+    <Reference Include="MySql.Data">
+      <HintPath>..\third_party\MySql.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.LogToFile">
+      <HintPath>..\SYC.LogToFile\bin\Release\net452\SYC.LogToFile.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

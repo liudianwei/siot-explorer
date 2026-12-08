@@ -1,0 +1,383 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="SCMSExplorer.Development.Windows.Animation.DashBoardChartView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:SCMSExplorer.Development.Windows.Animation" xmlns:converter="clr-namespace:SCMSExplorer" xmlns:sycUC="clr-namespace:SYCUserControl;assembly=SYCUserControl" xmlns:sycChart="clr-namespace:Chart;assembly=Chart" xmlns:tk="http://schemas.xceed.com/wpf/xaml/toolkit" xmlns:ds="clr-namespace:Chart.Dashboard.Data;assembly=Chart.Dashboard" xmlns:dsc="clr-namespace:Chart.Dashboard.Converters;assembly=Chart.Dashboard" xmlns:chart="http://www.shengyc.com/SCMS/Chart" xmlns:s="https://github.com/canton7/Stylet" WindowStartupLocation="CenterScreen" Style="{StaticResource CommonWindowStyle}" Height="960" Width="1640" Loaded="{s:Action Window_Loaded}">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="ChartSharedStyle.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <FrameworkElement x:Key="Prox" DataContext="{Binding}" />
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Border Style="{StaticResource Border_Shadow}">
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="40" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+      <ContentControl Visibility="Collapsed" Content="{StaticResource Prox}" />
+      <Grid>
+        <Label Content="仪表盘配置" Style="{StaticResource Popoup_TilteLabel}" MouseMove="{s:Action Window_MouseMove}" />
+        <Button HorizontalAlignment="Right" Style="{StaticResource WindowClose_Button}" Click="{s:Action CloseWindow}" />
+      </Grid>
+      <ScrollViewer Name="ContentScrollViewer" Grid.Row="1" VerticalScrollBarVisibility="Hidden">
+        <Grid Height="880" Width="1600" Background="{StaticResource PopupBackgroundColor}">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition />
+          </Grid.RowDefinitions>
+          <Grid Row="1" Margin="20">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition />
+              <ColumnDefinition Width="auto" />
+              <ColumnDefinition Width="auto" />
+            </Grid.ColumnDefinitions>
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition Width="20" />
+                <ColumnDefinition />
+              </Grid.ColumnDefinitions>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="0.8*" />
+                <RowDefinition Height="auto" />
+                <RowDefinition />
+              </Grid.RowDefinitions>
+              <Grid>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="auto" />
+                  <RowDefinition Height="auto" />
+                  <RowDefinition Height="auto" />
+                  <RowDefinition />
+                </Grid.RowDefinitions>
+                <TextBlock Style="{StaticResource textblock}" Text="变量配置" />
+                <Grid Row="1" Margin="20 0 0 0">
+                  <FrameworkElement.Resources>
+                    <ResourceDictionary>
+                      <Style x:Key="Data_ComboBoxStyle" TargetType="{x:Type ComboBox}" BasedOn="{StaticResource Popup_ComboBoxStyle}">
+                        <Setter Property="MinWidth" Value="100" />
+                      </Style>
+                    </ResourceDictionary>
+                  </FrameworkElement.Resources>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition />
+                  </Grid.ColumnDefinitions>
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="auto" />
+                    <RowDefinition Height="auto" />
+                  </Grid.RowDefinitions>
+                  <TextBlock Style="{StaticResource textblock2}" Grid.Row="1" Margin="0 0 0 10">数据关联：</TextBlock>
+                  <StackPanel Grid.Row="1" Grid.Column="1" Margin="10 0 0 10" Orientation="Horizontal">
+                    <FrameworkElement.Resources>
+                      <ResourceDictionary>
+                        <Style x:Key="{x:Type TextBlock}" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource textblock2}">
+                          <Setter Property="TextBlock.Padding" Value="15,0,0,0" />
+                          <Setter Property="Margin" Value="0" />
+                          <Setter Property="VerticalAlignment" Value="Center" />
+                        </Style>
+                      </ResourceDictionary>
+                    </FrameworkElement.Resources>
+                    <ComboBox Style="{StaticResource Data_ComboBoxStyle}" ItemContainerStyle="{StaticResource Property_ComboBoxItemStyle1}" ItemsSource="{x:Static ds:DashboardChartElement.SelectableSources}" DisplayMemberPath="Name" IsReadOnly="True" SelectedItem="{Binding Element.DataSource, Converter={x:Static chart:SharedConverters.DataSourceConverter}}" />
+                    <StackPanel Orientation="Horizontal">
+                      <FrameworkElement.Style>
+                        <Style TargetType="{x:Type StackPanel}">
+                          <Style.Triggers>
+                            <DataTrigger Value="{x:Static chart:DataSourceTypes.External}" Binding="{Binding Element.DataSource}">
+                              <Setter Property="Visibility" Value="Visible" />
+                            </DataTrigger>
+                          </Style.Triggers>
+                          <Setter Property="Visibility" Value="Collapsed" />
+                        </Style>
+                      </FrameworkElement.Style>
+                      <TextBlock Text="数据源：" />
+                      <ComboBox Style="{StaticResource Data_ComboBoxStyle}" ItemContainerStyle="{StaticResource Property_ComboBoxItemStyle1}" Width="100" DisplayMemberPath="Name" IsReadOnly="True" DataContext="{Binding Element.ExternalData}" ItemsSource="{Binding DataSources}" SelectedItem="{Binding DataSource, Mode=TwoWay}" />
+                      <TextBlock Text="数据集：" />
+                      <ComboBox Style="{StaticResource Data_ComboBoxStyle}" ItemContainerStyle="{StaticResource Property_ComboBoxItemStyle1}" Width="100" DisplayMemberPath="Name" IsReadOnly="True" DataContext="{Binding Element.ExternalData}" ItemsSource="{Binding DataSets}" SelectedItem="{Binding DataSourceSet, Mode=TwoWay}" />
+                    </StackPanel>
+                  </StackPanel>
+                </Grid>
+                <TextBlock Grid.Row="2" HorizontalAlignment="Left" Margin="20 0 0 8">
+                  <FrameworkElement.Style>
+                    <Style BasedOn="{StaticResource textblock2}" TargetType="{x:Type TextBlock}">
+                      <Setter Property="Text" Value="选择变量：" />
+                      <Style.Triggers>
+                        <DataTrigger Value="{x:Static chart:DataSourceTypes.External}" Binding="{Binding Element.DataSource}">
+                          <Setter Property="Text" Value="选择字段：" />
+                        </DataTrigger>
+                      </Style.Triggers>
+                    </Style>
+                  </FrameworkElement.Style>
+                </TextBlock>
+                <Grid Row="4" Margin="20 0 0 0">
+                  <DataGrid Style="{StaticResource PopupDataGrid}" AutoGenerateColumns="False" ItemsSource="{Binding Element.Variables}">
+                    <DataGrid.Columns>
+                      <DataGridTextColumn IsReadOnly="True" Header="序号" Width="70" ElementStyle="{StaticResource DataGrid_TextBlock}" EditingElementStyle="{StaticResource DataGrid_TextBox}" Binding="{Binding No}" />
+                      <DataGridTemplateColumn Header="维度名称" Width="*">
+                        <DataGridTemplateColumn.CellTemplate>
+                          <DataTemplate>
+                            <Grid>
+                              <TextBox Style="{StaticResource PopupDataGrid_TextBox}" Text="{Binding DimensionName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            </Grid>
+                          </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                      </DataGridTemplateColumn>
+                      <DataGridTemplateColumn Width="1.5*">
+                        <DataGridColumn.Header>
+                          <TextBlock>
+                            <FrameworkElement.Style>
+                              <Style TargetType="{x:Type TextBlock}">
+                                <Style.Triggers>
+                                  <DataTrigger Value="{x:Static chart:DataSourceTypes.External}" Binding="{Binding DataContext.Element.DataSource, Source={StaticResource Prox}}">
+                                    <Setter Property="Text" Value="选择字段" />
+                                  </DataTrigger>
+                                </Style.Triggers>
+                                <Setter Property="Text" Value="选择变量" />
+                              </Style>
+                            </FrameworkElement.Style>
+                          </TextBlock>
+                        </DataGridColumn.Header>
+                        <DataGridTemplateColumn.CellTemplate>
+                          <DataTemplate>
+                            <Grid Margin="0,0,2,0">
+                              <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                              </Grid.ColumnDefinitions>
+                              <TextBox VerticalAlignment="Center" Style="{StaticResource PopupDataGrid_TextBox}" Text="{Binding VariableName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" ToolTip="{Binding VariableName}" />
+                              <Border Grid.Column="1" BorderBrush="#666666" BorderThickness="1" Width="1" Height="30" Opacity="0.5" Margin="10 0" />
+                              <Button Grid.Column="2" BorderBrush="{StaticResource CompanyForeground}" Foreground="{StaticResource CompanyForeground}" Margin="0" Style="{StaticResource VariablePopup_WhiteButtonStyle}" Width="40" Height="30" Command="{s:Action SelectVariableName}">
+                                <StackPanel Orientation="Horizontal">
+                                  <Ellipse Width="4" Height="4" Fill="{StaticResource CompanyForeground}" />
+                                  <Ellipse Width="4" Height="4" Fill="{StaticResource CompanyForeground}" Margin="4 0" />
+                                  <Ellipse Width="4" Height="4" Fill="{StaticResource CompanyForeground}" />
+                                </StackPanel>
+                              </Button>
+                            </Grid>
+                          </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                      </DataGridTemplateColumn>
+                      <DataGridTemplateColumn Header="小数位数" Width="*">
+                        <DataGridTemplateColumn.CellTemplate>
+                          <DataTemplate>
+                            <TextBox Style="{StaticResource PopupDataGrid_TextBox}" Text="{Binding ValueDigit, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                          </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                      </DataGridTemplateColumn>
+                      <DataGridTemplateColumn Header="描述" Width="1*">
+                        <DataGridTemplateColumn.CellTemplate>
+                          <DataTemplate>
+                            <TextBox Style="{StaticResource PopupDataGrid_TextBox}" Text="{Binding Descript, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                          </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                      </DataGridTemplateColumn>
+                      <DataGridTemplateColumn Header="单位" Width="100">
+                        <DataGridTemplateColumn.CellTemplate>
+                          <DataTemplate>
+                            <TextBox Style="{StaticResource PopupDataGrid_TextBox}" Text="{Binding Unit, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                          </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                      </DataGridTemplateColumn>
+                      <DataGridTemplateColumn Header="颜色" Width="70">
+                        <DataGridTemplateColumn.CellTemplate>
+                          <DataTemplate>
+                            <Button Style="{StaticResource TextAnimation_GridButtonStyle}" Width="26" Height="26" Click="{s:Action SelectColour}" DataContext="{Binding ProvideBrush}" Background="{Binding Brush}" />
+                          </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                      </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                  </DataGrid>
+                </Grid>
+              </Grid>
+              <Border Style="{StaticResource border}" Grid.Row="1" Grid.ColumnSpan="3" Margin="0 20 20 20" />
+              <Grid Column="2" HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="0 32 0 0">
+                <FrameworkElement.Style>
+                  <Style TargetType="{x:Type Grid}">
+                    <Style.Triggers>
+                      <DataTrigger Value="{x:Static chart:DataSourceTypes.External}" Binding="{Binding Element.DataSource}">
+                        <Setter Property="Visibility" Value="Visible" />
+                      </DataTrigger>
+                    </Style.Triggers>
+                    <Setter Property="Visibility" Value="Collapsed" />
+                  </Style>
+                </FrameworkElement.Style>
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                  <Grid>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="*" />
+                      <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Border>
+                      <ContentControl Content="{Binding ExternalSettingView}" />
+                    </Border>
+                    <ContentControl Grid.Row="1" Content="{Binding FilterControlSelectionView}" />
+                  </Grid>
+                </ScrollViewer>
+              </Grid>
+              <Grid Row="2">
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="auto" />
+                  <RowDefinition />
+                </Grid.RowDefinitions>
+                <TextBlock Style="{StaticResource textblock}">样式配置</TextBlock>
+                <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                  <StackPanel>
+                    <GroupBox Style="{StaticResource GroupBoxStyle1}" Header="仪表盘量程">
+                      <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                          <TextBlock Style="{StaticResource textblock3}" Text="最小值：" Margin="0 0 0 0" Width="60" TextAlignment="Right" />
+                          <TextBox Style="{StaticResource WaterMarkTextBox}" Width="70" Margin="5 0 0 0" Text="{Binding Element.Variable.Range.Min, UpdateSourceTrigger=PropertyChanged}" />
+                          <TextBlock Style="{StaticResource textblock3}" Text="最大值：" Margin="50 0 0 0" Width="60" TextAlignment="Right" />
+                          <TextBox Style="{StaticResource WaterMarkTextBox}" Width="70" Margin="5 0" Text="{Binding Element.Variable.Range.Max, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0 10">
+                          <TextBlock Style="{StaticResource textblock3}" Text="分割段数：" />
+                          <TextBox Style="{StaticResource WaterMarkTextBox}" Width="70" Margin="5 0 0 0" Text="{Binding Element.Variable.Range.SplitSegments, UpdateSourceTrigger=PropertyChanged}" />
+                          <TextBlock Style="{StaticResource textblock3}" Text="刻度数：" Margin="50 0 0 0" Width="60" TextAlignment="Right" />
+                          <TextBox Style="{StaticResource WaterMarkTextBox}" Width="70" Margin="5 0 0 0" Text="{Binding Element.Variable.Range.Scale, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                          <StackPanel Orientation="Horizontal" IsEnabled="{Binding Element.ColorType, Converter={x:Static dsc:DashboardColorTypeBoolConverter.Instance}, ConverterParameter={x:Static ds:DashboardColorTypes.Multicolor}}">
+                            <TextBlock Style="{StaticResource textblock3}" Text="正常比例：" />
+                            <TextBox Style="{StaticResource UnitWaterMarkTextBox}" Width="70" Margin="5 0 0 0" Text="{Binding Element.Variable.Range.NormalScale, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                          </StackPanel>
+                          <Button HorizontalAlignment="Right" Grid.Column="1" Style="{StaticResource BackGround_ButtonStyle}" Margin="8,0,0,0" Visibility="{Binding Element.ColorType, Converter={x:Static dsc:DashboardColorTypeVisibilityConverter.Instance}, ConverterParameter={x:Static ds:DashboardColorTypes.Multicolor}}" Background="{Binding Element.Variable.Range.NormalColor, Converter={x:Static chart:SharedConverters.EntityBrushConverter}}" Click="{s:Action SetNormalColor}" />
+                          <Button HorizontalAlignment="Right" Grid.Column="1" Style="{StaticResource BackGround_ButtonStyle}" Margin="8,0,0,0" Visibility="{Binding Element.ColorType, Converter={x:Static dsc:DashboardColorTypeVisibilityConverter.Instance}, ConverterParameter={x:Static ds:DashboardColorTypes.Monochrome}}" Background="{Binding Element.Variable.Range.NormalLinearColor, Converter={x:Static chart:SharedConverters.EntityBrushConverter}}" Click="{s:Action SetNormalLinearColor}" />
+                          <StackPanel Orientation="Horizontal" Visibility="{Binding Element.ColorType, Converter={x:Static dsc:DashboardColorTypeVisibilityConverter.Instance}, ConverterParameter={x:Static ds:DashboardColorTypes.Multicolor}}">
+                            <TextBlock Style="{StaticResource textblock3}" Text="过渡比例：" Margin="16 0 0 0" />
+                            <TextBox Style="{StaticResource UnitWaterMarkTextBox}" Width="70" Margin="5 0" IsEnabled="False" Text="{Binding Element.Variable.Range.ExcessScale, UpdateSourceTrigger=PropertyChanged}" />
+                            <Button HorizontalAlignment="Right" Grid.Column="1" Style="{StaticResource BackGround_ButtonStyle}" Margin="8,0,0,0" Background="{Binding Element.Variable.Range.ExcessColor, Converter={x:Static chart:SharedConverters.ColorBrushConverter}}" Click="{s:Action SetExcessColor}" />
+                          </StackPanel>
+                          <StackPanel Orientation="Horizontal" Visibility="{Binding Element.ColorType, Converter={x:Static dsc:DashboardColorTypeVisibilityConverter.Instance}, ConverterParameter={x:Static ds:DashboardColorTypes.Multicolor}}">
+                            <TextBlock Style="{StaticResource textblock3}" Text="警告比例：" Margin="13 0 0 0" />
+                            <TextBox Style="{StaticResource UnitWaterMarkTextBox}" Width="70" Margin="5 0" Text="{Binding Element.Variable.Range.WarnScale, UpdateSourceTrigger=PropertyChanged}" />
+                            <Button HorizontalAlignment="Right" Grid.Column="1" Style="{StaticResource BackGround_ButtonStyle}" Margin="8,0,0,0" Background="{Binding Element.Variable.Range.WarnColor, Converter={x:Static chart:SharedConverters.ColorBrushConverter}}" Click="{s:Action SetWarnColor}" />
+                          </StackPanel>
+                        </StackPanel>
+                      </StackPanel>
+                    </GroupBox>
+                    <GroupBox Style="{StaticResource GroupBoxStyle1}" Header="标题">
+                      <StackPanel>
+                        <Grid Margin="0,0,0,10">
+                          <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                          </Grid.ColumnDefinitions>
+                          <TextBlock Style="{StaticResource textblock3}">图表标题：</TextBlock>
+                          <TextBox Style="{StaticResource WaterMarkTextBox}" Tag="请输入图表标题，不输入为空则不显示标题" Grid.Column="1" Margin="0 0 40 0" Text="{Binding Element.Title.Title, UpdateSourceTrigger=PropertyChanged}" />
+                        </Grid>
+                        <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                          <TextBlock Style="{StaticResource textblock3}" Text="水平对齐：" Margin="0 0 5 0" />
+                          <RadioButton Style="{StaticResource radiobutton}" GroupName="Align" Content="左对齐" IsChecked="{Binding Element.Title.Position, Converter={x:Static chart:SharedConverters.LeftTitlePositionConverter}}" />
+                          <RadioButton Style="{StaticResource radiobutton}" GroupName="Align" Content="居中" Margin="20 0" IsChecked="{Binding Element.Title.Position, Converter={x:Static chart:SharedConverters.CenterTitlePositionConverter}}" />
+                          <RadioButton Style="{StaticResource radiobutton}" GroupName="Align" Content="右对齐" IsChecked="{Binding Element.Title.Position, Converter={x:Static chart:SharedConverters.RightTitlePositionConverter}}" />
+                          <TextBlock Style="{StaticResource textblock3}" Text="显示：" Margin="50 0 5 0" />
+                          <CheckBox Style="{StaticResource checkBox}" Margin="10 0 0 0" IsChecked="{Binding Element.Title.Show}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0 10 0 0">
+                          <TextBlock Style="{StaticResource textblock3}" Text="颜色：" Margin="0 0 5 0" />
+                          <Button HorizontalAlignment="Right" Grid.Column="1" Style="{StaticResource BackGround_ButtonStyle}" Background="{Binding Element.Title.Color, Converter={x:Static chart:SharedConverters.ColorBrushConverter}}" Click="{s:Action SetTitleForeground}" />
+                          <TextBlock Style="{StaticResource textblock3}" Text="字号：" Margin="50 0 5 0" />
+                          <ComboBox Style="{StaticResource Popup_ComboBoxStyle}" ItemContainerStyle="{StaticResource Property_ComboBoxItemStyle1}" ItemsSource="{x:Static chart:KnowConstCollections.TitleFontSizes}" Width="70" IsReadOnly="True" SelectedItem="{Binding Element.Title.FontSize}" />
+                        </StackPanel>
+                      </StackPanel>
+                    </GroupBox>
+                    <GroupBox Style="{StaticResource GroupBoxStyle1}" Header="标签">
+                      <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                          <TextBlock Style="{StaticResource textblock3}" Text="刻度标签：" Margin="0 0 5 0" />
+                          <TextBlock Style="{StaticResource textblock3}" Text="字号：" Margin="0 0 5 0" />
+                          <ComboBox Style="{StaticResource Popup_ComboBoxStyle}" ItemContainerStyle="{StaticResource Property_ComboBoxItemStyle1}" ItemsSource="{x:Static chart:KnowConstCollections.TitleFontSizes}" Width="70" IsReadOnly="True" SelectedItem="{Binding Element.Variable.Tooltip.AxisLabelFontSize, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                          <TextBlock Style="{StaticResource textblock3}" Text="显示：" Margin="50 0 10 0" />
+                          <CheckBox Style="{StaticResource checkBox}" IsChecked="{Binding Element.Variable.Tooltip.AxisLabelShow, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0 10 0 0">
+                          <TextBlock Style="{StaticResource textblock3}" Text="详情标签：" Margin="0 0 5 0" />
+                          <TextBlock Style="{StaticResource textblock3}" Text="字号：" Margin="0 0 5 0" />
+                          <ComboBox Style="{StaticResource Popup_ComboBoxStyle}" ItemContainerStyle="{StaticResource Property_ComboBoxItemStyle1}" ItemsSource="{x:Static chart:KnowConstCollections.TitleFontSizes}" Width="70" IsReadOnly="True" SelectedItem="{Binding Element.Variable.Tooltip.SeriesDetailFontSize, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                          <TextBlock Style="{StaticResource textblock3}" Text="显示：" Margin="50 0 10 0" />
+                          <CheckBox Style="{StaticResource checkBox}" IsChecked="{Binding Element.Variable.Tooltip.SeriesDetailShow, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                          <TextBlock Style="{StaticResource textblock3}" Text="颜色：" Margin="50 0 5 0" />
+                          <Button HorizontalAlignment="Right" Grid.Column="1" Style="{StaticResource BackGround_ButtonStyle}" Background="{Binding Element.DetailColor, Converter={x:Static chart:SharedConverters.ColorBrushConverter}}" Click="{s:Action SetDetailColor}" />
+                        </StackPanel>
+                      </StackPanel>
+                    </GroupBox>
+                    <GroupBox Style="{StaticResource GroupBoxStyle1}" Header="提示框" Visibility="Collapsed">
+                      <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource textblock3}" Text="内容：" Margin="0 0 5 0" />
+                        <CheckBox Style="{StaticResource checkBox}" Content="维度" IsChecked="{Binding Element.Label.DimensionShow, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        <CheckBox Style="{StaticResource checkBox}" Content="数值" Margin="20 0" IsChecked="{Binding Element.Label.ValueShow, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                      </StackPanel>
+                    </GroupBox>
+                    <GroupBox Style="{StaticResource GroupBoxStyle1}" Header="配色方案">
+                      <StackPanel>
+                        <StackPanel Orientation="Horizontal" Grid.ColumnSpan="2">
+                          <TextBlock Style="{StaticResource textblock3}" Text="主题模式：" Margin="0 0 5 0" />
+                          <RadioButton Margin="0 0 5 0" Style="{StaticResource radiobutton}" GroupName="theme" Content="浅色" IsChecked="{Binding Element.ThemeType, Converter={x:Static chart:SharedConverters.ThemeTypeBoolConverter}, ConverterParameter={x:Static chart:ThemeTypes.Light}}" />
+                          <RadioButton Margin="0 0 5 0" Style="{StaticResource radiobutton}" GroupName="theme" Content="深色" IsChecked="{Binding Element.ThemeType, Converter={x:Static chart:SharedConverters.ThemeTypeBoolConverter}, ConverterParameter={x:Static chart:ThemeTypes.Dark}}" />
+                          <TextBlock Style="{StaticResource textblock3}" Text="背景颜色：" Margin="36 0 5 0" />
+                          <Button HorizontalAlignment="Right" Grid.Column="1" Style="{StaticResource BackGround_ButtonStyle}" Background="{Binding Element.BackgroundColor, Converter={x:Static chart:SharedConverters.ColorBrushConverter}}" Click="{s:Action SetBackGround}" />
+                        </StackPanel>
+                        <Grid Margin="0,10">
+                          <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                          </Grid.RowDefinitions>
+                          <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="auto" />
+                            <ColumnDefinition Width="30" />
+                            <ColumnDefinition />
+                          </Grid.ColumnDefinitions>
+                          <StackPanel Orientation="Horizontal" Grid.Row="1" Margin="0 10">
+                            <TextBlock Style="{StaticResource textblock3}" Text="风格三：" Margin="0 0 5 0" />
+                            <RadioButton Style="{StaticResource radioButton3}" GroupName="style" Tag="0" IsChecked="{Binding Element.SelectedColorSechemeIndex, Mode=OneWay, Converter={x:Static chart:SharedConverters.ThemeCheckConverter}, ConverterParameter=0}" Checked="{s:Action SetColorTheme}">
+                              <ItemsControl Style="{StaticResource ColorBlocks}" ItemsSource="{Binding Element.ColorSchemes[0].Colors}" />
+                            </RadioButton>
+                          </StackPanel>
+                          <StackPanel Orientation="Horizontal" Grid.Row="0">
+                            <TextBlock Style="{StaticResource textblock3}" Text="风格一：" Margin="0 0 5 0" />
+                            <RadioButton Style="{StaticResource radioButton3}" GroupName="lineStyle" Tag="0" Checked="{s:Action SetLinearColorTheme}" IsChecked="{Binding Element.SelectedLinearSchemeIndex, Mode=OneWay, Converter={x:Static chart:SharedConverters.ThemeCheckConverter}, ConverterParameter=0}">
+                              <ItemsControl Style="{StaticResource Dashboard.LinearColorBlocks}" ItemsSource="{Binding Element.LinearSchemes[0]}" />
+                            </RadioButton>
+                          </StackPanel>
+                          <StackPanel Orientation="Horizontal" Grid.Row="1" Grid.Column="2" Margin="0 10">
+                            <TextBlock Style="{StaticResource textblock3}" Text="风格四：" Margin="0 0 5 0" />
+                            <RadioButton Style="{StaticResource radioButton3}" GroupName="style" Tag="1" Checked="{s:Action SetColorTheme}" IsChecked="{Binding Element.SelectedColorSechemeIndex, Mode=OneWay, Converter={x:Static chart:SharedConverters.ThemeCheckConverter}, ConverterParameter=1}">
+                              <ItemsControl Style="{StaticResource ColorBlocks}" ItemsSource="{Binding Element.ColorSchemes[1].Colors}" />
+                            </RadioButton>
+                          </StackPanel>
+                          <StackPanel Orientation="Horizontal" Grid.Row="0" Grid.Column="2">
+                            <TextBlock Style="{StaticResource textblock3}" Text="风格二：" Margin="0 0 5 0" />
+                            <RadioButton Style="{StaticResource radioButton3}" GroupName="linearStyle" Tag="1" Checked="{s:Action SetLinearColorTheme}" IsChecked="{Binding Element.SelectedLinearSchemeIndex, Mode=OneWay, Converter={x:Static chart:SharedConverters.ThemeCheckConverter}, ConverterParameter=1}">
+                              <ItemsControl Style="{StaticResource Dashboard.LinearColorBlocks}" ItemsSource="{Binding Element.LinearSchemes[1]}" />
+                            </RadioButton>
+                          </StackPanel>
+                        </Grid>
+                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                          <TextBlock Style="{StaticResource textblock3}" Text="环形背景：" />
+                          <TextBlock Style="{StaticResource textblock3}" Text="显示" Margin="10 0 0 0" />
+                          <CheckBox Style="{StaticResource checkBox}" Margin="10 0 0 0" IsChecked="{Binding Element.ShowRingBackground, Mode=TwoWay}" />
+                        </StackPanel>
+                      </StackPanel>
+                    </GroupBox>
+                  </StackPanel>
+                </ScrollViewer>
+              </Grid>
+              <Border Style="{StaticResource border}" Grid.Row="2" Grid.Column="2" Margin="30 20 50 0" Padding="20">
+                <Grid Background="#00FFFFFF">
+                  <TextBlock Style="{StaticResource textblock3}" VerticalAlignment="Top" Margin="0 -28 0 0" Padding="10 0" Background="{StaticResource PopupBackgroundColor}">示例</TextBlock>
+                  <sycChart:DashBoardUserControl Loaded="{s:Action DashBoardUserControl_Loaded}" />
+                </Grid>
+              </Border>
+            </Grid>
+            <Border Grid.Column="1" Margin="0 10" Width="2" Style="{StaticResource border}" />
+            <StackPanel Grid.Column="2" Margin="20 10 0 0">
+              <Button Content="保存" Style="{StaticResource PopupConfimButton}" Click="{s:Action Confirm}" />
+              <Button Style="{StaticResource PopupCloseButton}" Margin="0 20 0 0" Content="关闭" Click="{s:Action CloseWindow}" />
+            </StackPanel>
+          </Grid>
+        </Grid>
+      </ScrollViewer>
+    </Grid>
+  </Border>
+</Window>

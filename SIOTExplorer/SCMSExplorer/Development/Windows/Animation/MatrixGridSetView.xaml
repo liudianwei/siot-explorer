@@ -1,0 +1,169 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="SCMSExplorer.Development.Windows.Animation.MatrixGridSetView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:SCMSExplorer.Development.Windows.Animation" xmlns:syc="clr-namespace:SYCCustomControl;assembly=SYCCustomControl" xmlns:xcee="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit" xmlns:s="https://github.com/canton7/Stylet" Height="580" Width="1004" WindowStartupLocation="CenterScreen" Style="{StaticResource CommonWindowStyle}" Loaded="{s:Action Window_Loaded}">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <Style x:Key="{x:Type xcee:ButtonSpinner}" TargetType="{x:Type xcee:ButtonSpinner}">
+        <Style.Resources>
+          <ResourceDictionary>
+            <SolidColorBrush x:Key="BckColor">#434343</SolidColorBrush>
+          </ResourceDictionary>
+        </Style.Resources>
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Background" Value="#00FFFFFF" />
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type xcee:ButtonSpinner}">
+              <Border Name="Border" BorderBrush="#00FFFFFF" BorderThickness="1" SnapsToDevicePixels="True" Background="{StaticResource BckColor}">
+                <FrameworkElement.Resources>
+                  <ResourceDictionary>
+                    <Style x:Key="{x:Type RepeatButton}" x:Name="RepBtn" TargetType="{x:Type RepeatButton}">
+                      <Setter Property="Background" Value="#00FFFFFF" />
+                      <Setter Property="BorderBrush" Value="#00FFFFFF" />
+                      <Setter Property="Foreground" Value="#00FFFFFF" />
+                      <Setter Property="Template">
+                        <Setter.Value>
+                          <ControlTemplate TargetType="{x:Type RepeatButton}">
+                            <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Stretch" ContentTemplate="{TemplateBinding ContentControl.ContentTemplate}" />
+                          </ControlTemplate>
+                        </Setter.Value>
+                      </Setter>
+                    </Style>
+                  </ResourceDictionary>
+                </FrameworkElement.Resources>
+                <Grid Height="{TemplateBinding FrameworkElement.Height}" Width="{TemplateBinding FrameworkElement.Width}">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <ContentPresenter Content="{TemplateBinding xcee:ButtonSpinner.Content}" Focusable="False" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" />
+                  <Grid Column="1" Width="Auto" Margin="0,0,5,0">
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="*" />
+                      <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <RepeatButton Name="PART_IncreaseButton" IsTabStop="{TemplateBinding Control.IsTabStop}" VerticalAlignment="Bottom" Margin="0,0,0,1">
+                      <ContentControl.ContentTemplate>
+                        <DataTemplate>
+                          <Border Background="{StaticResource BckColor}">
+                            <Image Source="/Image/Dynamic/icon_up.png" Width="11" Height="6" />
+                          </Border>
+                        </DataTemplate>
+                      </ContentControl.ContentTemplate>
+                    </RepeatButton>
+                    <RepeatButton Name="PART_DecreaseButton" IsTabStop="{TemplateBinding Control.IsTabStop}" Grid.Row="1" VerticalAlignment="Top" Margin="0,1,0,0" Background="{StaticResource BckColor}">
+                      <ContentControl.ContentTemplate>
+                        <DataTemplate>
+                          <Border Background="{StaticResource BckColor}">
+                            <Image Source="/Image/Dynamic/icon_down.png" Width="11" Height="6" />
+                          </Border>
+                        </DataTemplate>
+                      </ContentControl.ContentTemplate>
+                    </RepeatButton>
+                  </Grid>
+                </Grid>
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger SourceName="PART_IncreaseButton" Property="IsEnabled" Value="False" />
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="{x:Type xcee:IntegerUpDown}" TargetType="{x:Type xcee:IntegerUpDown}">
+        <Setter Property="Foreground" Value="#FFFFFFFF" />
+        <Setter Property="Background" Value="#434343" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="TextAlignment" Value="Center" />
+      </Style>
+      <Style x:Key="ListBoxItemStyle" TargetType="{x:Type ListBoxItem}">
+        <Setter Property="UIElement.SnapsToDevicePixels" Value="True" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Background" Value="#00FFFFFF" />
+        <Setter Property="BorderBrush" Value="#00FFFFFF" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type ListBoxItem}">
+              <Border Name="Bd" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Background="{TemplateBinding Control.Background}" Padding="{TemplateBinding Control.Padding}" SnapsToDevicePixels="True">
+                <ContentPresenter SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+              </Border>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Border Style="{StaticResource Border_Shadow}">
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="40" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+      <Grid Row="0" ColumnSpan="2">
+        <Label Content="矩阵设定" Style="{StaticResource PopoupTilteLabel}" MouseMove="{s:Action Window_MouseMove}" />
+        <Button Style="{StaticResource WindowClose_Button}" Click="{s:Action CloseWindow}" />
+      </Grid>
+      <ScrollViewer Name="ContentScrollViewer" Grid.Row="1" VerticalScrollBarVisibility="Hidden">
+        <Grid Height="500" Width="964" Background="#2A2A2A">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="15" />
+            <RowDefinition Height="36" />
+            <RowDefinition Height="50" />
+            <RowDefinition Height="42" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="30" />
+          </Grid.RowDefinitions>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="120" />
+          </Grid.ColumnDefinitions>
+          <StackPanel Grid.Row="1" Grid.RowSpan="5" Grid.Column="1" Margin="0 25 0 0">
+            <Button Content="保存" Style="{StaticResource PopupConfimButton}" Click="{s:Action Confirm}" />
+            <Button Style="{StaticResource PopupCloseButton}" Margin="0 20 0 0" Content="关闭" Click="{s:Action CloseWindow}" />
+          </StackPanel>
+          <StackPanel Grid.Row="2" Margin="30 0 20 0" Orientation="Horizontal" Height="26">
+            <TextBlock Foreground="#F5F5F5" FontSize="14" VerticalAlignment="Center" Text="单点矩阵控件：" />
+            <ComboBox Margin="19 0 0 0" Style="{StaticResource Popup_ComboBoxStyle}" ItemContainerStyle="{StaticResource Popup_ComboBoxItemStyle}" IsEditable="False" Width="160" ItemsSource="{Binding MatrixGridList}" SelectedItem="{Binding CurrentMatrixGrid}" />
+          </StackPanel>
+          <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="30 0 25 0">
+            <TextBlock Foreground="#F5F5F5" FontSize="14" VerticalAlignment="Center" Text="矩阵设定类型：" />
+            <ListBox Grid.Column="1" BorderThickness="0" Background="#00FFFFFF" ItemContainerStyle="{StaticResource ListBoxItemStyle}" ItemsSource="{Binding SetTypeList}" SelectedItem="{Binding CurrentSetType}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <StackPanel IsItemsHost="True" Orientation="Horizontal" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <RadioButton GroupName="SetType" Margin="20 0 0 0" FontSize="12" Height="20" Width="100" Style="{StaticResource Popup_RadioButtonStyle}" IsChecked="{Binding IsSelected}" Checked="{s:Action SetTypeChecked}" Content="{Binding Name}" />
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ListBox>
+          </StackPanel>
+          <Grid Row="4" RowSpan="2" Margin="30 0 20 0" Background="#222222" />
+          <StackPanel Grid.Row="4" Orientation="Horizontal" Margin="30 0 25 0">
+            <TextBlock Margin="19 0 0 0" Text="变量配置" Foreground="#F5F5F5" FontSize="14" VerticalAlignment="Center" />
+            <TextBlock Margin="15 0 0 0" Foreground="#AAAAAA" FontSize="14" VerticalAlignment="Center" Text="格式" />
+            <TextBox Margin="7 0 0 0" Foreground="#FFFFFF" Width="160" Height="26" Style="{StaticResource WaterMarkTextBox}" Text="{Binding MatrixGridFormat, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBlock Margin="9 0 0 0" Foreground="#AAAAAA" FontSize="14" VerticalAlignment="Center" Text="起始值" />
+            <xcee:IntegerUpDown Margin="11 0 0 0" Width="80" Height="26" Value="{Binding MatrixGridIndex, Mode=TwoWay}" ValueChanged="{s:Action MatrixGridIndexValueChanged}" />
+            <Button Content="快速配置" Margin="10 0 0 0" Height="26" Width="80" Background="#54DDFF" Foreground="#2A2A2A" FontSize="14" BorderThickness="0" Style="{StaticResource VariablePopup_WhiteButtonStyle}" Click="{s:Action ConfigMatrixGrid}" />
+            <Button Content="变量检测" Margin="70 0 0 0" Height="26" Width="80" Background="#FF9018" Foreground="#ffffff" FontSize="14" BorderThickness="0" Style="{StaticResource VariablePopup_WhiteButtonStyle}" Click="{s:Action CheckTag}" />
+            <Button Content="选择变量" Margin="10 0 0 0" Height="26" Width="80" Background="#18BAB4" Foreground="#ffffff" FontSize="14" BorderThickness="0" Style="{StaticResource VariablePopup_WhiteButtonStyle}" Click="{s:Action SelectTag}" />
+          </StackPanel>
+          <ScrollViewer Grid.Row="5" Margin="30 0 20 0" HorizontalScrollBarVisibility="Auto" Background="#222222" BorderThickness="1" BorderBrush="#2A2A2A" VerticalScrollBarVisibility="Auto" Loaded="{s:Action ScrollViewer_Loaded}" PreviewMouseWheel="{s:Action ScrollViewer_PreviewMouseWheel}">
+            <StackPanel>
+              <syc:MatrixGrid Margin="20 18 20 18" HorizontalAlignment="Left" VerticalAlignment="Top" Background="#404040" BorderBrush="#404040" Foreground="#FFFFFF" Loaded="{s:Action MatrixGrid_Loaded}" Width="{Binding MatrixGridWidth}" Height="{Binding MatrixGridHeight}" CanRefreshMatrixGrid="{Binding CanRefreshMatrixGrid}" MatrixGridRowDatas="{Binding MatrixGridRowDatas}" MatrixGridColumnDatas="{Binding MatrixGridColumnDatas}" MatrixGridDatas="{Binding MatrixGridDatas}" />
+            </StackPanel>
+          </ScrollViewer>
+          <Border Grid.Row="1" Grid.Column="0" Grid.RowSpan="6" Margin="0 30 0 30" HorizontalAlignment="Right" Width="1" Background="#333333" />
+        </Grid>
+      </ScrollViewer>
+    </Grid>
+  </Border>
+</Window>

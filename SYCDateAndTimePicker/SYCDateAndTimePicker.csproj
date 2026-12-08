@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>SYCDateAndTimePicker</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <UseWPF>True</UseWPF>
+    <TargetFramework>net452</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup>
+    <ApplicationConfig Remove="SYCDateAndTimePicker.dll.config" />
+    <ApplicationConfig Include="SYCDateAndTimePicker.dll.config" />
+    <Page Remove="SYCDateAndTimePicker\SYCCalendar.xaml" />
+    <Page Remove="SYCDateAndTimePicker\SYCDateTimePicker.xaml" />
+    <Page Include="SYCDateAndTimePicker\SYCCalendar.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="syccalendar.xaml" />
+    <Page Include="SYCDateAndTimePicker\SYCDateTimePicker.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="sycdatetimepicker.xaml" />
+    <Resource Remove="image\timerpicker.png" />
+    <Resource Include="image\timerpicker.png" LogicalName="image/timerpicker.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Core" />
+  </ItemGroup>
+</Project>

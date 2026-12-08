@@ -1,0 +1,146 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="SCMSExplorer.Pages.Puppages.ExpressionManageView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:SCMSExplorer.Pages.Puppages" xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit" xmlns:s="https://github.com/canton7/Stylet" Height="830" Width="1660" WindowStartupLocation="CenterScreen" Style="{StaticResource CommonWindowStyle}" Loaded="{s:Action Window_Loaded}" PreviewKeyDown="{s:Action Window_KeyDown}">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <Style x:Key="textButton" TargetType="{x:Type Button}" BasedOn="{StaticResource PopupCommonButton}">
+        <Setter Property="Height" Value="50" />
+        <Setter Property="Foreground" Value="#ffffff" />
+        <Setter Property="Background" Value="#71b842" />
+        <Setter Property="BorderBrush" Value="#00FFFFFF" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Margin" Value="6 10" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="Width" Value="80" />
+      </Style>
+      <Style x:Key="textTextBlock" TargetType="{x:Type TextBlock}">
+        <Setter Property="Foreground" Value="#0ce0ff" />
+        <Setter Property="Background" Value="#0d2f58" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="TextBlock.Padding" Value="10" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+      </Style>
+      <Style x:Key="laber" TargetType="{x:Type Label}">
+        <Setter Property="Foreground" Value="#ffffff" />
+        <Setter Property="Background" Value="#5e6570" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+      </Style>
+      <Style x:Key="laber2" TargetType="{x:Type Label}">
+        <Setter Property="Foreground" Value="#ffffff" />
+        <Setter Property="Background" Value="#124889" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Height" Value="30" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+      </Style>
+      <Style x:Key="border" TargetType="{x:Type Border}">
+        <Setter Property="BorderBrush" Value="#555555" />
+        <Setter Property="BorderThickness" Value="1" />
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Border Style="{StaticResource Border_Shadow}">
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="40" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+      <Grid>
+        <Label Content="公式配置" Style="{StaticResource Popoup_TilteLabel}" MouseMove="{s:Action Window_MouseMove}" />
+        <Button HorizontalAlignment="Right" Style="{StaticResource WindowClose_Button}" Click="{s:Action CloseWindow}" />
+      </Grid>
+      <ScrollViewer Name="ContentScrollViewer" Grid.Row="1" VerticalScrollBarVisibility="Hidden">
+        <Grid Height="750" Width="1620" Background="{StaticResource Popup_Background}">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition />
+          </Grid.RowDefinitions>
+          <Grid Row="1" Margin="20">
+            <Grid.RowDefinitions>
+              <RowDefinition />
+              <RowDefinition Height="auto" />
+            </Grid.RowDefinitions>
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="980" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <Border Style="{StaticResource border}">
+                <Grid>
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="auto" />
+                    <RowDefinition Height="auto" />
+                    <RowDefinition />
+                    <RowDefinition Height="20" />
+                    <RowDefinition Height="auto" />
+                    <RowDefinition />
+                  </Grid.RowDefinitions>
+                  <Label Content="自定义公式" Style="{StaticResource laber}" />
+                  <Label Grid.Row="1" Margin="20 30 20 0" Content="公式" Style="{StaticResource laber2}" />
+                  <ScrollViewer Grid.Row="2" Margin="20 0" VerticalScrollBarVisibility="Auto" Loaded="{s:Action FormulaText_Loaded}" ScrollChanged="{s:Action FormulaText_ScrollChanged}">
+                    <TextBlock Style="{StaticResource textTextBlock}" Text="{Binding FormulaText}" />
+                  </ScrollViewer>
+                  <Label Grid.Row="4" Margin="20 0" Content="公式描述" Style="{StaticResource laber2}" />
+                  <ScrollViewer Grid.Row="5" Margin="20 0 20 30" VerticalScrollBarVisibility="Auto" Loaded="{s:Action FormulaDescribeText_Loaded}" ScrollChanged="{s:Action FormulaDescribeText_ScrollChanged}">
+                    <TextBlock Style="{StaticResource textTextBlock}" Text="{Binding FormulaDescribeText}" />
+                  </ScrollViewer>
+                </Grid>
+              </Border>
+              <Border Style="{StaticResource border}" Grid.Column="1" Margin="10 0">
+                <Grid>
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="40" />
+                    <RowDefinition />
+                  </Grid.RowDefinitions>
+                  <Label Content="点击选择参数" Style="{StaticResource laber}" />
+                  <ContentControl Grid.Row="1" Margin="0 10" s:View.Model="{Binding CurrentSelectVariableUCViewModel}" />
+                </Grid>
+              </Border>
+              <Border Style="{StaticResource border}" Grid.Column="2">
+                <Grid>
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="40" />
+                    <RowDefinition Height="auto" />
+                    <RowDefinition Height="*" />
+                  </Grid.RowDefinitions>
+                  <Label Content="选择数字或运算符" Style="{StaticResource laber}" />
+                  <WrapPanel Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0 20 0 10">
+                    <Button Content="1" Style="{StaticResource textButton}" Click="{s:Action Button_Click}" />
+                    <Button Content="2" Style="{StaticResource textButton}" Click="{s:Action Button_Click}" />
+                    <Button Content="3" Style="{StaticResource textButton}" Click="{s:Action Button_Click}" />
+                    <Button Content="4" Style="{StaticResource textButton}" Click="{s:Action Button_Click}" />
+                    <Button Content="5" Style="{StaticResource textButton}" Click="{s:Action Button_Click}" />
+                    <Button Content="6" Style="{StaticResource textButton}" Click="{s:Action Button_Click}" />
+                    <Button Content="7" Style="{StaticResource textButton}" Click="{s:Action Button_Click}" />
+                    <Button Content="8" Style="{StaticResource textButton}" Click="{s:Action Button_Click}" />
+                    <Button Content="9" Style="{StaticResource textButton}" Click="{s:Action Button_Click}" />
+                    <Button Content="0" Style="{StaticResource textButton}" Click="{s:Action Button_Click}" />
+                    <Button Content="." Style="{StaticResource textButton}" Background="#42aeb2" Click="{s:Action Button_Click}" />
+                    <Button Content="←" Style="{StaticResource textButton}" Background="#9580ce" Click="{s:Action Button_Click}" />
+                    <Button Content="+" Style="{StaticResource textButton}" Background="#42aeb2" Click="{s:Action Button_Click}" />
+                    <Button Content="-" Style="{StaticResource textButton}" Background="#42aeb2" Click="{s:Action Button_Click}" />
+                    <Button Content="*" Style="{StaticResource textButton}" Background="#42aeb2" Click="{s:Action Button_Click}" />
+                    <Button Content="/" Style="{StaticResource textButton}" Background="#42aeb2" Click="{s:Action Button_Click}" />
+                    <Button Content="(" Style="{StaticResource textButton}" Background="#42aeb2" Click="{s:Action Button_Click}" />
+                    <Button Content=")" Style="{StaticResource textButton}" Background="#42aeb2" Click="{s:Action Button_Click}" />
+                  </WrapPanel>
+                  <StackPanel Grid.Row="2">
+                    <Button Content="插入系数" Style="{StaticResource textButton}" Background="#3e79e6" Width="264" Visibility="Hidden" Command="{s:Action InsertCommand}" />
+                    <Button Content="清空" Style="{StaticResource textButton}" Background="#666666" Width="264" Command="{s:Action ClearCommand}" />
+                  </StackPanel>
+                </Grid>
+              </Border>
+            </Grid>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Row="2" Margin="0 20 0 0">
+              <Button Content="取消" Style="{StaticResource PopupCloseButton}" Margin="20 0" Command="{s:Action CloseWindow}" />
+              <Button Content="确定" Style="{StaticResource PopupConfimButton}" Command="{s:Action SaveAndCloseWindow}" />
+            </StackPanel>
+          </Grid>
+        </Grid>
+      </ScrollViewer>
+    </Grid>
+  </Border>
+</Window>

@@ -1,0 +1,129 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="SYC.CustomMessageBox.SYCMessageBoxWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:system="clr-namespace:System;assembly=mscorlib" xmlns:local="clr-namespace:SYC.CustomMessageBox" x:Name="messageBoxWindow" WindowStartupLocation="CenterScreen" AllowsTransparency="True" Background="#00FFFFFF" WindowStyle="None" ResizeMode="NoResize" SizeToContent="Height" Width="400">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <FontFamily x:Key="SiYuanHei">pack://application;,,,/Resources/#思源黑体 CN Normal</FontFamily>
+      <FontFamily x:Key="SiYuanHeiBold">pack://application;,,,/Resources/#思源黑体 CN Bold</FontFamily>
+      <system:String x:Key="MessageBox_YES">是(YES)</system:String>
+      <system:String x:Key="MessageBox_NO">否(NO)</system:String>
+      <system:String x:Key="MessageBox_Confrim">确定</system:String>
+      <Style x:Key="Comfrim_ButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="FontFamily" Value="{StaticResource SiYuanHei}" />
+        <Setter Property="BorderBrush" Value="#00FFFFFF" />
+        <Setter Property="Background" Value="#f7c978" />
+        <Setter Property="Foreground" Value="#222222" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Name="border" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Background="{TemplateBinding Control.Background}" SnapsToDevicePixels="True">
+                <ContentPresenter Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" Margin="{TemplateBinding Control.Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter TargetName="border" Property="Border.Background" Value="#daaf62" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="Cancel_ButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="FontFamily" Value="{StaticResource SiYuanHei}" />
+        <Setter Property="BorderBrush" Value="#00FFFFFF" />
+        <Setter Property="Background" Value="#888888" />
+        <Setter Property="Foreground" Value="#222222" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Name="border" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Background="{TemplateBinding Control.Background}" SnapsToDevicePixels="True">
+                <ContentPresenter Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" Margin="{TemplateBinding Control.Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter TargetName="border" Property="Border.Background" Value="#777777" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="Close_ButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="FontFamily" Value="{StaticResource SiYuanHei}" />
+        <Setter Property="Width" Value="20" />
+        <Setter Property="Height" Value="20" />
+        <Setter Property="BorderBrush" Value="#00FFFFFF" />
+        <Setter Property="Background" Value="#00FFFFFF" />
+        <Setter Property="Foreground" Value="#00FFFFFF" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Name="border" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Background="{TemplateBinding Control.Background}" SnapsToDevicePixels="True">
+                <ContentPresenter Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" Margin="{TemplateBinding Control.Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter Property="UIElement.Opacity" Value="0.8" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Viewbox>
+    <Grid Width="400">
+      <Border Margin="10" Background="#f4f4f4" CornerRadius="2" BorderThickness="1" BorderBrush="#333333">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="40" />
+            <RowDefinition Height="auto" MinHeight="110" />
+            <RowDefinition Height="50" />
+          </Grid.RowDefinitions>
+          <Grid Row="0" Background="#e89e0e" MouseMove="Grid_MouseMove">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+              <Image Name="iconbutton" Width="22" Source="/Image/Warning.png" />
+              <Label FontSize="16" FontFamily="{StaticResource SiYuanHei}" Foreground="#ffffff" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Content="{Binding MessageBoxTitle}" />
+            </StackPanel>
+          </Grid>
+          <Grid Row="1" Margin="46 36 46 10" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="auto" />
+              <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <Image Name="iconText" Grid.Column="0" Width="22" Source="/Image/Warning.png" Visibility="Collapsed" />
+            <TextBlock Grid.Column="1" FontSize="16" FontFamily="{StaticResource SiYuanHei}" Foreground="#333333" TextWrapping="Wrap" LineHeight="28" Text="{Binding MessageBoxText}" />
+          </Grid>
+          <Grid Row="2" Margin="30 0 30 20">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="auto" />
+              <ColumnDefinition Width="auto" />
+              <ColumnDefinition Width="auto" />
+            </Grid.ColumnDefinitions>
+            <Button Name="NoButton" Grid.Column="0" Style="{StaticResource Cancel_ButtonStyle}" Content="{DynamicResource MessageBox_NO}" Margin="2 0" Width="102" Visibility="{Binding NoButtonVisibility}" Click="NoButton_Click" />
+            <Button Name="YesButton" IsDefault="True" Grid.Column="1" Style="{StaticResource Comfrim_ButtonStyle}" Content="{DynamicResource MessageBox_YES}" Margin="2 0" Width="102" Visibility="{Binding YesButtonVisibility}" Click="YesButton_Click" />
+            <Button Name="OkButton" IsDefault="True" Grid.Column="1" Style="{StaticResource Comfrim_ButtonStyle}" Content="{DynamicResource MessageBox_Confrim}" Margin="2 0" Width="102" Visibility="{Binding OkButtonVisibility}" Click="OkButton_Click" />
+            <Button Name="CancelButton" Grid.Column="2" Style="{StaticResource Cancel_ButtonStyle}" Margin="2 0" Content="取消" Width="102" Visibility="{Binding CancelButtonVisibility}" Click="CancelButton_Click" />
+          </Grid>
+        </Grid>
+      </Border>
+    </Grid>
+  </Viewbox>
+</Window>

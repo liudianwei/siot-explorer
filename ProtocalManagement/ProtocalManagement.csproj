@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>ProtocalManagement</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <UseWPF>True</UseWPF>
+    <TargetFramework>net452</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup>
+    <Page Remove="themes\generic.xaml" />
+    <Page Include="themes\generic.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="themes/generic.xaml" />
+    <Resource Remove="protocalconfigs\readme.txt" />
+    <Resource Include="protocalconfigs\readme.txt" LogicalName="protocalconfigs/readme.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\third_party\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core" />
+    <Reference Include="SYC.Common">
+      <HintPath>..\SYC.Common\bin\Release\net452\SYC.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI">
+      <HintPath>..\third_party\NPOI.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.LogToFile">
+      <HintPath>..\SYC.LogToFile\bin\Release\net452\SYC.LogToFile.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

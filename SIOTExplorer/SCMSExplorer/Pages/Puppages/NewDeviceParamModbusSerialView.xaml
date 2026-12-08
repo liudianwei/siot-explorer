@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="SCMSExplorer.Pages.Puppages.NewDeviceParamModbusSerialView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:SCMSExplorer.Pages.Puppages" xmlns:s="https://github.com/canton7/Stylet" xmlns:param="clr-namespace:SCMSExplorer.Pages.Puppages">
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition />
+      <RowDefinition Height="auto" />
+      <RowDefinition Height="auto" />
+    </Grid.RowDefinitions>
+    <param:ParamSettingControl />
+    <Grid Row="1">
+      <Grid.RowDefinitions>
+        <RowDefinition />
+        <RowDefinition />
+        <RowDefinition />
+      </Grid.RowDefinitions>
+      <Border Grid.Row="0" Margin="30 0" BorderThickness="1" BorderBrush="#FFFFFF" Opacity="0.2" VerticalAlignment="Bottom" />
+      <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="10,10,0,0">
+        <Button Content="新增站点" Style="{StaticResource VariablePopup_WhiteButtonStyle}" BorderBrush="#4bff60" Foreground="#4bff60" Click="{s:Action Add}" />
+        <Button Content="删除" ToolTip="至少保留一个站点" ToolTipService.ShowOnDisabled="True" Style="{StaticResource VariablePopup_WhiteButtonStyle}" Command="{Binding Delete}" />
+      </StackPanel>
+      <DataGrid Name="dataGrid" Grid.Row="2" Margin="30,10,30,10" ColumnHeaderHeight="30" Height="120" Style="{StaticResource PopupDataGrid}" Loaded="{s:Action DataGrid_Loaded}" ItemsSource="{Binding ModbusSerialContext.Sites}" SelectedItem="{Binding SelectedSite}">
+        <DataGrid.Columns>
+          <DataGridTemplateColumn Width="2*" Header="站点名称">
+            <DataGridTemplateColumn.CellTemplate>
+              <DataTemplate>
+                <TextBox Style="{StaticResource PopupDataGrid_TextBox}" Text="{Binding Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+              </DataTemplate>
+            </DataGridTemplateColumn.CellTemplate>
+          </DataGridTemplateColumn>
+          <DataGridTemplateColumn Width="*" Header="Addr站号">
+            <DataGridTemplateColumn.CellTemplate>
+              <DataTemplate>
+                <TextBox Style="{StaticResource PopupDataGrid_TextBox}" Text="{Binding Number, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+              </DataTemplate>
+            </DataGridTemplateColumn.CellTemplate>
+          </DataGridTemplateColumn>
+        </DataGrid.Columns>
+      </DataGrid>
+    </Grid>
+  </Grid>
+</UserControl>

@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="SCMSExplorer.PluginManagementView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:SCMSExplorer" xmlns:s="https://github.com/canton7/Stylet" Title="PluginManagementView" Width="1072" Height="560" WindowStartupLocation="CenterScreen" Style="{StaticResource CommonWindowStyle}">
+  <Grid>
+    <Border Style="{StaticResource Border_Shadow}">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="40" />
+          <RowDefinition Height="*" />
+          <RowDefinition Height="auto" />
+          <RowDefinition Height="auto" />
+        </Grid.RowDefinitions>
+        <Grid>
+          <Label Content="插件管理" Style="{StaticResource Popoup_TilteLabel}" MouseMove="{s:Action Window_MouseMove}" />
+          <Button HorizontalAlignment="Right" Style="{StaticResource WindowClose_Button}" Click="{s:Action Close}" />
+        </Grid>
+        <Grid Margin="20 10" Row="1">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition />
+          </Grid.RowDefinitions>
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="插件类型：" Style="{StaticResource PopupTextBlock_Right}" Margin="0,0,10,0" />
+            <ComboBox FontSize="14" Background="#333333" BorderBrush="#404040" Width="190" Style="{StaticResource Popup_ComboBoxStyle2}" SelectedItem="{Binding SelectedPluginType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" ItemsSource="{Binding PluginTypes}" />
+            <TextBlock Text="搜索：" Style="{StaticResource PopupTextBlock_Right}" Margin="10,0,10,0" />
+            <TextBox Width="290" Style="{StaticResource TextBoxStyle_WaterMark}" Tag="请输入关键字" Height="36" Text="{Binding SearchKey, UpdateSourceTrigger=PropertyChanged}" />
+            <Button Content="查询" Style="{StaticResource CommonButton2}" Height="36" Width="80" BorderThickness="0" Background="#53CDEC" Foreground="#333333" VerticalAlignment="Center" Margin="10 0" Padding="15 0" Click="{s:Action Search}" />
+            <CheckBox Style="{StaticResource CheckBoxStyle}" Width="auto" Margin="10,5" Content="筛选当前工程插件" IsChecked="{Binding IsCurrentProject}" Visibility="{Binding IsCurrentProject, Converter={StaticResource NullToVisibilityConverter}}" />
+          </StackPanel>
+          <DataGrid Name="dataGrid" Grid.Row="1" RowHeaderWidth="0" Margin="0 10 0 5" Style="{StaticResource DebugCommonDataGridStyle}" ColumnHeaderStyle="{StaticResource DataGrid_SmallColumnLeftHeaderStyle}" Loaded="{s:Action DataGrid_Loaded}" ItemsSource="{Binding DataItems}" SelectedItem="{Binding SelectDataItem}">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="序号" Width="50" IsReadOnly="True" ElementStyle="{StaticResource DataGrid_TextBlockLeft}" EditingElementStyle="{StaticResource DataGrid_TextBox}" Binding="{Binding No}" />
+              <DataGridTextColumn Header="插件名称" MinWidth="180" IsReadOnly="True" ElementStyle="{StaticResource DataGrid_TextBlockLeft}" EditingElementStyle="{StaticResource DataGrid_TextBox}" Binding="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
+              <DataGridTextColumn Header="插件类型" Width="auto" IsReadOnly="True" ElementStyle="{StaticResource DataGrid_TextBlockLeft}" EditingElementStyle="{StaticResource DataGrid_TextBox}" Binding="{Binding Type, UpdateSourceTrigger=PropertyChanged}" />
+              <DataGridTextColumn Header="本地版本" Width="120" IsReadOnly="True" ElementStyle="{StaticResource DataGrid_TextBlockLeft}" EditingElementStyle="{StaticResource DataGrid_TextBox}" Binding="{Binding Version, UpdateSourceTrigger=PropertyChanged}" />
+              <DataGridTextColumn Header="分类" Width="120" IsReadOnly="True" ElementStyle="{StaticResource DataGrid_TextBlockLeft}" EditingElementStyle="{StaticResource DataGrid_TextBox}" Binding="{Binding DeviceType, UpdateSourceTrigger=PropertyChanged}" />
+              <DataGridTextColumn Header="厂家" Width="180" IsReadOnly="True" ElementStyle="{StaticResource DataGrid_TextBlockLeft}" EditingElementStyle="{StaticResource DataGrid_TextBox}" Binding="{Binding Suppiler, UpdateSourceTrigger=PropertyChanged}" />
+              <DataGridTextColumn Header="型号" Width="230" IsReadOnly="True" ElementStyle="{StaticResource DataGrid_TextBlockLeft}" EditingElementStyle="{StaticResource DataGrid_TextBox}" Binding="{Binding Model, UpdateSourceTrigger=PropertyChanged}" />
+            </DataGrid.Columns>
+          </DataGrid>
+        </Grid>
+        <TextBox Foreground="#FFFF0000" Grid.Row="2" AcceptsReturn="True" Margin="10 0" TextWrapping="WrapWithOverflow" Style="{StaticResource DataGrid_TextBoxLeft}" FontSize="14" Text="{Binding LackedPluginsName, StringFormat=提示：软件缺少工程所使用的{0}驱动包, UpdateSourceTrigger=PropertyChanged}" Visibility="{Binding LackedPluginsName, Converter={StaticResource NullToVisibilityConverter}}" />
+        <StackPanel Orientation="Horizontal" Grid.Row="3" HorizontalAlignment="Right" Margin="0,0,20,40">
+          <Button Style="{StaticResource PopupCloseButton}" Content="导出" Click="{s:Action Export}" Visibility="{Binding OnlyEnableInstall, Converter={StaticResource NotBoolToVisibilityConverter}}" />
+          <Button Style="{StaticResource PopupCloseButton}" Content="卸载" Margin="10 0" BorderBrush="#DC3232" Background="#DC3232" Foreground="#FFFFFFFF" Click="{s:Action UnInstall}" Visibility="{Binding OnlyEnableInstall, Converter={StaticResource NotBoolToVisibilityConverter}}" />
+          <Button Content="安装" Style="{StaticResource PopupConfimButton}" Click="{s:Action Install}" />
+        </StackPanel>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

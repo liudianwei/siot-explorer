@@ -1,0 +1,282 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="SCMSExplorer.Pages.Puppages.InternalArchiveView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:SCMSExplorer.Pages.Puppages" xmlns:s="https://github.com/canton7/Stylet" SizeToContent="Height" Width="640" WindowStartupLocation="CenterScreen" Style="{StaticResource CommonWindowStyle}" Loaded="{s:Action Window_Loaded}">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <Style x:Key="textTextBlock" TargetType="{x:Type TextBlock}">
+        <Setter Property="Foreground" Value="#ffffff" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="TextBlock.Padding" Value="0" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Style.Triggers>
+          <Trigger Property="IsEnabled" Value="False">
+            <Setter Property="UIElement.Opacity" Value="0.5" />
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+      <Style x:Key="textTextBlock2" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource textTextBlock}">
+        <Setter Property="Width" Value="80" />
+        <Setter Property="TextBlock.TextAlignment" Value="Left" />
+      </Style>
+      <Style x:Key="radiobutton" TargetType="{x:Type RadioButton}" BasedOn="{StaticResource Popup_RadioButtonStyle}">
+        <Setter Property="Foreground" Value="#ffffff" />
+        <Setter Property="FontSize" Value="14" />
+      </Style>
+      <Style x:Key="checkBox" TargetType="{x:Type CheckBox}" BasedOn="{StaticResource CheckBoxStyle}">
+        <Setter Property="Foreground" Value="#ffffff" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Width" Value="auto" />
+        <Setter Property="Height" Value="20" />
+      </Style>
+      <Style x:Key="ASButton" TargetType="{x:Type Button}">
+        <Setter Property="Height" Value="26" />
+        <Setter Property="Width" Value="80" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Background" Value="#54ddff" />
+        <Setter Property="BorderBrush" Value="#54ddff" />
+        <Setter Property="Foreground" Value="#333333" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="UIElement.Opacity" Value="1" />
+        <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Name="border" CornerRadius="2" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Background="{TemplateBinding Control.Background}" SnapsToDevicePixels="True">
+                <ContentPresenter Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" Margin="{TemplateBinding Control.Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter Property="UIElement.Opacity" Value="0.9" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter Property="UIElement.Opacity" Value="0.8" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+          <Trigger Property="IsEnabled" Value="False">
+            <Setter Property="UIElement.Opacity" Value="0.5" />
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Border Style="{StaticResource Border_Shadow}">
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="40" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+      <Grid>
+        <Label Content="数据归档配置" Style="{StaticResource Popoup_TilteLabel}" MouseMove="{s:Action Window_MouseMove}" />
+        <Button HorizontalAlignment="Right" Style="{StaticResource WindowClose_Button}" Click="{s:Action CloseWindow}" />
+      </Grid>
+      <ScrollViewer Name="ContentScrollViewer" Grid.Row="1" VerticalScrollBarVisibility="Hidden">
+        <Grid Width="600" Background="{StaticResource VariablePopup_RightBackground}">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <Grid Row="1" Margin="20">
+            <Grid.RowDefinitions>
+              <RowDefinition />
+              <RowDefinition Height="auto" />
+            </Grid.RowDefinitions>
+            <Border BorderBrush="#555555" BorderThickness="1" Padding="20 30">
+              <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                  <CheckBox Style="{StaticResource checkBox}" Content="历史归档（记录实时数据）" IsChecked="{Binding HistoricalArchive}" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0 20 0 0" IsEnabled="{Binding HistoricalArchive}">
+                  <TextBlock Style="{StaticResource textTextBlock2}" Text="记录频率：" />
+                  <TextBlock Style="{StaticResource textTextBlock}" Text="每" Margin="0 0 10 0" />
+                  <TextBox Style="{StaticResource WaterMarkTextBox2}" Width="72" Text="{Binding RecordingFrequencyMinute, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" />
+                  <StackPanel Width="20" Margin="0 0 0 0" Height="26">
+                    <Button Height="12" Width="18" BorderThickness="1" Margin="0 1 0 0" Background="#00FFFFFF" BorderBrush="#ffffff" Style="{StaticResource ASButton}" Command="{s:Action AddHistoryMinute}">
+                      <Path Stroke="#FF000000" StrokeThickness="0" Fill="#FFFFFFFF" Canvas.Top="0" Canvas.Left="0">
+                        <Path.Data>
+                          <PathGeometry>
+                            <PathGeometry.Figures>
+                              <PathFigure StartPoint="4,0" IsClosed="True">
+                                <LineSegment Point="0,4" />
+                                <LineSegment Point="8,4" />
+                              </PathFigure>
+                            </PathGeometry.Figures>
+                          </PathGeometry>
+                        </Path.Data>
+                      </Path>
+                    </Button>
+                    <Button Height="12" Width="18" BorderThickness="1" Margin="0 0 0 0" Background="#00FFFFFF" BorderBrush="#ffffff" Style="{StaticResource ASButton}" Command="{s:Action ReduceHistoryMinute}">
+                      <Path Stroke="#FF000000" StrokeThickness="0" Fill="#FFFFFFFF" Canvas.Top="0" Canvas.Left="0">
+                        <Path.Data>
+                          <PathGeometry>
+                            <PathGeometry.Figures>
+                              <PathFigure StartPoint="0,0" IsClosed="True">
+                                <LineSegment Point="8,0" />
+                                <LineSegment Point="4,4" />
+                              </PathFigure>
+                            </PathGeometry.Figures>
+                          </PathGeometry>
+                        </Path.Data>
+                      </Path>
+                    </Button>
+                  </StackPanel>
+                  <TextBlock Style="{StaticResource textTextBlock}" Text="分" Margin="10 0" />
+                  <TextBox Style="{StaticResource WaterMarkTextBox2}" Width="72" Text="{Binding RecordingFrequencySecond, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" />
+                  <StackPanel Width="20" Margin="0 0 0 0" Height="26">
+                    <Button Height="12" Width="18" BorderThickness="1" Margin="0 1 0 0" Background="#00FFFFFF" BorderBrush="#ffffff" Style="{StaticResource ASButton}" Command="{s:Action AddHistorySecond}">
+                      <Path Stroke="#FF000000" StrokeThickness="0" Fill="#FFFFFFFF" Canvas.Top="0" Canvas.Left="0">
+                        <Path.Data>
+                          <PathGeometry>
+                            <PathGeometry.Figures>
+                              <PathFigure StartPoint="4,0" IsClosed="True">
+                                <LineSegment Point="0,4" />
+                                <LineSegment Point="8,4" />
+                              </PathFigure>
+                            </PathGeometry.Figures>
+                          </PathGeometry>
+                        </Path.Data>
+                      </Path>
+                    </Button>
+                    <Button Height="12" Width="18" BorderThickness="1" Margin="0 0 0 0" Background="#00FFFFFF" BorderBrush="#ffffff" Style="{StaticResource ASButton}" Command="{s:Action ReduceHistorySecond}">
+                      <Path Stroke="#FF000000" StrokeThickness="0" Fill="#FFFFFFFF" Canvas.Top="0" Canvas.Left="0">
+                        <Path.Data>
+                          <PathGeometry>
+                            <PathGeometry.Figures>
+                              <PathFigure StartPoint="0,0" IsClosed="True">
+                                <LineSegment Point="8,0" />
+                                <LineSegment Point="4,4" />
+                              </PathFigure>
+                            </PathGeometry.Figures>
+                          </PathGeometry>
+                        </Path.Data>
+                      </Path>
+                    </Button>
+                  </StackPanel>
+                  <TextBlock Style="{StaticResource textTextBlock}" Text="秒" Margin="10 0" />
+                </StackPanel>
+                <Border BorderBrush="#555555" BorderThickness="1" Height="1" Margin="0 28" />
+                <StackPanel Orientation="Horizontal">
+                  <CheckBox Style="{StaticResource checkBox}" Content="统计归档（记录统计数据，包括小时、日、周、月、季、年）" IsChecked="{Binding StatisticalArchive}" />
+                </StackPanel>
+                <StackPanel IsEnabled="{Binding EnableStatisticalArchive}" Visibility="{Binding CanEditStatisticalArchive, Converter={x:Static s:BoolToVisibilityConverter.Instance}}">
+                  <StackPanel Orientation="Horizontal" Margin="0 20 0 0">
+                    <TextBlock Style="{StaticResource textTextBlock2}" Text="统计类型：" />
+                    <RadioButton Style="{StaticResource radiobutton}" Content="瞬时量" GroupName="StatisticsTypes" Margin="0 0 30 0" IsChecked="{Binding Instantaneous}" />
+                    <RadioButton Style="{StaticResource radiobutton}" Content="累计量" GroupName="StatisticsTypes" IsChecked="{Binding Cumulative}" />
+                  </StackPanel>
+                  <StackPanel Orientation="Horizontal" Margin="0 20 0 0" IsEnabled="{Binding Cumulative}">
+                    <TextBlock Style="{StaticResource textTextBlock2}" Text="量程：" />
+                    <TextBox Style="{StaticResource WaterMarkTextBox2}" Tag="下限值" Width="100" Text="{Binding RangeLowerLimit}" />
+                    <TextBlock Style="{StaticResource textTextBlock}" Text="—" Margin="10 0" />
+                    <TextBox Style="{StaticResource WaterMarkTextBox2}" Tag="上限值" Width="100" Text="{Binding RangeUpperLimit}" />
+                  </StackPanel>
+                  <StackPanel Orientation="Horizontal" Margin="0 20 0 0">
+                    <TextBlock Style="{StaticResource textTextBlock2}" Text="统计维度：" />
+                    <RadioButton Style="{StaticResource radiobutton}" GroupName="StatisticalDimension" Margin="0 0 30 0" Content="{Binding CheckBoxContent}" IsChecked="{Binding AverageOrSum}" />
+                    <RadioButton Style="{StaticResource radiobutton}" Content="最大" GroupName="StatisticalDimension" Margin="0 0 30 0" IsChecked="{Binding Max}" />
+                    <RadioButton Style="{StaticResource radiobutton}" Content="最小" GroupName="StatisticalDimension" Margin="0 0 30 0" IsChecked="{Binding Min}" />
+                  </StackPanel>
+                  <StackPanel Orientation="Horizontal" Margin="0 20 0 0" IsEnabled="{Binding StatisticalArchive}">
+                    <TextBlock Style="{StaticResource textTextBlock2}" Text="误差时间范围：" Width="auto" />
+                    <TextBox Style="{StaticResource WaterMarkTextBox2}" Width="72" Text="{Binding TimeRange, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" />
+                    <StackPanel Width="20" Margin="0 0 0 0" Height="26">
+                      <Button Height="12" Width="18" BorderThickness="1" Margin="0 1 0 0" Background="#00FFFFFF" BorderBrush="#ffffff" Style="{StaticResource ASButton}" Command="{s:Action AddRangeMinute}">
+                        <Path Stroke="#FF000000" StrokeThickness="0" Fill="#FFFFFFFF" Canvas.Top="0" Canvas.Left="0">
+                          <Path.Data>
+                            <PathGeometry>
+                              <PathGeometry.Figures>
+                                <PathFigure StartPoint="4,0" IsClosed="True">
+                                  <LineSegment Point="0,4" />
+                                  <LineSegment Point="8,4" />
+                                </PathFigure>
+                              </PathGeometry.Figures>
+                            </PathGeometry>
+                          </Path.Data>
+                        </Path>
+                      </Button>
+                      <Button Height="12" Width="18" BorderThickness="1" Margin="0 0 0 0" Background="#00FFFFFF" BorderBrush="#ffffff" Style="{StaticResource ASButton}" Command="{s:Action ReduceRangeMinute}">
+                        <Path Stroke="#FF000000" StrokeThickness="0" Fill="#FFFFFFFF" Canvas.Top="0" Canvas.Left="0">
+                          <Path.Data>
+                            <PathGeometry>
+                              <PathGeometry.Figures>
+                                <PathFigure StartPoint="0,0" IsClosed="True">
+                                  <LineSegment Point="8,0" />
+                                  <LineSegment Point="4,4" />
+                                </PathFigure>
+                              </PathGeometry.Figures>
+                            </PathGeometry>
+                          </Path.Data>
+                        </Path>
+                      </Button>
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource textTextBlock}" Text="分" Margin="10 0" />
+                  </StackPanel>
+                  <StackPanel Orientation="Horizontal" Margin="0 20 0 0" IsEnabled="{Binding StatisticalArchive}">
+                    <TextBlock Style="{StaticResource textTextBlock2}" Text="正常数值范围：" Width="auto" />
+                    <TextBox Style="{StaticResource WaterMarkTextBox2}" Tag="下限值" Width="100" Text="{Binding NormalLowRang}" />
+                    <TextBlock Style="{StaticResource textTextBlock}" Text="—" Margin="10 0" />
+                    <TextBox Style="{StaticResource WaterMarkTextBox2}" Tag="上限值" Width="100" Text="{Binding NormalHighRang}" />
+                  </StackPanel>
+                  <StackPanel Orientation="Horizontal" Margin="0 20 0 0" IsEnabled="{Binding StatisticalArchive}">
+                    <TextBlock Style="{StaticResource textTextBlock2}" Text="生成系统变量：" Width="auto" />
+                    <CheckBox Style="{StaticResource checkBox}" Content="小时" IsChecked="{Binding HourSystemVariable}" />
+                    <CheckBox Style="{StaticResource checkBox}" Content="日" Margin="20,0,0,0" IsChecked="{Binding DaySystemVariable}" />
+                    <CheckBox Style="{StaticResource checkBox}" Content="周" Margin="20,0,0,0" IsChecked="{Binding WeekSystemVariable}" />
+                    <CheckBox Style="{StaticResource checkBox}" Content="月" Margin="20,0,0,0" IsChecked="{Binding MonthSystemVariable}" />
+                    <CheckBox Style="{StaticResource checkBox}" Content="季" Margin="20,0,0,0" IsChecked="{Binding QuarterSystemVariable}" />
+                    <CheckBox Style="{StaticResource checkBox}" Content="年" Margin="20,0,0,0" IsChecked="{Binding YearSystemVariable}" />
+                  </StackPanel>
+                  <StackPanel Orientation="Horizontal" Margin="0 20 0 0" Visibility="{Binding ShiftVisibility}" IsEnabled="{Binding ShiftEnabledInView}">
+                    <CheckBox Style="{StaticResource checkBox}" Content="作为班次数据（勾选后，当前变量在数据展示、公式计算及统计归档时，用所&#xD;选班次的数据代替）" Height="40" IsChecked="{Binding IsShift}" />
+                  </StackPanel>
+                  <Grid Margin="0 20 0 0" Height="93" Visibility="{Binding ShiftVisibility}" IsEnabled="{Binding IsShift}">
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="*" />
+                      <RowDefinition Height="*" />
+                      <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="80" />
+                      <ColumnDefinition Width="2*" />
+                      <ColumnDefinition Width="2*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Style="{StaticResource textTextBlock2}" Text="班次选择：" Margin="0" HorizontalAlignment="Left" />
+                    <RadioButton Style="{StaticResource radiobutton}" Grid.Row="0" Grid.Column="1" GroupName="ShiftDimension" Content="{Binding Shift1Name}" IsChecked="{Binding Shift1}" Visibility="{Binding Shift1Visibility}" />
+                    <RadioButton Style="{StaticResource radiobutton}" Grid.Row="0" Grid.Column="2" GroupName="ShiftDimension" Content="{Binding Shift2Name}" IsChecked="{Binding Shift2}" Visibility="{Binding Shift2Visibility}" />
+                    <RadioButton Style="{StaticResource radiobutton}" Grid.Row="1" Grid.Column="1" GroupName="ShiftDimension" Content="{Binding Shift3Name}" IsChecked="{Binding Shift3}" Visibility="{Binding Shift3Visibility}" />
+                    <RadioButton Style="{StaticResource radiobutton}" Grid.Row="1" Grid.Column="2" GroupName="ShiftDimension" Content="{Binding Shift4Name}" IsChecked="{Binding Shift4}" Visibility="{Binding Shift4Visibility}" />
+                    <RadioButton Style="{StaticResource radiobutton}" Grid.Row="2" Grid.Column="1" GroupName="ShiftDimension" Content="{Binding Shift5Name}" IsChecked="{Binding Shift5}" Visibility="{Binding Shift5Visibility}" />
+                    <RadioButton Style="{StaticResource radiobutton}" Grid.Row="2" Grid.Column="2" GroupName="ShiftDimension" Content="{Binding Shift6Name}" IsChecked="{Binding Shift6}" Visibility="{Binding Shift6Visibility}" />
+                  </Grid>
+                </StackPanel>
+                <StackPanel IsEnabled="False" Visibility="{Binding CanEditStatisticalArchive, Converter={x:Static s:BoolToVisibilityConverter.InverseInstance}}">
+                  <StackPanel Orientation="Horizontal" Margin="0 20 0 0">
+                    <TextBlock Style="{StaticResource textTextBlock2}" Text="统计类型：" />
+                    <RadioButton Style="{StaticResource radiobutton}" Content="瞬时量" GroupName="StatisticsTypes2" Margin="0 0 30 0" IsChecked="{Binding Instantaneous}" />
+                    <RadioButton Style="{StaticResource radiobutton}" Content="累计量" GroupName="StatisticsTypes2" IsChecked="{Binding Cumulative}" />
+                  </StackPanel>
+                  <StackPanel Orientation="Horizontal" Margin="0 20 0 0">
+                    <TextBlock Style="{StaticResource textTextBlock2}" Text="统计维度：" />
+                    <RadioButton Style="{StaticResource radiobutton}" GroupName="StatisticalDimension2" Margin="0 0 30 0" Content="{Binding CheckBoxContent}" IsChecked="{Binding AverageOrSum}" />
+                    <RadioButton Style="{StaticResource radiobutton}" Content="最大" GroupName="StatisticalDimension2" Margin="0 0 30 0" IsChecked="{Binding Max}" />
+                    <RadioButton Style="{StaticResource radiobutton}" Content="最小" GroupName="StatisticalDimension2" Margin="0 0 30 0" IsChecked="{Binding Min}" />
+                  </StackPanel>
+                </StackPanel>
+              </StackPanel>
+            </Border>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Row="1" Margin="0 20 0 0">
+              <Button Content="取消" Style="{StaticResource PopupCloseButton}" Margin="20 0" Command="{s:Action CloseWindow}" />
+              <Button Content="确定" Style="{StaticResource PopupConfimButton}" Command="{s:Action SaveAndCloseWindow}" />
+            </StackPanel>
+          </Grid>
+        </Grid>
+      </ScrollViewer>
+    </Grid>
+  </Border>
+</Window>

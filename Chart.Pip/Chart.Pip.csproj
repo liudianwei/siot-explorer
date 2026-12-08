@@ -1,0 +1,69 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Chart.Pip</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net452</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup>
+    <ApplicationConfig Remove="Chart.Pip.dll.config" />
+    <ApplicationConfig Include="Chart.Pip.dll.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="SYC.Tool.Model.Chart">
+      <HintPath>..\SYC.Tool.Model.Chart\bin\Release\net452\SYC.Tool.Model.Chart.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.Tool.Model">
+      <HintPath>..\SYC.Tool.Model\bin\Release\net452\SYC.Tool.Model.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions">
+      <HintPath>..\third_party\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core" />
+    <Reference Include="Ao.Middleware">
+      <HintPath>..\third_party\Ao.Middleware.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection">
+      <HintPath>..\third_party\Microsoft.Extensions.DependencyInjection.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\third_party\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.DataSetModel">
+      <HintPath>..\SYC.DataSetModel\bin\Release\net452\SYC.DataSetModel.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="SYC.InfluxService">
+      <HintPath>..\SYC.InfluxService\bin\Release\net452\SYC.InfluxService.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.MYSQl">
+      <HintPath>..\SYC.MYSQl\bin\Release\net452\SYC.MYSQl.dll</HintPath>
+    </Reference>
+    <Reference Include="SIOTExplorer.BaseDb">
+      <HintPath>..\SIOTExplorer.BaseDb\bin\Release\net452\SIOTExplorer.BaseDb.dll</HintPath>
+    </Reference>
+    <Reference Include="StatisticsDataBase">
+      <HintPath>..\StatisticsDataBase\bin\Release\net452\StatisticsDataBase.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.Common">
+      <HintPath>..\SYC.Common\bin\Release\net452\SYC.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.DataSetHelper">
+      <HintPath>..\SYC.DataSetHelper\bin\Release\net452\SYC.DataSetHelper.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.DataService">
+      <HintPath>..\SYC.DataService\bin\Release\net452\SYC.DataService.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.LogToFile">
+      <HintPath>..\SYC.LogToFile\bin\Release\net452\SYC.LogToFile.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework">
+      <HintPath>..\third_party\EntityFramework.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

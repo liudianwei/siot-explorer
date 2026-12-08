@@ -1,0 +1,200 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="SCMSExplorer.Pages.TabPages.IntefaceHttpView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local="clr-namespace:SCMSExplorer" xmlns:rg="clr-namespace:unvell.ReoGrid;assembly=unvell.ReoGrid" xmlns:sys="clr-namespace:System;assembly=mscorlib" xmlns:uc="clr-namespace:SYCUserControl;assembly=SYCUserControl" xmlns:s="https://github.com/canton7/Stylet" xmlns:tabpages="clr-namespace:SCMSExplorer.Pages.TabPages">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="../../../Resources/IntefaceResources.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <ScrollViewer Name="ContentScrollViewer" VerticalScrollBarVisibility="Hidden">
+    <Grid Name="ContentGrid" Height="{Binding ContentGridHeight}" Width="{Binding ContentGridWidth}">
+      <Grid Background="#464646">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="auto" />
+          <RowDefinition />
+        </Grid.RowDefinitions>
+        <Border BorderBrush="#666666" BorderThickness="1" Margin="20 10">
+          <DockPanel Margin="20 15">
+            <StackPanel Orientation="Horizontal">
+              <Label Width="40" Margin="0 0 0 0" Style="{StaticResource S7SelectAddressView_Label}" Content="数量" />
+              <TextBox Style="{StaticResource VariablePopup_TextBox}" Text="{Binding AddItemsCount, UpdateSourceTrigger=PropertyChanged}" />
+              <Button Content="批量添加" Style="{StaticResource VariablePopup_WhiteButtonStyle}" BorderBrush="#4bff60" Foreground="#4bff60" Margin="10 0 0 0" Click="{s:Action AddItems}" />
+              <Button Content="新增 " Style="{StaticResource VariablePopup_WhiteButtonStyle}" BorderBrush="#4bff60" Foreground="#4bff60" Click="{s:Action Add}" />
+              <Button Content="删除 " Style="{StaticResource VariablePopup_WhiteButtonStyle}" Click="{s:Action Delete}" />
+              <Button Content="保存" Style="{StaticResource VariablePopup_WhiteButtonStyle}" BorderBrush="{StaticResource CompanyForeground}" Foreground="{StaticResource CompanyForeground}" Click="{s:Action Save}" />
+              <Button Content="导入 " Style="{StaticResource VariablePopup_WhiteButtonStyle}" BorderBrush="#ffa12e" Foreground="#ffa12e" Click="{s:Action Import}" />
+              <Button Content="导出 " Style="{StaticResource VariablePopup_WhiteButtonStyle}" BorderBrush="#ffa12e" Foreground="#ffa12e" Click="{s:Action Export}" />
+            </StackPanel>
+          </DockPanel>
+        </Border>
+        <DataGrid Name="dataGrid" Style="{StaticResource CommonDataGrid}" Grid.Row="1" Loaded="{s:Action DataGrid_Loaded}" ItemsSource="{Binding DataItems}" SelectedItem="{Binding SelectDataItem}">
+          <DataGrid.Columns>
+            <DataGridTextColumn Width="auto" ElementStyle="{StaticResource DataGrid_TextBlock}" IsReadOnly="True" Binding="{Binding Sequence, UpdateSourceTrigger=PropertyChanged}">
+              <DataGridColumn.Header>
+                <uc:DataGridHead Header="序号" Tag="Sequence" DataGridAscending="{s:Action DataGrid_Ascending}" DataGridDescending="{s:Action DataGrid_Descending}" />
+              </DataGridColumn.Header>
+            </DataGridTextColumn>
+            <DataGridTemplateColumn Width="*">
+              <DataGridColumn.Header>
+                <uc:DataGridHead Header="接口名称" Tag="Name" DataGridAscending="{s:Action DataGrid_Ascending}" DataGridDescending="{s:Action DataGrid_Descending}" />
+              </DataGridColumn.Header>
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <TextBox Style="{StaticResource DataGrid_TextBox}" Text="{Binding Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTemplateColumn Width="120">
+              <DataGridColumn.Header>
+                <uc:DataGridHead Header="请求类型" Tag="RequestType" DataGridAscending="{s:Action DataGrid_Ascending}" DataGridDescending="{s:Action DataGrid_Descending}" />
+              </DataGridColumn.Header>
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <ComboBox ItemsSource="{Binding Path=DataContext.IntefaceHttpTypes, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type UserControl}}}" SelectedItem="{Binding Path=RequestType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" SelectionChanged="{s:Action RequestTypeSelectionChanged}" DropDownOpened="{s:Action RequestTypeDropDownOpened}" DropDownClosed="{s:Action RequestTypeDropDownClosed}">
+                    <FrameworkElement.Style>
+                      <Style BasedOn="{StaticResource DataGrid_ComboBoxStyle1}" TargetType="{x:Type ComboBox}">
+                        <Setter Property="Foreground" Value="#54DDFF" />
+                        <Style.Triggers>
+                          <Trigger Property="Selector.SelectedItem" Value="POST">
+                            <Setter Property="Foreground" Value="#FF7F7F" />
+                          </Trigger>
+                          <Trigger Property="Selector.SelectedItem" Value="Publish">
+                            <Setter Property="Foreground" Value="#FF7F7F" />
+                          </Trigger>
+                        </Style.Triggers>
+                      </Style>
+                    </FrameworkElement.Style>
+                  </ComboBox>
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTemplateColumn Width="1.8*">
+              <DataGridColumn.HeaderTemplate>
+                <DataTemplate>
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal">
+                      <TextBlock Text="URL" Style="{StaticResource DataGrid_HeaderTextBlock}" />
+                      <Image Source="/Image/QuestionMark.png" Width="20" Height="20" Margin="5,0,0,0" ToolTip="{Binding DataContext.URLColumnToolTips, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type UserControl}}}" />
+                    </StackPanel>
+                    <Grid Column="1" HorizontalAlignment="Right" Margin="10 0 0 0">
+                      <Grid.RowDefinitions>
+                        <RowDefinition />
+                        <RowDefinition />
+                      </Grid.RowDefinitions>
+                      <Button Style="{StaticResource DataGridSort_Button}" Tag="URL" Click="{s:Action DataGrid_Ascending}">
+                        <Path Style="{StaticResource DataGridSort_PathStyle}" RenderTransformOrigin="0.5,0.5">
+                          <UIElement.RenderTransform>
+                            <TransformGroup>
+                              <RotateTransform Angle="-180" />
+                            </TransformGroup>
+                          </UIElement.RenderTransform>
+                        </Path>
+                      </Button>
+                      <Button Style="{StaticResource DataGridSort_Button}" Grid.Row="1" Tag="URL" Click="{s:Action DataGrid_Descending}">
+                        <Path Style="{StaticResource DataGridSort_PathStyle}" />
+                      </Button>
+                    </Grid>
+                  </Grid>
+                </DataTemplate>
+              </DataGridColumn.HeaderTemplate>
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <TextBox Style="{StaticResource DataGrid_TextBox}" Text="{Binding URL, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTemplateColumn Width="0.6*">
+              <DataGridColumn.Header>
+                <TextBlock Text="接口数据" Style="{StaticResource DataGrid_HeaderTextBlock}" />
+              </DataGridColumn.Header>
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <Button HorizontalAlignment="Left" Content="配置" Margin="10,0,0,0" Width="60" Style="{StaticResource VariablePopup_WhiteButtonStyle}" BorderBrush="{StaticResource CompanyForeground}" Foreground="{StaticResource CompanyForeground}" Command="{s:Action EditIntefaceConfig}" CommandParameter="{Binding DataContext, RelativeSource={RelativeSource Self}}" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTemplateColumn Width="0.6*">
+              <DataGridColumn.Header>
+                <uc:DataGridHead Header="启用" Tag="IsLive" DataGridAscending="{s:Action DataGrid_Ascending}" DataGridDescending="{s:Action DataGrid_Descending}" />
+              </DataGridColumn.Header>
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <CheckBox Style="{StaticResource SliderCheckBox}" IsChecked="{Binding IsLive, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTemplateColumn Width="2*">
+              <DataGridColumn.HeaderTemplate>
+                <DataTemplate>
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal">
+                      <TextBlock Text="触发条件" Style="{StaticResource DataGrid_HeaderTextBlock}" />
+                      <Image Source="/Image/QuestionMark.png" Width="20" Height="20" Margin="5,0,0,0" ToolTip="{Binding DataContext.TriggerColumnToolTips, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type UserControl}}}" />
+                    </StackPanel>
+                    <Grid Column="1" HorizontalAlignment="Right" Margin="10 0 0 0">
+                      <Grid.RowDefinitions>
+                        <RowDefinition />
+                        <RowDefinition />
+                      </Grid.RowDefinitions>
+                      <Button Style="{StaticResource DataGridSort_Button}" Tag="TriggerType" Click="{s:Action DataGrid_Ascending}">
+                        <Path Style="{StaticResource DataGridSort_PathStyle}" RenderTransformOrigin="0.5,0.5">
+                          <UIElement.RenderTransform>
+                            <TransformGroup>
+                              <RotateTransform Angle="-180" />
+                            </TransformGroup>
+                          </UIElement.RenderTransform>
+                        </Path>
+                      </Button>
+                      <Button Style="{StaticResource DataGridSort_Button}" Grid.Row="1" Tag="TriggerType" Click="{s:Action DataGrid_Descending}">
+                        <Path Style="{StaticResource DataGridSort_PathStyle}" />
+                      </Button>
+                    </Grid>
+                  </Grid>
+                </DataTemplate>
+              </DataGridColumn.HeaderTemplate>
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <Grid Margin="10 0">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition />
+                      <ColumnDefinition Width="auto" />
+                      <ColumnDefinition Width="auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox Style="{StaticResource DataGrid_TextBox}" Margin="0" IsReadOnly="True" Text="{Binding DisplayTxtTriggerConfiguration, Mode=OneWay, UpdateSourceTrigger=PropertyChanged}" />
+                    <Border Grid.Column="1" BorderBrush="#666666" BorderThickness="1" Width="1" Height="30" Opacity="0.5" Margin="10 0" />
+                    <Button Grid.Column="2" BorderBrush="{StaticResource CompanyForeground}" Foreground="{StaticResource CompanyForeground}" Margin="0" Style="{StaticResource VariablePopup_WhiteButtonStyle}" Width="40" Height="30" Command="{s:Action EditTriggerType}" CommandParameter="{Binding DataContext, RelativeSource={RelativeSource Self}}" IsEnabled="{Binding IsDisabledTrigger, Converter={StaticResource NotBoolConverter}}">
+                      <StackPanel Orientation="Horizontal">
+                        <Ellipse Width="4" Height="4" Fill="{StaticResource CompanyForeground}" />
+                        <Ellipse Width="4" Height="4" Fill="{StaticResource CompanyForeground}" Margin="4 0" />
+                        <Ellipse Width="4" Height="4" Fill="{StaticResource CompanyForeground}" />
+                      </StackPanel>
+                    </Button>
+                  </Grid>
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTemplateColumn Width="2*">
+              <DataGridColumn.Header>
+                <uc:DataGridHead Header="接口描述" Tag="Description" DataGridAscending="{s:Action DataGrid_Ascending}" DataGridDescending="{s:Action DataGrid_Descending}" />
+              </DataGridColumn.Header>
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <TextBox Style="{StaticResource DataGrid_TextBox}" Text="{Binding Description, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+          </DataGrid.Columns>
+        </DataGrid>
+      </Grid>
+    </Grid>
+  </ScrollViewer>
+</UserControl>

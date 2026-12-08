@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:SCMSExplorer">
+  <local:NotBoolConverter x:Key="NotBoolConverter" />
+  <local:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" CollapseWhenInvisible="True" />
+  <local:NotBoolToVisibilityConverter x:Key="NotBoolToVisibilityConverter" CollapseWhenInvisible="True" />
+  <local:BoolToVisibilityConverter x:Key="BoolToHiddenConverter" CollapseWhenInvisible="False" />
+  <local:NotBoolToVisibilityConverter x:Key="NotBoolToHiddenConverter" CollapseWhenInvisible="False" />
+  <local:StringToBrushConverter x:Key="StringToBrushConverter" />
+  <local:BoolToHasConverter x:Key="BoolToHasConverter" />
+  <local:BoolReverseConverter x:Key="BoolReverseConverter" />
+  <local:ColorToBrushConverter x:Key="ColorToBrushConverter" />
+  <local:DigitalToPercentage x:Key="DigitalToPercentage" />
+  <local:IntegerConverter x:Key="IntegerConverter" />
+  <local:AuthTimeToColorConverter x:Key="AuthTimeToColorConverter" />
+  <local:TimeStamp2StringConverter x:Key="TimeStamp2StringConverter" />
+  <local:EqualsToBoolConverter x:Key="EqualsToBoolConverter" />
+  <local:StringToBoolConverter x:Key="StringToBoolConverter" />
+</ResourceDictionary>

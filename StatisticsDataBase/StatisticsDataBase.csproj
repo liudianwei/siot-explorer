@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>StatisticsDataBase</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net452</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup>
+    <ApplicationConfig Remove="StatisticsDataBase.dll.config" />
+    <ApplicationConfig Include="StatisticsDataBase.dll.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="EntityFramework">
+      <HintPath>..\third_party\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="MySql.Data.Entity.EF6">
+      <HintPath>..\third_party\MySql.Data.Entity.EF6.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.DBConnectionHelper">
+      <HintPath>..\SYC.DBConnectionHelper\bin\Release\net452\SYC.DBConnectionHelper.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

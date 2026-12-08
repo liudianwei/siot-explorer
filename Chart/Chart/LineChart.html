@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>SIOT LineChart</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #1e1e1e; color: #e6e6e6; font-family: "Microsoft YaHei", sans-serif; overflow: hidden; }
+  .wrap { display: flex; flex-direction: column; width: 100%; height: 100%; box-sizing: border-box; padding: 8px; }
+  .hdr { font-size: 13px; font-weight: 600; margin-bottom: 4px; color: #e6e6e6; text-align: center; height: 20px; line-height: 20px; }
+  canvas { flex: 1; width: 100%; height: 100%; background: #252526; border: 1px solid #3c3c3c; display: block; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr" id="chartTitle">折线图</div>
+  <canvas id="cv"></canvas>
+</div>
+<script>
+window.__lastPayload = null;
+var colors = ['#4fc3f7', '#81c784', '#ffb74d', '#e57373', '#ba68c8', '#4db6ac'];
+
+function drawChart(payload) {
+  if (!payload) return;
+  window.__lastPayload = payload;
+  var canvas = document.getElementById('cv');
+  var rect = canvas.getBoundingClientRect();
+  canvas.width = Math.max(280, Math.floor(rect.width));
+  canvas.height = Math.max(180, Math.floor(rect.height));
+  var ctx = canvas.getContext('2d');
+  var w = canvas.width, h = canvas.height;
+  ctx.fillStyle = '#252526';
+  ctx.fillRect(0, 0, w, h);
+
+  var opt = (payload && payload.option) ? payload.option : {};
+  var datas = (opt.Datas && typeof opt.Datas === 'object') ? opt.Datas : opt;
+  var xData = datas.XData || [];
+  var seriesList = datas.YDataCollection || [];
+  var titleText = (opt.Title && opt.Title.Title) ? opt.Title.Title : ((opt.Title && opt.Title.Text) ? opt.Title.Text : (payload.name || '折线图'));
+  document.getElementById('chartTitle').textContent = titleText;
+
+  var kind = 'LineChart';
+  if (kind === 'PieChart') {
+    var cx = w / 2, cy = h / 2 + 6, rad = Math.min(w, h) * 0.35;
+    var items = [];
+    if (seriesList.length > 0 && (seriesList[0].YData || []).length > 0 && seriesList.length === 1) {
+      var yd0 = seriesList[0].YData;
+      for (var i = 0; i < yd0.length; i++) items.push({ name: xData[i] || ('Item' + i), val: Math.max(0.01, Number(yd0[i]) || 0) });
+    } else {
+      for (var s = 0; s < seriesList.length; s++) {
+        var arr = seriesList[s].YData || [];
+        var v = arr.length ? Number(arr[arr.length - 1]) : 0;
+        items.push({ name: seriesList[s].name || ('S' + s), val: Math.max(0.01, isNaN(v) ? 0 : v) });
+      }
+    }
+    var total = items.reduce(function(a, b) { return a + b.val; }, 0) || 1;
+    var ang = -Math.PI / 2;
+    ctx.font = '11px Microsoft YaHei, sans-serif';
+    for (var pi = 0; pi < items.length; pi++) {
+      var slice = (items[pi].val / total) * Math.PI * 2;
+      ctx.fillStyle = colors[pi % colors.length];
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, rad, ang, ang + slice); ctx.closePath(); ctx.fill();
+      var mid = ang + slice / 2;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(items[pi].name + ': ' + items[pi].val, cx + Math.cos(mid) * (rad * 0.62) - 22, cy + Math.sin(mid) * (rad * 0.62));
+      ang += slice;
+    }
+    return;
+  }
+
+  if (kind === 'DashBoardChart') {
+    var val = 0;
+    if (typeof opt.Datas === 'number' || typeof opt.Datas === 'string') val = Number(opt.Datas) || 0;
+    else if (seriesList.length > 0 && (seriesList[0].YData || []).length > 0) val = Number(seriesList[0].YData[0]) || 0;
+    else if (datas.Value !== undefined) val = Number(datas.Value) || 0;
+    var minV = (opt.Minimum !== undefined && opt.Minimum !== null) ? Number(opt.Minimum) : 0;
+    var maxV = (opt.Maximum !== undefined && opt.Maximum !== null) ? Number(opt.Maximum) : 100;
+    if (maxV <= minV) maxV = minV + 100;
+    if (val > maxV) maxV = Math.ceil(val * 1.2);
+    var cx2 = w / 2, cy2 = h * 0.68, rad2 = Math.min(w, h) * 0.44;
+    ctx.lineWidth = 16;
+    ctx.strokeStyle = '#3c3c3c';
+    ctx.beginPath(); ctx.arc(cx2, cy2, rad2, Math.PI, 0); ctx.stroke();
+    var ratio = Math.max(0, Math.min(1, (val - minV) / (maxV - minV)));
+    ctx.strokeStyle = '#4fc3f7';
+    ctx.beginPath(); ctx.arc(cx2, cy2, rad2, Math.PI, Math.PI + ratio * Math.PI); ctx.stroke();
+    var nang = Math.PI + ratio * Math.PI;
+    ctx.strokeStyle = '#ffb74d'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(cx2, cy2); ctx.lineTo(cx2 + Math.cos(nang) * (rad2 - 14), cy2 + Math.sin(nang) * (rad2 - 14)); ctx.stroke();
+    ctx.fillStyle = '#4fc3f7';
+    ctx.beginPath(); ctx.arc(cx2, cy2, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ffffff'; ctx.font = '18px Microsoft YaHei, sans-serif';
+    ctx.fillText(String(val), cx2 - 18, cy2 - 22);
+    ctx.fillStyle = '#b0b0b0'; ctx.font = '11px Microsoft YaHei, sans-serif';
+    ctx.fillText(String(minV), cx2 - rad2 - 6, cy2 + 16);
+    ctx.fillText(String(maxV), cx2 + rad2 - 14, cy2 + 16);
+    return;
+  }
+
+  var padL = 52, padR = 22, padT = 28, padB = 34;
+  var pw = Math.max(40, w - padL - padR), ph = Math.max(40, h - padT - padB);
+  var allVals = [];
+  for (var si = 0; si < seriesList.length; si++) {
+    var yd = seriesList[si].YData || [];
+    for (var vi = 0; vi < yd.length; vi++) { var n = Number(yd[vi]); if (!isNaN(n)) allVals.push(n); }
+  }
+  var minY = 0, maxY = allVals.length ? Math.ceil(Math.max.apply(null, allVals) * 1.15) : 100;
+  if (kind === 'LineChart' && allVals.length) {
+    minY = Math.floor(Math.min.apply(null, allVals) * 0.85);
+    if (minY === maxY) { minY -= 10; maxY += 10; }
+  }
+  if (maxY <= minY) maxY = minY + 100;
+
+  ctx.strokeStyle = '#383838'; ctx.fillStyle = '#b0b0b0'; ctx.font = '11px Microsoft YaHei, sans-serif';
+  for (var gy = 0; gy <= 4; gy++) {
+    var yy = padT + (ph * gy / 4);
+    ctx.beginPath(); ctx.moveTo(padL, yy); ctx.lineTo(padL + pw, yy); ctx.stroke();
+    ctx.fillText((maxY - (maxY - minY) * gy / 4).toFixed(0), 6, yy + 4);
+  }
+  ctx.strokeStyle = '#888888';
+  ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + ph); ctx.lineTo(padL + pw, padT + ph); ctx.stroke();
+
+  var xCnt = Math.max(xData.length, (seriesList[0] && seriesList[0].YData) ? seriesList[0].YData.length : 1, 1);
+  var slotW = pw / xCnt;
+  var step = Math.max(1, Math.ceil(xData.length / 6));
+  for (var xi = 0; xi < xData.length; xi += step) {
+    var lx = (kind === 'LineChart') ? (padL + (xCnt > 1 ? (pw * xi / (xCnt - 1)) : pw / 2) - 24) : (padL + xi * slotW + 4);
+    ctx.fillText(String(xData[xi]), Math.max(padL, lx), padT + ph + 16);
+  }
+
+  for (var s2 = 0; s2 < seriesList.length; s2++) {
+    var ser = seriesList[s2];
+    var yArr = ser.YData || [];
+    var col = colors[s2 % colors.length];
+    var isLine = (kind === 'LineChart') || (kind === 'LineBarChart' && s2 === seriesList.length - 1 && seriesList.length > 1);
+    if (isLine) {
+      ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (var i2 = 0; i2 < yArr.length; i2++) {
+        var px = (kind === 'LineChart') ? (padL + (yArr.length > 1 ? (pw * i2 / (yArr.length - 1)) : pw / 2)) : (padL + i2 * slotW + slotW / 2);
+        var py = padT + ph - ((Number(yArr[i2]) - minY) / (maxY - minY)) * ph;
+        if (i2 === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      for (var j2 = 0; j2 < yArr.length; j2++) {
+        var px2 = (kind === 'LineChart') ? (padL + (yArr.length > 1 ? (pw * j2 / (yArr.length - 1)) : pw / 2)) : (padL + j2 * slotW + slotW / 2);
+        var py2 = padT + ph - ((Number(yArr[j2]) - minY) / (maxY - minY)) * ph;
+        ctx.beginPath(); ctx.arc(px2, py2, 3.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillText(String(yArr[j2]), px2 + 4, py2 - 5);
+      }
+    } else {
+      var barCnt = (kind === 'LineBarChart') ? Math.max(1, seriesList.length - 1) : Math.max(1, seriesList.length);
+      var bw = Math.max(6, (slotW * 0.7) / barCnt);
+      ctx.fillStyle = col;
+      for (var i3 = 0; i3 < yArr.length; i3++) {
+        var bh = ((Number(yArr[i3]) - minY) / (maxY - minY)) * ph;
+        var bx = padL + i3 * slotW + slotW * 0.15 + s2 * bw;
+        ctx.fillRect(bx, padT + ph - bh, bw - 2, bh);
+      }
+    }
+    ctx.fillRect(padL + s2 * 96, 6, 10, 10);
+    ctx.fillText(String(ser.name || ('S' + s2)), padL + s2 * 96 + 14, 15);
+  }
+}
+
+function changeLineChart(jsonStr) {
+  try {
+    var payload = (typeof jsonStr === 'string') ? JSON.parse(jsonStr) : jsonStr;
+    drawChart(payload);
+  } catch (e) {}
+}
+
+window.addEventListener('resize', function() { if (window.__lastPayload) drawChart(window.__lastPayload); });
+window.addEventListener('DOMContentLoaded', function() {
+  try { if (window.jsObj && typeof window.jsObj.getChartData === 'function') window.jsObj.getChartData(function() {}); } catch (e) {}
+});
+</script>
+</body>
+</html>

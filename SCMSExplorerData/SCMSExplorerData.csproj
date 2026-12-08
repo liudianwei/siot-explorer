@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>SCMSExplorerData</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <UseWPF>True</UseWPF>
+    <TargetFramework>net452</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup>
+    <ApplicationConfig Remove="SCMSExplorerData.dll.config" />
+    <ApplicationConfig Include="SCMSExplorerData.dll.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="SIOTExplorer.NodeDb">
+      <HintPath>..\SIOTExplorer.NodeDb\bin\Release\net452\SIOTExplorer.NodeDb.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.Tool.Model">
+      <HintPath>..\SYC.Tool.Model\bin\Release\net452\SYC.Tool.Model.dll</HintPath>
+    </Reference>
+    <Reference Include="SYCCustomControl">
+      <HintPath>..\SYCCustomControl\bin\Release\net452\SYCCustomControl.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\third_party\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="LanguageHelper">
+      <HintPath>..\LanguageHelper\bin\Release\net452\LanguageHelper.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core" />
+    <Reference Include="SYC.Tool.Model.Chart">
+      <HintPath>..\SYC.Tool.Model.Chart\bin\Release\net452\SYC.Tool.Model.Chart.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

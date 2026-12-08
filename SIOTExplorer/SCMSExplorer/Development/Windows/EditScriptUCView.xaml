@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="SCMSExplorer.Development.Windows.EditScriptUCView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local="clr-namespace:SCMSExplorer.Development.Windows" xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit" xmlns:s="https://github.com/canton7/Stylet">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <Style x:Key="ScriptManageView_ButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Foreground" Value="#ffffff" />
+        <Setter Property="Background" Value="#555555" />
+        <Setter Property="Height" Value="30" />
+        <Setter Property="Width" Value="60" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border BorderBrush="{TemplateBinding Control.Background}" BorderThickness="1" CornerRadius="4">
+                <Grid Background="{Binding Background, RelativeSource={RelativeSource Mode=TemplatedParent}}">
+                  <TextBlock TextAlignment="Center" VerticalAlignment="Center" Text="{Binding Content, RelativeSource={RelativeSource Mode=TemplatedParent}}" />
+                </Grid>
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter Property="Background" Value="#484848" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Border Style="{StaticResource Border_Shadow}">
+    <Grid Background="{StaticResource PopupBackgroundColor}">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="50" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="50" />
+      </Grid.RowDefinitions>
+      <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="10 0">
+        <Button Content="打开" Style="{StaticResource ScriptManageView_ButtonStyle}" Click="{s:Action OpenScript}" />
+        <Border BorderBrush="#555555" BorderThickness="1" Width="1" Height="30" Margin="10 0" />
+        <Button Content="注释" Style="{StaticResource ScriptManageView_ButtonStyle}" Margin="0 0 5 0" Click="{s:Action AddComment}" />
+        <Button Content="撤销注释" Style="{StaticResource ScriptManageView_ButtonStyle}" Width="80" Click="{s:Action CancelComment}" />
+        <Border BorderBrush="#555555" BorderThickness="1" Width="1" Height="30 " Margin="10 0" />
+        <Button Content="缩进" Style="{StaticResource ScriptManageView_ButtonStyle}" Margin="0 0 5 0" Click="{s:Action Indent}" />
+        <Button Content="缩退" Style="{StaticResource ScriptManageView_ButtonStyle}" Click="{s:Action Retract}" />
+        <Border BorderBrush="#555555" BorderThickness="1" Width="1" Height="30" Margin="10 0" />
+        <Button Content="撤销" Style="{StaticResource ScriptManageView_ButtonStyle}" Margin="0 0 5 0" Click="{s:Action Undo}" />
+        <Button Content="恢复" Style="{StaticResource ScriptManageView_ButtonStyle}" Click="{s:Action Redo}" />
+      </StackPanel>
+      <avalonEdit:TextEditor Name="textEditor" Grid.Row="1" Margin="10 3" FontSize="15pt" SyntaxHighlighting="VB" Background="#bbbbbb" BorderBrush="#404040" BorderThickness="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Loaded="{s:Action TextEditor_Loaded}" />
+      <Grid Row="2" Margin="0">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="auto" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.Column="0" Orientation="Horizontal">
+          <Button Content="变量引用" Style="{StaticResource ScriptManageView_ButtonStyle}" Width="90" Margin="10 0" Click="{s:Action ReferenceVariable}" />
+          <Button Content="数据库引用" Style="{StaticResource ScriptManageView_ButtonStyle}" Width="90" Margin="10 0 0 0" Click="{s:Action ReferenceDatabase}" />
+        </StackPanel>
+      </Grid>
+    </Grid>
+  </Border>
+</UserControl>

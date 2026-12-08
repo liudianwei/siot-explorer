@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>SYC.ProgressBar</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <UseWPF>True</UseWPF>
+    <TargetFramework>net452</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup>
+    <Page Remove="SYC\ProgressBar\SYCProgressBarWindow.xaml" />
+    <Page Remove="SYC\ProgressBar\SYCProgressMessageBoxWindow.xaml" />
+    <Page Include="SYC\ProgressBar\SYCProgressBarWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="sycprogressbarwindow.xaml" />
+    <Page Include="SYC\ProgressBar\SYCProgressMessageBoxWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="sycprogressmessageboxwindow.xaml" />
+    <Resource Remove="image\back.png" />
+    <Resource Remove="image\spinner.gif" />
+    <Resource Remove="image\warning.png" />
+    <Resource Include="image\back.png" LogicalName="image/back.png" />
+    <Resource Include="image\spinner.gif" LogicalName="image/spinner.gif" />
+    <Resource Include="image\warning.png" LogicalName="image/warning.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="SYC.LogToFile">
+      <HintPath>..\SYC.LogToFile\bin\Release\net452\SYC.LogToFile.dll</HintPath>
+    </Reference>
+    <Reference Include="WpfAnimatedGif" />
+  </ItemGroup>
+</Project>

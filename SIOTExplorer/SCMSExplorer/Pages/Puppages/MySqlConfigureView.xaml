@@ -1,0 +1,94 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="SCMSExplorer.Pages.Puppages.MySqlConfigureView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:SCMSExplorer.Pages.Puppages" xmlns:Helper="clr-namespace:SCMSExplorer.PasswordBoxHelper" xmlns:s="https://github.com/canton7/Stylet" Title="MySqlConfigureView" Height="420" Width="470" WindowStartupLocation="CenterScreen" Style="{StaticResource CommonWindowStyle}" Loaded="{s:Action Window_Loaded}">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <Style x:Key="WaterMarkPassWordBox" TargetType="{x:Type PasswordBox}">
+        <Setter Property="Height" Value="26" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Background" Value="{StaticResource VariablePopup_TextBoxBackground}" />
+        <Setter Property="BorderBrush" Value="{StaticResource VariablePopup_TextBoxBorderBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource VariablePopup_TextBoxForeground}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Padding" Value="10 0 0 0" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type PasswordBox}">
+              <Border Name="border" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Background="{TemplateBinding Control.Background}" SnapsToDevicePixels="True">
+                <Grid>
+                  <ScrollViewer Name="PART_ContentHost" Focusable="False" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" />
+                  <Label Name="Label_Hit" Content="" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Padding="{TemplateBinding Control.Padding}" Visibility="Collapsed" FontSize="{TemplateBinding Control.FontSize}" Foreground="{TemplateBinding Control.Foreground}" Opacity="0.4" />
+                </Grid>
+              </Border>
+              <ControlTemplate.Triggers>
+                <MultiDataTrigger>
+                  <MultiDataTrigger.Conditions>
+                    <Condition Value="False" Binding="{Binding IsReadOnly, RelativeSource={RelativeSource Self}}" />
+                    <Condition Value="true" Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" />
+                  </MultiDataTrigger.Conditions>
+                  <Setter TargetName="border" Property="Border.BorderBrush" Value="{StaticResource VariablePopup_TextBoxBorderBrush_IsMouseOver}" />
+                </MultiDataTrigger>
+                <MultiDataTrigger>
+                  <MultiDataTrigger.Conditions>
+                    <Condition Value="False" Binding="{Binding IsReadOnly, RelativeSource={RelativeSource Self}}" />
+                    <Condition Value="true" Binding="{Binding IsFocused, RelativeSource={RelativeSource Self}}" />
+                  </MultiDataTrigger.Conditions>
+                  <Setter TargetName="border" Property="Border.BorderBrush" Value="{StaticResource VariablePopup_TextBoxBorderBrush_IsFocused}" />
+                </MultiDataTrigger>
+                <MultiDataTrigger>
+                  <MultiDataTrigger.Conditions>
+                    <Condition Value="False" Binding="{Binding IsReadOnly, RelativeSource={RelativeSource Self}}" />
+                    <Condition Value="true" Binding="{Binding IsFocused, RelativeSource={RelativeSource Self}}" />
+                  </MultiDataTrigger.Conditions>
+                  <Setter TargetName="border" Property="Border.BorderBrush" Value="{StaticResource VariablePopup_TextBoxBorderBrush_IsFocused}" />
+                </MultiDataTrigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Border Style="{StaticResource Border_Shadow}">
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="40" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+      <Grid>
+        <Label Content="MySQL配置" Style="{StaticResource Popoup_TilteLabel}" MouseMove="{s:Action Window_MouseMove}" />
+        <Button Style="{StaticResource WindowClose_Button}" Click="{s:Action CloseWindow}" />
+      </Grid>
+      <StackPanel Grid.Row="1" Background="{StaticResource VariablePopup_RightBackground}">
+        <StackPanel Margin="30 20 30 30">
+          <Label Content="主机名称" Style="{StaticResource PopupLabel_Right}" HorizontalAlignment="Left" />
+          <TextBox Width="370" HorizontalAlignment="Left" Style="{StaticResource WaterMarkTextBox2}" Loaded="{s:Action TextBox_Loaded}" Text="{Binding HostName, UpdateSourceTrigger=PropertyChanged}" />
+          <StackPanel Orientation="Horizontal">
+            <Label Content="用户名" Style="{StaticResource PopupLabel_Right}" Margin="0 10 0 0" />
+          </StackPanel>
+          <StackPanel Orientation="Horizontal">
+            <TextBox Width="370" Style="{StaticResource WaterMarkTextBox2}" Text="{Binding UserName, UpdateSourceTrigger=PropertyChanged}" />
+          </StackPanel>
+          <StackPanel Orientation="Horizontal">
+            <Label Content="密码" Style="{StaticResource PopupLabel_Right}" Margin="0 10 0 0" />
+          </StackPanel>
+          <StackPanel Orientation="Horizontal">
+            <PasswordBox FontSize="12" Tag="请输入密码" Width="370" Style="{StaticResource WaterMarkPassWordBox}" Helper:PasswordBoxHelper.Attach="True" Helper:PasswordBoxHelper.Password="{Binding Path=PWD, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+          </StackPanel>
+          <StackPanel Orientation="Horizontal">
+            <Label Content="端口" Style="{StaticResource PopupLabel_Right}" Margin="0 10 0 0" />
+          </StackPanel>
+          <StackPanel Orientation="Horizontal">
+            <TextBox Width="370" Style="{StaticResource WaterMarkTextBox2}" Text="{Binding Port, UpdateSourceTrigger=PropertyChanged}" />
+          </StackPanel>
+        </StackPanel>
+        <StackPanel Margin="0 0 30 30" Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Right">
+          <Button Content="测试连接" Style="{StaticResource PopupConfimButton}" Background="#FFFFA500" Margin="0 0 20 0" BorderThickness="0" Command="{s:Action TestConnect}" />
+          <Button Content="确认" Style="{StaticResource PopupConfimButton}" IsDefault="True" BorderThickness="0" Command="{s:Action Confirm}" />
+        </StackPanel>
+      </StackPanel>
+    </Grid>
+  </Border>
+</Window>

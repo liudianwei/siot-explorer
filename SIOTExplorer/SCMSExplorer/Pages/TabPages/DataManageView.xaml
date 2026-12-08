@@ -1,0 +1,197 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="SCMSExplorer.Pages.TabPages.DataManageView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local="clr-namespace:SCMSExplorer.Pages.TabPages" xmlns:sys="clr-namespace:System;assembly=mscorlib" xmlns:s="https://github.com/canton7/Stylet">
+  <ScrollViewer Name="ContentScrollViewer" VerticalScrollBarVisibility="Hidden">
+    <Grid Name="ContentGrid" Height="900" Width="1600">
+      <Grid Background="#464646">
+        <Grid Background="#3b3b3b" Margin="20 30">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="76" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <Grid Row="0" Margin="20 10">
+            <StackPanel Orientation="Horizontal">
+              <Border BorderBrush="#52d5f5" BorderThickness="1" Background="#52d5f5" Height="20" Width="2" />
+              <Label Name="label" Content="数据管理" Foreground="#52d5f5" FontSize="16" VerticalAlignment="Center" Margin="10 0 0 0" />
+            </StackPanel>
+            <Button Visibility="Collapsed" Content="保存" HorizontalAlignment="Right" Style="{StaticResource VariablePopup_WhiteButtonStyle}" Height="36" FontSize="14" Foreground="#fefefe" Background="#004499" BorderBrush="#004499" />
+          </Grid>
+          <Grid Row="1" Margin="20 0">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid Column="0" Margin="0,0,10,20" Background="#222222">
+              <Grid.RowDefinitions>
+                <RowDefinition Height="50" />
+                <RowDefinition Height="*" />
+              </Grid.RowDefinitions>
+              <Grid Row="0" Background="#414141">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition />
+                  <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0">
+                  <TextBlock Margin="20,0,0,0" Foreground="#54DDFF" FontSize="16" VerticalAlignment="Center">数据源</TextBlock>
+                </Border>
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                  <Button Content="新增" Style="{StaticResource VariablePopup_WhiteButtonStyle}" BorderBrush="#4bff60" Foreground="#4bff60" Command="{s:Action AddDataSource}" />
+                  <Button Content="编辑" BorderBrush="#ffa12e" Foreground="#ffa12e" Style="{StaticResource VariablePopup_WhiteButtonStyle}" Command="{s:Action EditDataSource}" />
+                  <Button Content="删除" Style="{StaticResource VariablePopup_WhiteButtonStyle}" Command="{s:Action DeleteDataSource}" />
+                </StackPanel>
+              </Grid>
+              <DataGrid Name="dgDataSource" Grid.Row="1" AutoGenerateColumns="False" Style="{StaticResource DataSourcePopupDataGrid}" GridLinesVisibility="None" ScrollViewer.HorizontalScrollBarVisibility="Disabled" Background="#333333" HeadersVisibility="None" ItemsSource="{Binding DataSourceList, UpdateSourceTrigger=PropertyChanged}" SelectedItem="{Binding DataSourceSelected}" SelectionChanged="{s:Action DataSource_SelectionChanged}" PreviewMouseRightButtonDown="{s:Action DataSourceDataGrid_ItemRightClick}">
+                <FrameworkElement.Resources>
+                  <ResourceDictionary>
+                    <local:DataVisibilityConverter x:Key="DataVisibilityConverter" />
+                  </ResourceDictionary>
+                </FrameworkElement.Resources>
+                <DataGrid.CellStyle>
+                  <Style BasedOn="{StaticResource PopupDataGrid_CellStyle}" TargetType="{x:Type DataGridCell}">
+                    <Setter Property="Margin" Value="-9,0,0,0" />
+                  </Style>
+                </DataGrid.CellStyle>
+                <DataGrid.RowStyle>
+                  <Style TargetType="{x:Type DataGridRow}">
+                    <Setter Property="Background" Value="#2b2b2b" />
+                    <Setter Property="BorderThickness" Value="1 1 1 0" />
+                    <Setter Property="BorderBrush" Value="#444444" />
+                    <Setter Property="Margin" Value="0" />
+                    <Setter Property="Visibility" Value="{Binding Converter={StaticResource DataVisibilityConverter}}" />
+                    <Style.Triggers>
+                      <Trigger Property="UIElement.IsMouseOver" Value="True">
+                        <Setter Property="Background" Value="#80153c43" />
+                        <Setter Property="BorderBrush" Value="#444444" />
+                        <Setter Property="BorderThickness" Value="1 1 1 0" />
+                        <Setter Property="Foreground" Value="#eeeeee" />
+                      </Trigger>
+                    </Style.Triggers>
+                  </Style>
+                </DataGrid.RowStyle>
+                <DataGrid.Columns>
+                  <DataGridTemplateColumn>
+                    <DataGridTemplateColumn.CellTemplate>
+                      <ItemContainerTemplate>
+                        <Border Padding="0" Width="16 " Height="16" RenderOptions.BitmapScalingMode="NearestNeighbor" SnapsToDevicePixels="True" UseLayoutRounding="True">
+                          <Image Source="/SCMSExplorer;component/Image/DataManage/DataSource.png" />
+                        </Border>
+                      </ItemContainerTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                  <DataGridTemplateColumn Width="*">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <TextBox IsReadOnly="True" Padding="0" Margin="-14,0,0,0" Style="{StaticResource PopupDataGrid_TextBox}" Text="{Binding Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                </DataGrid.Columns>
+                <FrameworkElement.ContextMenu>
+                  <ContextMenu Style="{StaticResource ContextMenuStyle}">
+                    <MenuItem Header="复制" Click="{s:Action CopyDataSource}" />
+                    <MenuItem Header="重命名" Click="{s:Action ReNameDataSource}" />
+                  </ContextMenu>
+                </FrameworkElement.ContextMenu>
+              </DataGrid>
+            </Grid>
+            <Grid Column="1" Margin="10,0,0,20">
+              <Grid.RowDefinitions>
+                <RowDefinition Height="50" />
+                <RowDefinition Height="*" />
+              </Grid.RowDefinitions>
+              <Grid Row="0" Background="#414141">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="auto" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0">
+                  <TextBlock Margin="20,0,0,0" Foreground="#54DDFF" FontSize="16" VerticalAlignment="Center">数据集</TextBlock>
+                </Border>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                  <Button Content="新增" Style="{StaticResource VariablePopup_WhiteButtonStyle}" BorderBrush="#4bff60" Foreground="#4bff60" Click="{s:Action AddDataSet}" />
+                  <Button Content="编辑" Style="{StaticResource VariablePopup_WhiteButtonStyle}" BorderBrush="#ffa12e" Foreground="#ffa12e" Click="{s:Action EditDataSet}" />
+                  <Button Content="删除" Style="{StaticResource VariablePopup_WhiteButtonStyle}" Click="{s:Action DeleteDataSet}" />
+                  <Button Content="预览" Style="{StaticResource VariablePopup_WhiteButtonStyle}" BorderBrush="{StaticResource CompanyForeground}" Foreground="{StaticResource CompanyForeground}" Margin="20 0 20 0" IsEnabled="{Binding IsPreview}" Click="{s:Action OpenDataSetPreview}" />
+                </StackPanel>
+              </Grid>
+              <TreeView Name="treeView" Grid.Row="1" Style="{StaticResource DataSetTreeView}" TreeViewItem.Selected="{s:Action TreeView_Selected}" PreviewMouseRightButtonDown="{s:Action DataSetTreeView_ItemRightClick}" PreviewMouseUp="{s:Action DataSetTreeView_PreviewMouseUp}" ItemsSource="{Binding DataSetTree}">
+                <ItemsControl.ItemTemplate>
+                  <HierarchicalDataTemplate ItemsSource="{Binding Childern}">
+                    <Grid>
+                      <FrameworkElement.Style>
+                        <Style TargetType="{x:Type Grid}">
+                          <Style.Triggers>
+                            <DataTrigger Value="0" Binding="{Binding Childern.Count}">
+                              <Setter Property="Margin" Value="-30,0,0,0" />
+                            </DataTrigger>
+                          </Style.Triggers>
+                          <Setter Property="Margin" Value="-20,0,0,0" />
+                        </Style>
+                      </FrameworkElement.Style>
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="20" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                      </Grid.ColumnDefinitions>
+                      <Border Grid.Column="1" Margin="2,0" Padding="0" Width="16" Height="16">
+                        <Image RenderOptions.BitmapScalingMode="NearestNeighbor" SnapsToDevicePixels="True" UseLayoutRounding="True" Source="{Binding Img, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                      </Border>
+                      <Border Padding="0">
+                        <FrameworkElement.Style>
+                          <Style TargetType="{x:Type Border}">
+                            <Style.Triggers>
+                              <DataTrigger Value="0" Binding="{Binding Childern.Count}">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                              </DataTrigger>
+                            </Style.Triggers>
+                          </Style>
+                        </FrameworkElement.Style>
+                        <Image Source="/SCMSExplorer;component/Image/LeftMenu/ConcealmentDown.png" Width="10" Height="10" RenderOptions.BitmapScalingMode="HighQuality" SnapsToDevicePixels="True" UseLayoutRounding="True">
+                          <FrameworkElement.Style>
+                            <Style TargetType="{x:Type Image}">
+                              <Style.Triggers>
+                                <DataTrigger Value="false" Binding="{Binding IsExpended}">
+                                  <Setter Property="FrameworkElement.LayoutTransform">
+                                    <Setter.Value>
+                                      <RotateTransform Angle="-90" />
+                                    </Setter.Value>
+                                  </Setter>
+                                </DataTrigger>
+                              </Style.Triggers>
+                            </Style>
+                          </FrameworkElement.Style>
+                        </Image>
+                      </Border>
+                      <TextBlock Grid.Column="2" VerticalAlignment="Center" Margin="6,0,0,0" Text="{Binding Name}">
+                        <FrameworkElement.Style>
+                          <Style TargetType="{x:Type TextBlock}">
+                            <Style.Triggers>
+                              <DataTrigger Value="0" Binding="{Binding Childern.Count}">
+                                <Setter Property="Margin" Value="6,0,0,0" />
+                              </DataTrigger>
+                            </Style.Triggers>
+                          </Style>
+                        </FrameworkElement.Style>
+                      </TextBlock>
+                    </Grid>
+                  </HierarchicalDataTemplate>
+                </ItemsControl.ItemTemplate>
+                <ItemsControl.ItemContainerStyle>
+                  <Style BasedOn="{StaticResource DataSetTreeViewItem}" TargetType="{x:Type TreeViewItem}">
+                    <Setter Property="TreeViewItem.IsExpanded" Value="{Binding IsExpended, Mode=TwoWay}" />
+                    <Setter Property="TreeViewItem.IsSelected" Value="{Binding IsSelected, Mode=TwoWay}" />
+                  </Style>
+                </ItemsControl.ItemContainerStyle>
+                <FrameworkElement.ContextMenu>
+                  <ContextMenu Style="{StaticResource ContextMenuStyle}">
+                    <MenuItem Header="复制" Click="{s:Action CopyDataSet}" />
+                    <MenuItem Header="重命名" Click="{s:Action ReNameDataSet}" />
+                  </ContextMenu>
+                </FrameworkElement.ContextMenu>
+              </TreeView>
+            </Grid>
+          </Grid>
+        </Grid>
+      </Grid>
+    </Grid>
+  </ScrollViewer>
+</UserControl>

@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <AssemblySearchPaths>$(AssemblySearchPaths);$(MSBuildThisFileDirectory)third_party;$(MSBuildThisFileDirectory)third_party\x86</AssemblySearchPaths>
+    <LangVersion Condition="'$(MSBuildRuntimeType)' == 'Full'">preview</LangVersion>
+  </PropertyGroup>
+</Project>

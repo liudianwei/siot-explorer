@@ -1,0 +1,105 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:SYCUserControl" xmlns:syccustomcontrol="clr-namespace:SYCCustomControl;assembly=SYCCustomControl">
+  <local:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+  <syccustomcontrol:CornerRadiusToDoubleConverter x:Key="CornerRadiusToDoubleConverter" />
+  <Style x:Key="{x:Type local:SearchableTextBox}" TargetType="{x:Type local:SearchableTextBox}">
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type local:SearchableTextBox}">
+          <Border Padding="{TemplateBinding Control.Padding}" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" CornerRadius="{TemplateBinding local:SearchableTextBox.CornerRadius}">
+            <Grid Name="PART_Root">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="auto" />
+                <ColumnDefinition Width="auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="auto" />
+                <ColumnDefinition Width="auto" />
+                <ColumnDefinition Width="auto" />
+              </Grid.ColumnDefinitions>
+              <Grid Column="0" Width="{TemplateBinding CornerRadius, Converter={StaticResource CornerRadiusToDoubleConverter}}" />
+              <Path Grid.Column="4" Width="{TemplateBinding local:SearchableTextBox.SearchIconWidth}" Height="{TemplateBinding local:SearchableTextBox.SearchIconHeight}" Data="{TemplateBinding local:SearchableTextBox.SearchIcon}" Fill="{TemplateBinding local:SearchableTextBox.SearchIconForeground}" Stretch="Fill" Visibility="{TemplateBinding IsShowSearchIcon, Converter={StaticResource BoolToVisibilityConverter}}">
+                <UIElement.RenderTransform>
+                  <TransformGroup>
+                    <ScaleTransform ScaleX="-1" />
+                    <TranslateTransform X="16" />
+                  </TransformGroup>
+                </UIElement.RenderTransform>
+              </Path>
+              <TextBlock Name="PART_TextBlockTips" Grid.Column="2" Margin="10,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontFamily="Microsoft Yahei" Foreground="{TemplateBinding local:SearchableTextBox.SearchTipsForeground}" Text="{TemplateBinding local:SearchableTextBox.SearchTips}" TextTrimming="CharacterEllipsis" ToolTip="{TemplateBinding local:SearchableTextBox.SearchTips}" />
+              <TextBox Name="PART_TextBoxInput" Grid.Column="2" Margin="10,0,0,0" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Background="#00FFFFFF" BorderBrush="#00FFFFFF" BorderThickness="0" TextAlignment="Left" FontSize="{TemplateBinding Control.FontSize}" CaretBrush="{TemplateBinding local:SearchableTextBox.InputForeground}" Foreground="{TemplateBinding local:SearchableTextBox.InputForeground}" Text="{Binding SearchText, Delay=500, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=local:SearchableTextBox}}" ToolTip="{Binding Text, ElementName=PART_TextBlockTips}" />
+              <Button Name="PART_ButtonClear" Grid.Column="3" Cursor="Hand" Visibility="Collapsed">
+                <Control.Template>
+                  <ControlTemplate>
+                    <Grid>
+                      <Label Content="×" Foreground="{Binding InputForeground, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=local:SearchableTextBox}}" />
+                    </Grid>
+                  </ControlTemplate>
+                </Control.Template>
+              </Button>
+              <Grid Column="5" Width="{TemplateBinding CornerRadius, Converter={StaticResource CornerRadiusToDoubleConverter}}" />
+              <Popup Name="PART_Popup" AllowsTransparency="True" FocusManager.IsFocusScope="False" Placement="Bottom" PopupAnimation="{DynamicResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" StaysOpen="False">
+                <Border Padding="0,0,4,0" FocusManager.IsFocusScope="False">
+                  <Border Name="Shdw" FocusManager.IsFocusScope="False" MinWidth="{Binding ActualWidth, ElementName=PART_Root}">
+                    <Border Name="DropDownBorder" Margin="0,4,0,0" Background="{TemplateBinding Control.BorderBrush}" BorderBrush="{TemplateBinding Control.Background}" BorderThickness="1" CornerRadius="{TemplateBinding local:SearchableTextBox.CornerRadius}" FocusManager.IsFocusScope="False">
+                      <Grid FocusManager.IsFocusScope="False" RenderOptions.ClearTypeHint="Enabled">
+                        <Border Name="NoResultBorder" Padding="14" Background="#00FFFFFF">
+                          <TextBlock Text="无数据" TextTrimming="CharacterEllipsis" Foreground="{Binding InputForeground, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=local:SearchableTextBox}}" />
+                        </Border>
+                        <ListBox Name="PART_ListBoxSearchResult" Margin="0 4" Background="{TemplateBinding Control.BorderBrush}" BorderBrush="#404040" BorderThickness="0" FocusManager.IsFocusScope="False" ItemsSource="{TemplateBinding local:SearchableTextBox.SearchResultCollection}" ScrollViewer.HorizontalScrollBarVisibility="Auto" VirtualizingPanel.IsVirtualizing="True" Foreground="{Binding InputForeground, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=local:SearchableTextBox}}">
+                          <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                              <TextBlock FontFamily="Microsoft Yahei" Text="{Binding Name}" />
+                            </DataTemplate>
+                          </ItemsControl.ItemTemplate>
+                          <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                              <VirtualizingStackPanel FocusManager.IsFocusScope="False" />
+                            </ItemsPanelTemplate>
+                          </ItemsControl.ItemsPanel>
+                          <ItemsControl.ItemContainerStyle>
+                            <Style TargetType="{x:Type ListBoxItem}">
+                              <Setter Property="Background" Value="#00FFFFFF" />
+                              <Setter Property="Padding" Value="0" />
+                              <Setter Property="BorderThickness" Value="0" />
+                              <Setter Property="Template">
+                                <Setter.Value>
+                                  <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                    <Border Name="Bd" Height="38" Margin="0,0,0,4" Background="#00FFFFFF" BorderThickness="0" SnapsToDevicePixels="True">
+                                      <ContentPresenter Margin="14,0,0,0" HorizontalAlignment="Stretch" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                      <Trigger Property="UIElement.IsMouseOver" Value="True">
+                                        <Setter TargetName="Bd" Value="{DynamicResource {x:Static SystemColors.ActiveBorderBrushKey}}" Property="Border.Background" />
+                                      </Trigger>
+                                      <Trigger Property="ListBoxItem.IsSelected" Value="True">
+                                        <Setter TargetName="Bd" Value="{DynamicResource {x:Static SystemColors.ActiveBorderBrushKey}}" Property="Border.Background" />
+                                      </Trigger>
+                                      <MultiTrigger>
+                                        <MultiTrigger.Conditions>
+                                          <Condition Property="ListBoxItem.IsSelected" Value="True" />
+                                          <Condition Property="Selector.IsSelectionActive" Value="False" />
+                                        </MultiTrigger.Conditions>
+                                        <Setter TargetName="Bd" Value="{DynamicResource {x:Static SystemColors.ActiveBorderBrushKey}}" Property="Border.Background" />
+                                      </MultiTrigger>
+                                      <Trigger Property="IsEnabled" Value="False">
+                                        <Setter Value="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}" Property="Foreground" />
+                                      </Trigger>
+                                    </ControlTemplate.Triggers>
+                                  </ControlTemplate>
+                                </Setter.Value>
+                              </Setter>
+                            </Style>
+                          </ItemsControl.ItemContainerStyle>
+                        </ListBox>
+                      </Grid>
+                    </Border>
+                  </Border>
+                </Border>
+              </Popup>
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+</ResourceDictionary>

@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>SYC.PopUpControls</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <UseWPF>True</UseWPF>
+    <TargetFramework>net452</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup>
+    <Page Remove="SYC\PopUpControls\View\CaptureWindow.xaml" />
+    <Page Remove="SYC\PopUpControls\View\ColorPickerWindow.xaml" />
+    <Page Remove="themes\colorpickerstyle.xaml" />
+    <Page Include="SYC\PopUpControls\View\CaptureWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="view/capturewindow.xaml" />
+    <Page Include="SYC\PopUpControls\View\ColorPickerWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="view/colorpickerwindow.xaml" />
+    <Page Include="themes\colorpickerstyle.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="themes/colorpickerstyle.xaml" />
+    <Resource Remove="resources\images\close.png" />
+    <Resource Remove="resources\images\dropper.cur" />
+    <Resource Remove="resources\images\group.png" />
+    <Resource Remove="resources\images\panel.png" />
+    <Resource Include="resources\images\close.png" LogicalName="resources/images/close.png" />
+    <Resource Include="resources\images\dropper.cur" LogicalName="resources/images/dropper.cur" />
+    <Resource Include="resources\images\group.png" LogicalName="resources/images/group.png" />
+    <Resource Include="resources\images\panel.png" LogicalName="resources/images/panel.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.Expression.Interactions">
+      <HintPath>..\third_party\Microsoft.Expression.Interactions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Interactivity">
+      <HintPath>..\third_party\System.Windows.Interactivity.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>SYC.HMIControlProperty</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <UseWPF>True</UseWPF>
+    <TargetFramework>net452</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup>
+    <ApplicationConfig Remove="SYC.HMIControlProperty.dll.config" />
+    <ApplicationConfig Include="SYC.HMIControlProperty.dll.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Core" />
+    <Reference Include="SYCCustomControl">
+      <HintPath>..\SYCCustomControl\bin\Release\net452\SYCCustomControl.dll</HintPath>
+    </Reference>
+    <Reference Include="SYCDateAndTimePicker">
+      <HintPath>..\SYCDateAndTimePicker\bin\Release\net452\SYCDateAndTimePicker.dll</HintPath>
+    </Reference>
+    <Reference Include="SYCUserControl">
+      <HintPath>..\SYCUserControl\bin\Release\net452\SYCUserControl.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Configuration" />
+    <Reference Include="SYC.LogToFile">
+      <HintPath>..\SYC.LogToFile\bin\Release\net452\SYC.LogToFile.dll</HintPath>
+    </Reference>
+    <Reference Include="WpfAnimatedGif">
+      <HintPath>..\third_party\WpfAnimatedGif.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

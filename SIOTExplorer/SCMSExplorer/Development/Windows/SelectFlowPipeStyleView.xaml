@@ -1,0 +1,94 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="SCMSExplorer.Development.Windows.SelectFlowPipeStyleView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:SCMSExplorer.Development.Windows" xmlns:syc="clr-namespace:SYCCustomControl;assembly=SYCCustomControl" xmlns:s="https://github.com/canton7/Stylet" ShowInTaskbar="False" Topmost="True" WindowStyle="None" ResizeMode="NoResize" SnapsToDevicePixels="True" Background="#FFFFFF" Height="390" Width="218" FontSize="12" Foreground="#333333">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <Style x:Key="BorderStyle" TargetType="{x:Type Border}">
+        <Setter Property="Background" Value="#00FFFFFF" />
+        <Setter Property="BorderBrush" Value="#B5B5B5" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Style.Triggers>
+          <Trigger Property="UIElement.IsMouseOver" Value="True">
+            <Setter Property="BorderBrush" Value="#3B85D6" />
+            <Setter Property="BorderThickness" Value="2" />
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+      <Style x:Key="ListViewStyle" TargetType="{x:Type ListView}">
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="BorderBrush" Value="#00FFFFFF" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type ListView}">
+              <Border Name="Bd" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Background="{TemplateBinding Control.Background}" SnapsToDevicePixels="True">
+                <ScrollViewer Focusable="False" Padding="{TemplateBinding Control.Padding}" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden">
+                  <ItemsPresenter SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+                </ScrollViewer>
+              </Border>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="ListViewItemContainerStyle" TargetType="{x:Type ListViewItem}">
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type ListViewItem}">
+              <Border Name="BD_Collector" Margin="10 5" Height="30" Background="#FEFEFE" BorderBrush="#B5B5B5" BorderThickness="1" PreviewMouseDown="{s:Action SelectFlowPipe}">
+                <syc:FlowPipe Height="12" Width="178" LineStrokeDashArray="3 3" LineLength="178" Margin="10 0" LineStrokeThickness="2" LineStroke="{Binding LineStroke}" Fill="{Binding FlowPipeFill}" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter TargetName="BD_Collector" Property="Border.BorderBrush" Value="#3B85D6" />
+                  <Setter TargetName="BD_Collector" Property="Border.BorderThickness" Value="2" />
+                </Trigger>
+                <Trigger Property="ListBoxItem.IsSelected" Value="True">
+                  <Setter TargetName="BD_Collector" Property="Border.Background" Value="#b1d8fd" />
+                  <Setter TargetName="BD_Collector" Property="Border.BorderBrush" Value="#1D89ED" />
+                  <Setter TargetName="BD_Collector" Property="Border.BorderThickness" Value="2" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <DataTemplate x:Key="ListViewItemTemplate">
+        <StackPanel Orientation="Vertical" />
+      </DataTemplate>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition />
+      <RowDefinition />
+    </Grid.RowDefinitions>
+    <Border Grid.Row="0" BorderThickness="1" BorderBrush="#E6E6E6">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="25" />
+          <RowDefinition Height="3" />
+          <RowDefinition />
+          <RowDefinition Height="8" />
+        </Grid.RowDefinitions>
+        <Grid Row="0" Background="#E6E6E6">
+          <TextBlock Text="立体：" Foreground="#333333" VerticalAlignment="Center" Margin="13 0 0 0" />
+        </Grid>
+        <ListView Grid.Row="2" Style="{DynamicResource ListViewStyle}" ItemContainerStyle="{DynamicResource ListViewItemContainerStyle}" ItemTemplate="{DynamicResource ListViewItemTemplate}" ItemsSource="{Binding CubeFlowPipeList}" SelectedItem="{Binding SelectedItemCube}" />
+      </Grid>
+    </Border>
+    <Border Grid.Row="1" BorderThickness="1" BorderBrush="#E6E6E6">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="25" />
+          <RowDefinition Height="3" />
+          <RowDefinition />
+          <RowDefinition Height="8" />
+        </Grid.RowDefinitions>
+        <Grid Row="0" Background="#E6E6E6">
+          <TextBlock Text="平面：" Foreground="#333333" VerticalAlignment="Center" Margin="13 0 0 0" />
+        </Grid>
+        <ListView Grid.Row="2" Style="{DynamicResource ListViewStyle}" ItemContainerStyle="{DynamicResource ListViewItemContainerStyle}" ItemTemplate="{DynamicResource ListViewItemTemplate}" ItemsSource="{Binding PlaneFlowPipeList}" SelectedItem="{Binding SelectedItemPlane}" />
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

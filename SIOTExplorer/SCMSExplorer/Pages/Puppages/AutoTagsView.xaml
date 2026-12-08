@@ -1,0 +1,199 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="SCMSExplorer.Pages.Puppages.AutoTagsView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:SCMSExplorer.Pages.Puppages" xmlns:l="clr-namespace:SCMSExplorer" xmlns:s="https://github.com/canton7/Stylet" xmlns:uc="clr-namespace:SYCUserControl;assembly=SYCUserControl" Title="AutoTagsView" Height="850" SizeToContent="Width" WindowStartupLocation="CenterScreen" Style="{StaticResource CommonWindowStyle}" Loaded="{s:Action Window_Loaded}">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <HierarchicalDataTemplate x:Key="ItemNode2" ItemsSource="{Binding Children}">
+        <TextBlock Text="{Binding Name}" />
+      </HierarchicalDataTemplate>
+      <Style x:Key="ExpandCollapseToggleStyle" TargetType="{x:Type ToggleButton}">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Width" Value="20" />
+        <Setter Property="Height" Value="20" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type ToggleButton}">
+              <Viewbox Margin="2">
+                <Border Width="9" Height="9" Background="#00FFFFFF" BorderBrush="#FF808080" BorderThickness="1" VerticalAlignment="Center">
+                  <Path Name="ExpandPath" HorizontalAlignment="Center" VerticalAlignment="Center" Fill="#FF808080" Data="M0,2 L0,3 L2,3 L2,5 L3,5 L3,3 L5,3 L5,2 L3,2 L3,0 L2,0 L2,2" />
+                </Border>
+              </Viewbox>
+              <ControlTemplate.Triggers>
+                <Trigger Property="ToggleButton.IsChecked" Value="True">
+                  <Setter TargetName="ExpandPath" Property="Path.Data" Value="M0,0 L0,1 L5,1 L5,0" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <l:LevelToIndentConverter x:Key="LevelToIndentConverter" />
+      <Style x:Key="HeaderItemStyle" TargetType="{x:Type ContentControl}">
+        <Setter Property="UIElement.RenderTransformOrigin" Value="0.5,0.5" />
+        <Setter Property="UIElement.SnapsToDevicePixels" Value="True" />
+        <Setter Property="Background" Value="#404040" />
+        <Setter Property="BorderBrush" Value="#FF696969" />
+        <Setter Property="BorderThickness" Value="0.5" />
+        <Setter Property="Padding" Value="10 0" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type ContentControl}">
+              <Border Name="Grid" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}}">
+                <ContentPresenter Name="CP" Content="{TemplateBinding ContentControl.Content}" VerticalAlignment="Center" TextBlock.Foreground="#FFFFFFFF" TextBlock.FontSize="14" Margin="{TemplateBinding Control.Padding}" />
+              </Border>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <DataTemplate x:Key="CellTemplate_Name">
+        <DockPanel>
+          <ToggleButton Name="Expander" ClickMode="Press" Style="{StaticResource ExpandCollapseToggleStyle}" Margin="{Binding Level, Converter={StaticResource LevelToIndentConverter}, RelativeSource={RelativeSource AncestorType={x:Type l:TreeListViewItem}}}" IsChecked="{Binding Path=IsExpanded, RelativeSource={RelativeSource AncestorType={x:Type l:TreeListViewItem}}}" />
+          <TextBlock VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Text="{Binding Name}" ToolTip="{Binding Text, RelativeSource={RelativeSource Mode=Self}}" />
+        </DockPanel>
+        <DataTemplate.Triggers>
+          <DataTrigger Value="False" Binding="{Binding Path=HasItems, RelativeSource={RelativeSource AncestorType={x:Type l:TreeListViewItem}}}">
+            <Setter TargetName="Expander" Property="UIElement.Visibility" Value="Hidden" />
+          </DataTrigger>
+        </DataTemplate.Triggers>
+      </DataTemplate>
+      <DataTemplate x:Key="CellTemplate_Checked">
+        <CheckBox Margin="10 0" Style="{StaticResource CheckBox}" IsChecked="{Binding IsSelected}" />
+      </DataTemplate>
+      <GridViewColumnCollection x:Key="gvcc">
+        <GridViewColumn Width="60" CellTemplate="{StaticResource CellTemplate_Checked}" />
+        <GridViewColumn Header="标签名" Width="auto" CellTemplate="{StaticResource CellTemplate_Name}" />
+        <GridViewColumn Header="数据类型" Width="auto">
+          <GridViewColumn.CellTemplate>
+            <DataTemplate>
+              <TextBlock VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Text="{Binding ValueType}" ToolTip="{Binding Text, RelativeSource={RelativeSource Mode=Self}}" />
+            </DataTemplate>
+          </GridViewColumn.CellTemplate>
+        </GridViewColumn>
+        <GridViewColumn Header="整形取位" Width="{Binding DataContext.BitColumnWidth, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}">
+          <GridViewColumn.CellTemplate>
+            <DataTemplate>
+              <Grid>
+                <Border Height="30">
+                  <TextBlock VerticalAlignment="Center" Style="{StaticResource DataGrid_TextBlock}" Text="{Binding Bit}" Visibility="{Binding EnableBit, Converter={StaticResource NotBoolToVisibilityConverter}}" />
+                </Border>
+                <ComboBox Height="30" Style="{StaticResource DataGrid_ComboBoxStyle1}" Visibility="{Binding EnableBit, Converter={StaticResource BoolToVisibilityConverter}}" ItemsSource="{Binding BitTypeList, UpdateSourceTrigger=PropertyChanged}" SelectedItem="{Binding Bit, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+              </Grid>
+            </DataTemplate>
+          </GridViewColumn.CellTemplate>
+        </GridViewColumn>
+      </GridViewColumnCollection>
+      <Style x:Key="TreeListViewItemStyle" TargetType="{x:Type l:TreeListViewItem}">
+        <Setter Property="VirtualizingPanel.IsVirtualizing" Value="True" />
+        <Setter Property="VirtualizingPanel.VirtualizationMode" Value="Recycling" />
+        <Setter Property="Foreground" Value="#FFFFFFFF" />
+        <Setter Property="BorderBrush" Value="#404040" />
+        <Setter Property="BorderThickness" Value="0 0.5" />
+        <Setter Property="Padding" Value="0 5" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type l:TreeListViewItem}">
+              <StackPanel>
+                <Border Name="Bd" Height="35" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Padding="{TemplateBinding Control.Padding}">
+                  <GridViewRowPresenter Name="PART_Header" VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.IsContainerVirtualizable="True" Content="{TemplateBinding HeaderedItemsControl.Header}" Columns="{StaticResource gvcc}" />
+                </Border>
+                <ItemsPresenter Name="ItemsHost" />
+              </StackPanel>
+              <ControlTemplate.Triggers>
+                <Trigger Property="TreeViewItem.IsExpanded" Value="False">
+                  <Setter TargetName="ItemsHost" Property="Visibility" Value="Collapsed" />
+                </Trigger>
+                <MultiTrigger>
+                  <MultiTrigger.Conditions>
+                    <Condition Property="HasHeader" Value="False" />
+                    <Condition Property="Width" Value="Auto" />
+                  </MultiTrigger.Conditions>
+                  <Setter TargetName="PART_Header" Property="MinWidth" Value="75" />
+                </MultiTrigger>
+                <MultiTrigger>
+                  <MultiTrigger.Conditions>
+                    <Condition Property="HasHeader" Value="False" />
+                    <Condition Property="Height" Value="Auto" />
+                  </MultiTrigger.Conditions>
+                  <Setter TargetName="PART_Header" Property="MinHeight" Value="19" />
+                </MultiTrigger>
+                <Trigger Property="TreeViewItem.IsSelected" Value="True">
+                  <Setter TargetName="Bd" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}" Property="Border.Background" />
+                  <Setter Value="{DynamicResource {x:Static SystemColors.HighlightTextBrushKey}}" Property="Foreground" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+        <Setter Property="ItemsPanel">
+          <Setter.Value>
+            <ItemsPanelTemplate>
+              <VirtualizingStackPanel IsItemsHost="True" Margin="0" />
+            </ItemsPanelTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="{x:Type l:TreeListView}" TargetType="{x:Type l:TreeListView}">
+        <Setter Property="Background" Value="{StaticResource TreeView_Background}" />
+        <Setter Property="BorderBrush" Value="{StaticResource TreeView_Background}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="ScrollViewer.CanContentScroll" Value="True" />
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto" />
+        <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+        <Setter Property="VirtualizingPanel.IsVirtualizing" Value="True" />
+        <Setter Property="VirtualizingPanel.VirtualizationMode" Value="Recycling" />
+        <Setter Property="ScrollViewer.IsDeferredScrollingEnabled" Value="False" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="ItemsPanel">
+          <Setter.Value>
+            <ItemsPanelTemplate>
+              <VirtualizingStackPanel IsItemsHost="True" Margin="0" />
+            </ItemsPanelTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Border Style="{StaticResource Border_Shadow}">
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="40" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="auto" />
+      </Grid.RowDefinitions>
+      <Grid>
+        <Label Content="选择标签" Style="{StaticResource Popoup_TilteLabel}" MouseMove="{s:Action Window_MouseMove}" />
+        <Button HorizontalAlignment="Right" Style="{StaticResource WindowClose_Button}" Click="Button_Click" />
+      </Grid>
+      <Grid Row="1" Margin="20,20">
+        <DockPanel>
+          <GridViewHeaderRowPresenter Columns="{StaticResource gvcc}" ColumnHeaderContainerStyle="{StaticResource HeaderItemStyle}" DockPanel.Dock="Top" Height="36" />
+          <l:TreeListView x:Name="_list" MinWidth="579" ItemContainerStyle="{StaticResource TreeListViewItemStyle}" BorderBrush="#FF696969" BorderThickness="0" ItemsSource="{Binding Children}">
+            <ItemsControl.ItemTemplate>
+              <HierarchicalDataTemplate ItemsSource="{Binding Children}">
+                <Border Name="back" BorderThickness="2" BorderBrush="#FFFFFF00" CornerRadius="0" Margin="1" MinWidth="70" DataContext="{Binding}">
+                  <StackPanel Orientation="Horizontal" Margin="2">
+                    <TextBlock Margin="2 0" Text="{Binding Text}" />
+                  </StackPanel>
+                </Border>
+              </HierarchicalDataTemplate>
+            </ItemsControl.ItemTemplate>
+          </l:TreeListView>
+        </DockPanel>
+        <CheckBox Style="{StaticResource CheckBoxStyle}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="16,10" Foreground="#FFFFFFFF" Height="25" Width="25" Padding="0" IsChecked="{Binding AllSelected}" CommandParameter="{Binding IsChecked, RelativeSource={RelativeSource Mode=Self}}" />
+      </Grid>
+      <Border Grid.Row="1" Width="100" Height="100" Background="#00ffffff" CornerRadius="6" Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibilityConverter}}">
+        <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+          <Viewbox Width="60" Height="60" Stretch="Uniform">
+            <uc:BusyCircularBar IsBusy="{Binding IsBusy}" />
+          </Viewbox>
+          <TextBlock Margin="0,8,0,0" Text="加载中..." TextAlignment="Center" FontSize="14" Foreground="#ffc000" />
+        </StackPanel>
+      </Border>
+      <StackPanel Orientation="Horizontal" Grid.Row="2" HorizontalAlignment="Right" Margin="0,0,20,40">
+        <Button Style="{StaticResource PopupCloseButton}" Content="取消" Click="Button_Click" />
+        <Button Content="确定" Style="{StaticResource PopupConfimButton}" Margin="20 0 0 0" IsDefault="True" Click="{s:Action Comfirm}" />
+      </StackPanel>
+    </Grid>
+  </Border>
+</Window>

@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="SCMSExplorer.Pages.Puppages.NewPlcDeviceView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:SCMSExplorer.Pages.Puppages" xmlns:s="https://github.com/canton7/Stylet" xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity" xmlns:sycusercontrol="clr-namespace:SYCUserControl;assembly=SYCUserControl" WindowStartupLocation="CenterScreen" Style="{StaticResource CommonWindowStyle}" SizeToContent="Width" Height="960">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <Style x:Key="TextBlockStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="Foreground" Value="#A8A8A8" />
+        <Setter Property="FontSize" Value="14" />
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Border Style="{StaticResource Border_Shadow}">
+    <Grid Background="{StaticResource VariablePopup_RightBackground}">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="40" />
+        <RowDefinition />
+        <RowDefinition Height="auto" />
+      </Grid.RowDefinitions>
+      <Grid Row="0">
+        <Label Style="{StaticResource Popoup_TilteLabel}" Content="{Binding TitleName, UpdateSourceTrigger=PropertyChanged}" MouseMove="{s:Action Window_MouseMove}" />
+        <Button Style="{StaticResource WindowClose_Button}" Click="{s:Action Close}" />
+      </Grid>
+      <Grid Row="1" Margin="30,10">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="auto" />
+          <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+        <Grid Margin="0 10 0 5" Width="242" Visibility="{Binding IsEdited, Converter={StaticResource NotBoolToVisibilityConverter}}">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="auto" />
+            <RowDefinition />
+          </Grid.RowDefinitions>
+          <TextBlock Text="请选择驱动协议" Style="{StaticResource PopupTextBlock_Left}" Foreground="#54DDFF" />
+          <sycusercontrol:SearchableTextBox Grid.Row="1" Margin="0 10" Height="34" HorizontalAlignment="Stretch" VerticalAlignment="Center" BorderBrush="#404040" BorderThickness="1" Background="#333333" CornerRadius="4" IsShowSearchIcon="False" InputForeground="#F5F5F5" SearchItemsSource="{Binding SearchItemsSourceCollection}" SelectedSearchItem="{Binding SelectedSearchModel, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+          <TreeView Grid.Row="2" HorizontalAlignment="Stretch" Background="#343434" ItemsSource="{Binding TreeList}" TreeViewItem.Selected="{s:Action TreeViewItem_Selected}" />
+        </Grid>
+        <Grid Column="1" Margin="30 20 0 20">
+          <local:UCDeviceSetting />
+        </Grid>
+      </Grid>
+      <StackPanel Grid.Row="2" Margin="0 0 30 20" Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Right">
+        <Button Content="取消" Style="{StaticResource PopupCloseButton}" Margin="0 0 20 0" Click="{s:Action Close}" />
+        <Button Content="完成" Style="{StaticResource PopupConfimButton}" Command="{s:Action Save}" />
+      </StackPanel>
+      <StackPanel Grid.Row="2" Margin="40 0 0 0" VerticalAlignment="Top" HorizontalAlignment="Left" Visibility="{Binding IsShowDeviceLimit, Converter={StaticResource BoolToVisibilityConverter}}">
+        <StackPanel Orientation="Horizontal">
+          <TextBlock Text="设备数量：" Style="{StaticResource TextBlockStyle}" />
+          <TextBlock Style="{StaticResource TextBlockStyle}" Text="{Binding CurrentPoints.ExistDevices}" Foreground="{Binding CurrentPoints.AuthDeviceForeground}" />
+          <TextBlock Text="/" Style="{StaticResource TextBlockStyle}" Margin="5 0" />
+          <TextBlock Style="{StaticResource TextBlockStyle}" Text="{Binding CurrentPoints.AuthDeviceStr}" />
+        </StackPanel>
+      </StackPanel>
+    </Grid>
+  </Border>
+</Window>

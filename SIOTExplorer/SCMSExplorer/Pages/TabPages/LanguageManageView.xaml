@@ -1,0 +1,272 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="SCMSExplorer.Pages.TabPages.LanguageManageView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local="clr-namespace:SCMSExplorer.Pages.TabPages" xmlns:root="clr-namespace:SCMSExplorer" xmlns:s="https://github.com/canton7/Stylet">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <Style x:Key="SelectAllButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Background">
+          <Setter.Value>
+            <ImageBrush ImageSource="/Image/LanguageManage/SelectAll.png" />
+          </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Name="border" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" SnapsToDevicePixels="True">
+                <TextBlock Text="{TemplateBinding ContentControl.Content}" Foreground="{TemplateBinding Control.Foreground}" VerticalAlignment="Center" HorizontalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter Property="Background">
+                    <Setter.Value>
+                      <ImageBrush ImageSource="/Image/LanguageManage/SelectAllMouseOver.png" />
+                    </Setter.Value>
+                  </Setter>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter Property="Background">
+                    <Setter.Value>
+                      <ImageBrush ImageSource="/Image/LanguageManage/SelectAllPressed.png" />
+                    </Setter.Value>
+                  </Setter>
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="NotSelectButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Background">
+          <Setter.Value>
+            <ImageBrush ImageSource="/Image/LanguageManage/NotSelect.png" />
+          </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Name="border" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" SnapsToDevicePixels="True">
+                <TextBlock Text="{TemplateBinding ContentControl.Content}" Foreground="{TemplateBinding Control.Foreground}" VerticalAlignment="Center" HorizontalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter Property="Background">
+                    <Setter.Value>
+                      <ImageBrush ImageSource="/Image/LanguageManage/NotSelectMouseOver.png" />
+                    </Setter.Value>
+                  </Setter>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter Property="Background">
+                    <Setter.Value>
+                      <ImageBrush ImageSource="/Image/LanguageManage/NotSelectPressed.png" />
+                    </Setter.Value>
+                  </Setter>
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <HierarchicalDataTemplate x:Key="TreeViewItemTemplate" ItemsSource="{Binding Children}">
+        <TextBlock Text="{Binding Name}" />
+      </HierarchicalDataTemplate>
+      <Style x:Key="ExpandDownHeaderStyle" TargetType="{x:Type ToggleButton}">
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type ToggleButton}">
+              <Border Name="border" BorderBrush="#00FFFFFF" BorderThickness="0" Background="#00FFFFFF" SnapsToDevicePixels="True">
+                <Grid Width="20" Height="20">
+                  <Viewbox>
+                    <Path Name="path" Fill="#626262" StrokeThickness="0" Height="16" Width="16" Data="M6,2.58 L6,12.42 L11,7.42" />
+                  </Viewbox>
+                </Grid>
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="ToggleButton.IsChecked" Value="true">
+                  <Setter TargetName="path" Property="Path.Data" Value="M2.58,6 L12.42,6 L7.42,11" />
+                </Trigger>
+                <Trigger Property="ToggleButton.IsChecked" Value="false">
+                  <Setter TargetName="path" Property="Path.Data" Value="M6,2.58 L6,12.42 L11,7.42" />
+                </Trigger>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter TargetName="path" Property="Shape.Fill" Value="#FFFFFF" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="TreeViewItemStyle" TargetType="{x:Type TreeViewItem}">
+        <Setter Property="TreeViewItem.IsExpanded" Value="{Binding Path=IsExpanded, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+        <Setter Property="Background" Value="#2A2A2A" />
+        <Setter Property="Foreground" Value="#FFFFFF" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="UIElement.SnapsToDevicePixels" Value="True" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type TreeViewItem}">
+              <FrameworkTemplate.Resources>
+                <ResourceDictionary>
+                  <root:TreeViewExpanderMarginConverter x:Key="MarginConverter" />
+                </ResourceDictionary>
+              </FrameworkTemplate.Resources>
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="auto" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition />
+                  <RowDefinition Height="auto" />
+                </Grid.RowDefinitions>
+                <Border Name="itemBackground" Grid.ColumnSpan="2" Background="{TemplateBinding Control.Background}" BorderBrush="#00FFFFFF" Height="38" BorderThickness="0 0 0 0" Padding="{TemplateBinding Control.Padding}" PreviewMouseDown="{s:Action TreeViewItemPreviewMouseDown}" />
+                <CheckBox Name="cb" Grid.Column="0" Margin="17 0 0 0" Width="20" VerticalAlignment="Center" Style="{StaticResource CheckBoxStyle}" IsChecked="{Binding Path=IsChecked}" Click="{s:Action TreeViewItemCheckedClick}" Checked="{s:Action TreeViewItemChecked}" />
+                <ToggleButton Name="Expander" Grid.Column="0" Margin="43 0 0 0" Width="20" Height="20" VerticalAlignment="Center" Style="{StaticResource ExpandDownHeaderStyle}" IsChecked="{Binding IsExpanded, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" />
+                <Border Name="PART_Header_Border" Grid.Column="1" MinWidth="20" BorderBrush="#00FFFFFF" BorderThickness="1" Margin="{Binding Converter={StaticResource MarginConverter}, RelativeSource={RelativeSource TemplatedParent}}">
+                  <ContentPresenter Name="PART_Header" ContentSource="Header" HorizontalAlignment="Left" VerticalAlignment="Center" />
+                </Border>
+                <ItemsPresenter Name="ItemsHost" Grid.Row="1" Margin="0" Grid.Column="0" Grid.ColumnSpan="2" />
+              </Grid>
+              <ControlTemplate.Triggers>
+                <Trigger Property="ItemsControl.HasItems" Value="False">
+                  <Setter TargetName="Expander" Property="Visibility" Value="Hidden" />
+                </Trigger>
+                <Trigger Property="TreeViewItem.IsExpanded" Value="False">
+                  <Setter TargetName="ItemsHost" Property="Visibility" Value="Collapsed" />
+                </Trigger>
+                <MultiTrigger>
+                  <MultiTrigger.Conditions>
+                    <Condition SourceName="itemBackground" Property="UIElement.IsMouseOver" Value="True" />
+                  </MultiTrigger.Conditions>
+                  <Setter TargetName="itemBackground" Property="Border.Background" Value="#28304B" />
+                </MultiTrigger>
+                <MultiTrigger>
+                  <MultiTrigger.Conditions>
+                    <Condition SourceName="cb" Property="UIElement.IsMouseOver" Value="True" />
+                  </MultiTrigger.Conditions>
+                  <Setter TargetName="itemBackground" Property="Border.Background" Value="#28304B" />
+                </MultiTrigger>
+                <MultiTrigger>
+                  <MultiTrigger.Conditions>
+                    <Condition SourceName="Expander" Property="UIElement.IsMouseOver" Value="True" />
+                  </MultiTrigger.Conditions>
+                  <Setter TargetName="itemBackground" Property="Border.Background" Value="#28304B" />
+                </MultiTrigger>
+                <MultiTrigger>
+                  <MultiTrigger.Conditions>
+                    <Condition SourceName="PART_Header_Border" Property="UIElement.IsMouseOver" Value="True" />
+                  </MultiTrigger.Conditions>
+                  <Setter TargetName="itemBackground" Property="Border.Background" Value="#28304B" />
+                </MultiTrigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="TreeViewStyle" TargetType="{x:Type TreeView}">
+        <Setter Property="Background" Value="#2A2A2A" />
+        <Setter Property="BorderBrush" Value="#00FFFFFF" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="ScrollViewer.CanContentScroll" Value="True" />
+        <Setter Property="VirtualizingPanel.IsVirtualizing" Value="True" />
+        <Setter Property="VirtualizingPanel.VirtualizationMode" Value="Recycling" />
+        <Setter Property="ScrollViewer.IsDeferredScrollingEnabled" Value="False" />
+        <Setter Property="ItemContainerStyle" Value="{StaticResource TreeViewItemStyle}" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="ItemsPanel">
+          <Setter.Value>
+            <ItemsPanelTemplate>
+              <VirtualizingStackPanel IsItemsHost="True" Margin="0" />
+            </ItemsPanelTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <ScrollViewer Name="ContentScrollViewer" VerticalScrollBarVisibility="Hidden">
+    <Grid Name="ContentGrid" Height="900" Width="1600">
+      <Grid Background="#464646">
+        <Grid Margin="10 10 27 20">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="260" />
+            <ColumnDefinition Width="21" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <Grid Column="0" Background="#2A2A2A">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="40" />
+              <RowDefinition />
+            </Grid.RowDefinitions>
+            <Grid Row="0" Background="#303030">
+              <TextBlock Margin="18,0,0,0" Foreground="#ECECEC" FontSize="18" VerticalAlignment="Center">翻译模块</TextBlock>
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Width="18" Height="18" Margin="0 0 18 0" Style="{StaticResource SelectAllButtonStyle}" Click="{s:Action SelectAll}" />
+                <Button Width="18" Height="18" Margin="0 0 14 0" Style="{StaticResource NotSelectButtonStyle}" Click="{s:Action NotSelect}" />
+              </StackPanel>
+            </Grid>
+            <TreeView Grid.Row="1" Style="{StaticResource TreeViewStyle}" ItemTemplate="{StaticResource TreeViewItemTemplate}" ItemsSource="{Binding TreeDatas, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+          </Grid>
+          <Grid Column="2">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="77" />
+              <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Border Grid.Row="0" BorderThickness="1" BorderBrush="#666666" Margin="0 8 0 12" />
+            <StackPanel Grid.Row="0" Orientation="Horizontal">
+              <TextBlock Margin="22,0,0,0" Foreground="#C1C1C1" FontSize="14" VerticalAlignment="Center">字段类型</TextBlock>
+              <ComboBox Margin="9 0 0 0" Width="158" Height="34" Style="{StaticResource Popup_ComboBoxStyle}" ItemContainerStyle="{StaticResource Popup_ComboBoxItemStyle}" IsEditable="False" Background="#333333" ItemsSource="{Binding FieldTypeList}" SelectedItem="{Binding CurrentFieldType}" SelectionChanged="{s:Action Query}" />
+              <TextBox Margin="20 0 0 0" Width="310" Height="34" FontSize="14" Tag="请输入关键字" Background="#333333" BorderBrush="#404040" BorderThickness="1" Style="{StaticResource WaterMarkTextBox2}" Text="{Binding KeyWord, UpdateSourceTrigger=PropertyChanged}">
+                <UIElement.InputBindings>
+                  <KeyBinding Key="Return" Command="{s:Action Query}" />
+                </UIElement.InputBindings>
+              </TextBox>
+              <Button Content="查询" Style="{StaticResource VariablePopup_WhiteButtonStyle}" BorderBrush="#4bff60" Foreground="#4bff60" Margin="20 0" Click="{s:Action Query}" />
+            </StackPanel>
+            <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right" Margin="911 0 0 0">
+              <Button Content="导入 " Style="{StaticResource VariablePopup_WhiteButtonStyle}" BorderBrush="#ffa12e" Foreground="#ffa12e" Margin="0 0 20 0" Click="{s:Action Input}" />
+              <Button Content="导出 " Style="{StaticResource VariablePopup_WhiteButtonStyle}" BorderBrush="#ffa12e" Foreground="#ffa12e" Margin="0 0 20 0" Click="{s:Action Output}" />
+              <Button Content="保存" Style="{StaticResource VariablePopup_WhiteButtonStyle}" BorderBrush="{StaticResource CompanyForeground}" Foreground="{StaticResource CompanyForeground}" Margin="0 0 20 0" Click="{s:Action Save}" />
+            </StackPanel>
+            <ScrollViewer Grid.Row="1" Margin="0" VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Auto">
+              <DataGrid Style="{StaticResource CommonDataGrid}" Margin="0" ItemsSource="{Binding Datas}">
+                <DataGrid.Columns>
+                  <DataGridTextColumn Header="序号" Width="76" ElementStyle="{StaticResource DataGrid_TextBlock}" IsReadOnly="True" Binding="{Binding No, UpdateSourceTrigger=PropertyChanged}" />
+                  <DataGridTextColumn Header="模块名称" Width="145" ElementStyle="{StaticResource DataGrid_TextBlock}" IsReadOnly="True" Binding="{Binding Module, UpdateSourceTrigger=PropertyChanged}" />
+                  <DataGridTextColumn Width="274" ElementStyle="{StaticResource DataGrid_TextBlock}" IsReadOnly="True" Binding="{Binding Field, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridColumn.HeaderTemplate>
+                      <DataTemplate>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                          <TextBlock Margin="5,0,0,0" HorizontalAlignment="Left" Text="翻译位置" />
+                          <Image Source="/Image/QuestionMark.png" Width="20" Height="20" Margin="10 0" ToolTip="若为组件，提示组件名称；若为变量，提示变量名称；若为菜单，提示菜单序号；若为运行版模块，提示&quot;/&quot;；" />
+                        </StackPanel>
+                      </DataTemplate>
+                    </DataGridColumn.HeaderTemplate>
+                  </DataGridTextColumn>
+                  <DataGridTextColumn Header="字段类型" Width="151" ElementStyle="{StaticResource DataGrid_TextBlock}" IsReadOnly="True" Binding="{Binding FieldType, UpdateSourceTrigger=PropertyChanged}" />
+                  <DataGridTemplateColumn Width="260" Header="中文描述">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <TextBox Style="{StaticResource DataGrid_TextBox}" Text="{Binding Chinese, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" LostFocus="{s:Action ChineseTextBoxLostFocus}" />
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                  <DataGridTemplateColumn Width="335" Header="多语言描述">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <TextBox Style="{StaticResource DataGrid_TextBox}" Text="{Binding MultiLanguage, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" LostFocus="{s:Action MultiLanguageTextBoxLostFocus}" />
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                </DataGrid.Columns>
+              </DataGrid>
+            </ScrollViewer>
+          </Grid>
+        </Grid>
+      </Grid>
+    </Grid>
+  </ScrollViewer>
+</UserControl>

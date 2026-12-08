@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>ProductFlow.Redis</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net452</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup>
+    <ApplicationConfig Remove="ProductFlow.Redis.dll.config" />
+    <ApplicationConfig Include="ProductFlow.Redis.dll.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="ProductFlow">
+      <HintPath>..\ProductFlow\bin\Release\net452\ProductFlow.dll</HintPath>
+    </Reference>
+    <Reference Include="StackExchange.Redis">
+      <HintPath>..\third_party\StackExchange.Redis.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.DataService">
+      <HintPath>..\SYC.DataService\bin\Release\net452\SYC.DataService.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core" />
+    <Reference Include="SYC.RedisService">
+      <HintPath>..\SYC.RedisService\bin\Release\net452\SYC.RedisService.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.Tool.Model">
+      <HintPath>..\SYC.Tool.Model\bin\Release\net452\SYC.Tool.Model.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

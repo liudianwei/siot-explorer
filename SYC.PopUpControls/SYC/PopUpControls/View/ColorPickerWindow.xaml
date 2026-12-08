@@ -1,0 +1,129 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="SYC.PopUpControls.View.ColorPickerWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:SYC.PopUpControls" ShowInTaskbar="False" Topmost="True" WindowStyle="None" SizeToContent="Height" ResizeMode="NoResize" SnapsToDevicePixels="True" Background="{DynamicResource MainBackground}" Width="217" FontSize="12" xmlns:view="clr-namespace:SYC.PopUpControls.View" Loaded="Window_Loaded">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="../Themes/ColorPickerStyle.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Border BorderThickness="1" BorderBrush="{StaticResource TitleBackground}">
+    <StackPanel Width="215">
+      <Border Height="25">
+        <Grid Background="{StaticResource TitleBackground}" MouseMove="GridWindow_MouseMove">
+          <Label Margin="10 0 0 0" Padding="0" VerticalContentAlignment="Center">填充</Label>
+          <Button Width="25" Height="25" Style="{StaticResource ImageButton}" HorizontalAlignment="Right" Content="{StaticResource CloseImage}" Click="ButtonClose_Click" />
+        </Grid>
+      </Border>
+      <Border Name="PART_AreaColorType" Height="25">
+        <Grid Background="{StaticResource TitleBackground}">
+          <WrapPanel>
+            <RadioButton Name="PART_ButtonSolidColor" GroupName="TitleTab" Width="60" Height="25" Style="{StaticResource RadioButtonTab}" Checked="RadioButtonSolidColor_Checked">单色</RadioButton>
+            <RadioButton Name="PART_ButtonLinerGradient" GroupName="TitleTab" Width="60" Height="25" Style="{StaticResource RadioButtonTab}" Checked="RadioButtonLinerGradient_Checked">线性</RadioButton>
+          </WrapPanel>
+        </Grid>
+      </Border>
+      <Border Height="70">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="35" />
+            <RowDefinition Height="35" />
+          </Grid.RowDefinitions>
+          <Grid Row="0" Margin="10 9 0 0" Width="22" Height="22" HorizontalAlignment="Left" VerticalAlignment="Top">
+            <Border Width="20" Height="20" CornerRadius="4" Background="{StaticResource ColorPickerOpacityBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            <Border Width="22" Height="22" CornerRadius="4" HorizontalAlignment="Center" VerticalAlignment="Center" Background="{Binding SelectedSolidColor}" />
+          </Grid>
+          <WrapPanel Grid.Row="0" Margin="50 10 0 0" HorizontalAlignment="Left" VerticalAlignment="Top">
+            <Label Padding="0" VerticalContentAlignment="Center">HEX:</Label>
+            <TextBox AcceptsTab="True" Width="80" Height="20" Margin="5 0 0 0" Text="{Binding SelectedSolidColor, Mode=TwoWay, Converter={StaticResource ColorToHexStringConverter}, UpdateSourceTrigger=LostFocus}" PreviewTextInput="TextBoxHex_PreviewTextInput" PreviewKeyDown="TextBox_PreviewKeyDown" />
+          </WrapPanel>
+          <WrapPanel Grid.Row="1" VerticalAlignment="Center">
+            <ToggleButton Name="PART_ButtonDropper" ToolTip="吸管" Style="{StaticResource ToggleButtonDropper}" Margin="14 0" Click="ToggleButtonDropper_Click">
+              <Path Data="{StaticResource DropperGeometry}" Width="13" Height="13" Fill="#DDDDDD" Stretch="Fill" />
+            </ToggleButton>
+            <Label Margin="10 0 0 0" Padding="0" VerticalContentAlignment="Center">R:</Label>
+            <TextBox AcceptsTab="True" Width="34" Height="22" Margin="2 0 0 0" Text="{Binding ChannelR, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" PreviewTextInput="TextBoxChannel_PreviewTextInput" PreviewKeyDown="TextBox_PreviewKeyDown" />
+            <Label Margin="5 0 0 0" Padding="0" VerticalContentAlignment="Center">G:</Label>
+            <TextBox AcceptsTab="True" Width="34" Height="22" Margin="2 0 0 0" Text="{Binding ChannelG, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" PreviewTextInput="TextBoxChannel_PreviewTextInput" PreviewKeyDown="TextBox_PreviewKeyDown" />
+            <Label Margin="5 0 0 0" Padding="0" VerticalContentAlignment="Center">B:</Label>
+            <TextBox AcceptsTab="True" Width="34" Height="22" Margin="2 0 0 0" Text="{Binding ChannelB, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" PreviewTextInput="TextBoxChannel_PreviewTextInput" PreviewKeyDown="TextBox_PreviewKeyDown" />
+          </WrapPanel>
+        </Grid>
+      </Border>
+      <Border Name="PART_AreaLinerGradient" Height="40">
+        <WrapPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+          <Grid Name="PART_GridLinerGradient">
+            <Border Height="13" Width="160" CornerRadius="2" VerticalAlignment="Top" Background="{Binding SelectedLinerGradient}" MouseLeftButtonDown="BorderLinerGradientBrush_LeftButtonClick" MouseRightButtonDown="BorderLinerGradientBrush_RightButtonClick" />
+          </Grid>
+          <Border Margin="5 0 0 0" Padding="0" Height="26" Width="26" HorizontalAlignment="Center" VerticalAlignment="Top">
+            <Button Width="24" Height="24" ToolTip="渐变盘" BorderBrush="#DDDDDD" Style="{StaticResource RotateButton}" PreviewMouseDown="ButtonRotate_PreviewMouseDown" PreviewMouseMove="ButtonRotate_PreviewMouseMove">
+              <UIElement.RenderTransform>
+                <RotateTransform CenterX="12" CenterY="12" Angle="{Binding SelectedLinerGradientRotateAngle}" />
+              </UIElement.RenderTransform>
+            </Button>
+          </Border>
+        </WrapPanel>
+      </Border>
+      <Border Height="25">
+        <WrapPanel VerticalAlignment="Center">
+          <Label Margin="10 0 0 0" Padding="0" VerticalContentAlignment="Center">颜色选择器</Label>
+          <RadioButton GroupName="TypeTab" ToolTip="调色板" Style="{StaticResource RadioButtonGroup}" Content="{StaticResource PanelImage}" Width="30" Height="25" Margin="75 0 0 0" Checked="RadioButtonPalette_Checked" />
+          <RadioButton GroupName="TypeTab" ToolTip="色彩空间" IsChecked="True" Style="{StaticResource RadioButtonGroup}" Content="{StaticResource GroupImage}" Width="30" Height="25" Checked="RadioButtonPreset_Checked" />
+        </WrapPanel>
+      </Border>
+      <Border Name="PART_AreaPreset" Height="140">
+        <WrapPanel Name="PART_PanelColor" HorizontalAlignment="Center" VerticalAlignment="Center" />
+      </Border>
+      <Border Name="PART_AreaPalette" Height="180">
+        <WrapPanel VerticalAlignment="Center">
+          <Grid Width="160" Height="160" Margin="15 0">
+            <Border CornerRadius="2" Background="{Binding BackColor}" />
+            <Border CornerRadius="2">
+              <Border.Background>
+                <LinearGradientBrush EndPoint="0,0.5" StartPoint="1,0.5">
+                  <GradientStop Color="White" Offset="1" />
+                  <GradientStop Color="#80ffffff" Offset="0.5" />
+                  <GradientStop Color="#00ffffff" />
+                </LinearGradientBrush>
+              </Border.Background>
+            </Border>
+            <Border CornerRadius="2">
+              <Border.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                  <GradientStop Color="Black" Offset="1" />
+                  <GradientStop Color="#80000000" Offset="0.5" />
+                  <GradientStop Color="#00000000" />
+                </LinearGradientBrush>
+              </Border.Background>
+            </Border>
+            <Border Name="PART_BorderColor" CornerRadius="2,2,0,0" ClipToBounds="True">
+              <Canvas Margin="-6">
+                <Border Name="PART_BorderPicker" Background="#00FFFFFF" Height="12" CornerRadius="6" Width="12" BorderThickness="1" BorderBrush="#FFFFFFFF">
+                  <UIElement.Effect>
+                    <DropShadowEffect ShadowDepth="0" Opacity="0.4" />
+                  </UIElement.Effect>
+                </Border>
+              </Canvas>
+            </Border>
+            <Border Name="PART_BorderDrag" Background="#00FFFFFF" />
+          </Grid>
+          <Slider Name="PART_SliderColor" Orientation="Vertical" Height="160" LargeChange="0.01" SmallChange="0.01" Value="6" Maximum="6" Background="{StaticResource ColorPickerRainbowBrush}" Style="{StaticResource ColorPickerSlider}" ValueChanged="SliderColor_OnValueChanged" />
+        </WrapPanel>
+      </Border>
+      <Border Height="30">
+        <WrapPanel Margin="5">
+          <Slider Name="PART_SliderOpacity" Width="150" Maximum="255" SmallChange="1" Background="{StaticResource ColorPickerOpacityBrush}" Style="{StaticResource ColorPickerSlider}" Margin="5 0" Value="{Binding ChannelA, Mode=TwoWay}" Foreground="{Binding SelectedSolidColorWithoutOpacity}" ValueChanged="SliderOpacity_OnValueChanged" />
+          <TextBlock Foreground="{StaticResource FontColor}" Margin="5 0" Text="{Binding ChannelA, Converter={StaticResource OpacityToPercentageConverter}}">
+            <TextBlock.TextDecorations>
+              <TextDecoration PenOffset="2" PenOffsetUnit="Pixel" PenThicknessUnit="Pixel">
+                <TextDecoration.Pen>
+                  <Pen Thickness="2" Brush="{StaticResource FontColor}" />
+                </TextDecoration.Pen>
+              </TextDecoration>
+            </TextBlock.TextDecorations>
+          </TextBlock>
+        </WrapPanel>
+      </Border>
+    </StackPanel>
+  </Border>
+</Window>

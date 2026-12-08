@@ -1,0 +1,414 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="SCMSExplorer.Pages.Puppages.WebPublicSettingView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:SCMSExplorer.Pages.Puppages" xmlns:s="https://github.com/canton7/Stylet" Title="NewDeviceView" SizeToContent="Height" Width="550" WindowStartupLocation="CenterScreen" Style="{StaticResource CommonWindowStyle}" Loaded="{s:Action Window_Loaded}">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <SolidColorBrush x:Key="PicNew_PathButtonBackground" Color="Transparent" />
+      <SolidColorBrush x:Key="PicNew_PathButtonBorderBrush" Color="#cccccc" />
+      <SolidColorBrush x:Key="PicNew_PathButtonForeground" Color="#cccccc" />
+      <Style x:Key="Check_ButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="Height" Value="25" />
+        <Setter Property="Width" Value="40" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Background" Value="{StaticResource PicNew_PathButtonBackground}" />
+        <Setter Property="BorderBrush" Value="{StaticResource PicNew_PathButtonBorderBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource PicNew_PathButtonForeground}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Padding" Value="1" />
+        <Setter Property="Margin" Value="10 0 0 0" />
+        <Setter Property="UIElement.Opacity" Value="0.7" />
+        <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Name="border" CornerRadius="3" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Background="{TemplateBinding Control.Background}" SnapsToDevicePixels="True">
+                <Grid>
+                  <ContentPresenter Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" Margin="{TemplateBinding Control.Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" />
+                </Grid>
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter Property="BorderBrush" Value="#54ddff" />
+                  <Setter Property="Foreground" Value="#54ddff" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter Property="BorderBrush" Value="#47c6e6" />
+                  <Setter Property="Foreground" Value="#47c6e6" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <LinearGradientBrush x:Key="ProgressColor">
+        <GradientStop Color="#18B9C8" Offset="1" />
+        <GradientStop Color="#347FF7" Offset="0" />
+      </LinearGradientBrush>
+      <Style x:Key="ProgressBarStyle1" TargetType="{x:Type ProgressBar}">
+        <Setter Property="Foreground" Value="{StaticResource ProgressColor}" />
+        <Setter Property="Background" Value="#444444" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type ProgressBar}">
+              <Grid Name="TemplateRoot">
+                <VisualStateManager.VisualStateGroups>
+                  <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Determinate" />
+                    <VisualState x:Name="Indeterminate">
+                      <Storyboard RepeatBehavior="Forever">
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)" Storyboard.TargetName="Animation">
+                          <EasingDoubleKeyFrame KeyTime="0" Value="0.25" />
+                          <EasingDoubleKeyFrame KeyTime="0:0:1" Value="0.25" />
+                          <EasingDoubleKeyFrame KeyTime="0:0:2" Value="0.25" />
+                        </DoubleAnimationUsingKeyFrames>
+                        <PointAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.RenderTransformOrigin)" Storyboard.TargetName="Animation">
+                          <EasingPointKeyFrame KeyTime="0" Value="-0.5,0.5" />
+                          <EasingPointKeyFrame KeyTime="0:0:1" Value="0.5,0.5" />
+                          <EasingPointKeyFrame KeyTime="0:0:2" Value="1.5,0.5" />
+                        </PointAnimationUsingKeyFrames>
+                      </Storyboard>
+                    </VisualState>
+                  </VisualStateGroup>
+                </VisualStateManager.VisualStateGroups>
+                <Border BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" CornerRadius="5" Background="{TemplateBinding Control.Background}" />
+                <Rectangle Name="PART_Track" RadiusX="5" RadiusY="5" />
+                <Grid Name="PART_Indicator" ClipToBounds="True" HorizontalAlignment="Left">
+                  <Rectangle Name="Indicator" Fill="{TemplateBinding Control.Foreground}" RadiusX="5" RadiusY="5" />
+                  <Rectangle Name="Animation" Fill="{TemplateBinding Control.Foreground}" RenderTransformOrigin="0.5,0.5" RadiusX="5" RadiusY="5">
+                    <UIElement.RenderTransform>
+                      <TransformGroup>
+                        <ScaleTransform />
+                        <SkewTransform />
+                        <RotateTransform />
+                        <TranslateTransform />
+                      </TransformGroup>
+                    </UIElement.RenderTransform>
+                  </Rectangle>
+                </Grid>
+              </Grid>
+              <ControlTemplate.Triggers>
+                <Trigger Property="ProgressBar.Orientation" Value="Vertical">
+                  <Setter TargetName="TemplateRoot" Property="FrameworkElement.LayoutTransform">
+                    <Setter.Value>
+                      <RotateTransform Angle="-90" />
+                    </Setter.Value>
+                  </Setter>
+                </Trigger>
+                <Trigger Property="ProgressBar.IsIndeterminate" Value="True">
+                  <Setter TargetName="Indicator" Property="Visibility" Value="Collapsed" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="ProgressBar_TilteLabel" TargetType="{x:Type Label}">
+        <Setter Property="Height" Value="30" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="BorderBrush" Value="#4F4F4F" />
+        <Setter Property="BorderThickness" Value="0 0 0 1" />
+        <Setter Property="FontFamily" Value="{StaticResource SiYuanHei}" />
+        <Setter Property="Foreground" Value="#F4F4F4" />
+        <Setter Property="Background" Value="#262626" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+      </Style>
+      <Style x:Key="WebWindowClose_Button" TargetType="{x:Type Button}">
+        <Setter Property="Width" Value="30" />
+        <Setter Property="Height" Value="30" />
+        <Setter Property="Background" Value="#00FFFFFF" />
+        <Setter Property="BorderBrush" Value="#00FFFFFF" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="HorizontalAlignment" Value="Right" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="UIElement.Opacity" Value="0.7" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Name="border" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Background="{TemplateBinding Control.Background}" SnapsToDevicePixels="True">
+                <Viewbox Stretch="Uniform" VerticalAlignment="Center" HorizontalAlignment="Center">
+                  <Grid>
+                    <ContentPresenter Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" Margin="{TemplateBinding Control.Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" />
+                  </Grid>
+                </Viewbox>
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter Property="UIElement.Opacity" Value="0.5" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter Property="UIElement.Opacity" Value="1" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="ButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="Height" Value="30" />
+        <Setter Property="Width" Value="100" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Background" Value="#262626" />
+        <Setter Property="BorderBrush" Value="#666666" />
+        <Setter Property="Foreground" Value="#CCCCCC" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Padding" Value="1" />
+        <Setter Property="Margin" Value="10 0 0 0" />
+        <Setter Property="UIElement.Opacity" Value="0.7" />
+        <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Name="border" CornerRadius="3" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Background="{TemplateBinding Control.Background}" SnapsToDevicePixels="True">
+                <Grid>
+                  <ContentPresenter Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" Margin="{TemplateBinding Control.Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" />
+                </Grid>
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter Property="UIElement.Opacity" Value="0.5" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter Property="UIElement.Opacity" Value="1" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="WebServerButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="Height" Value="30" />
+        <Setter Property="Width" Value="70" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Background" Value="#00FFFFFF" />
+        <Setter Property="BorderBrush" Value="#00FFFFFF" />
+        <Setter Property="Foreground" Value="#54DDFF" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Padding" Value="1" />
+        <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Name="border" CornerRadius="13" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Background="{TemplateBinding Control.Background}" SnapsToDevicePixels="True">
+                <ContentPresenter Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" Margin="{TemplateBinding Control.Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter Property="UIElement.Opacity" Value="0.9" />
+                  <Setter Property="Foreground" Value="#ffffff" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter Property="UIElement.Opacity" Value="0.8" />
+                  <Setter Property="Foreground" Value="#ffffff" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="CloseButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="Height" Value="26" />
+        <Setter Property="Width" Value="80" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Background" Value="#2a2a2a" />
+        <Setter Property="BorderBrush" Value="#aaaaaa" />
+        <Setter Property="Foreground" Value="#aaaaaa" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="UIElement.Opacity" Value="1" />
+        <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Name="border" CornerRadius="13" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Background="{TemplateBinding Control.Background}" SnapsToDevicePixels="True">
+                <ContentPresenter Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" Margin="{TemplateBinding Control.Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter Property="BorderBrush" Value="#e4e4e4" />
+                  <Setter Property="Foreground" Value="#e4e4e4" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter Property="BorderBrush" Value="#aaaaaa" />
+                  <Setter Property="Foreground" Value="#aaaaaa" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="PathButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="Height" Value="25" />
+        <Setter Property="Width" Value="40" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Background" Value="{StaticResource PicNew_PathButtonBackground}" />
+        <Setter Property="BorderBrush" Value="{StaticResource PicNew_PathButtonBorderBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource PicNew_PathButtonForeground}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Padding" Value="1" />
+        <Setter Property="Margin" Value="10 0 0 0" />
+        <Setter Property="UIElement.Opacity" Value="0.7" />
+        <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Name="border" CornerRadius="3" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Background="{TemplateBinding Control.Background}" SnapsToDevicePixels="True">
+                <Grid>
+                  <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Ellipse Fill="{TemplateBinding Control.Foreground}" Width="4" Height="4" Margin="2" />
+                    <Ellipse Fill="{TemplateBinding Control.Foreground}" Width="4" Height="4" Margin="2" />
+                    <Ellipse Fill="{TemplateBinding Control.Foreground}" Width="4" Height="4" Margin="2" />
+                  </StackPanel>
+                  <ContentPresenter Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" Margin="{TemplateBinding Control.Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" />
+                </Grid>
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter Property="BorderBrush" Value="#54ddff" />
+                  <Setter Property="Foreground" Value="#54ddff" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter Property="BorderBrush" Value="#47c6e6" />
+                  <Setter Property="Foreground" Value="#47c6e6" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Border Style="{StaticResource Border_Shadow}">
+    <Grid>
+      <StackPanel Background="{StaticResource VariablePopup_RightBackground}" Visibility="{Binding PublicVisibility, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}">
+        <Grid>
+          <Label Content="Web发布" Style="{StaticResource Popoup_TilteLabel}" MouseMove="{s:Action Window_MouseMove}" />
+          <Button Style="{StaticResource WindowClose_Button}" Click="{s:Action CloseWindow}" />
+        </Grid>
+        <Grid Margin="30 30 30 15">
+          <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition Height="20" />
+            <RowDefinition />
+            <RowDefinition Height="20" />
+            <RowDefinition />
+            <RowDefinition />
+          </Grid.RowDefinitions>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="auto" />
+            <ColumnDefinition Width="10" />
+            <ColumnDefinition />
+            <ColumnDefinition Width="auto" />
+          </Grid.ColumnDefinitions>
+          <Label Content="项目路径" Style="{StaticResource PopupLabel_Right}" HorizontalAlignment="Right" />
+          <Label Content="服务器路径" Style="{StaticResource PopupLabel_Right}" HorizontalAlignment="Right" Grid.Row="2" />
+          <Label Content="访问路径" Style="{StaticResource PopupLabel_Right}" HorizontalAlignment="Right" Grid.Row="4" />
+          <TextBox Style="{StaticResource WaterMarkTextBox2}" Grid.Column="2" Grid.Row="0" Text="{Binding WebProjectPath, UpdateSourceTrigger=PropertyChanged}" />
+          <TextBox Style="{StaticResource WaterMarkTextBox2}" Grid.Column="2" Grid.Row="2" Text="{Binding ApiUrl, UpdateSourceTrigger=PropertyChanged}" />
+          <TextBox Style="{StaticResource WaterMarkTextBox2}" Grid.Column="2" Grid.Row="4" Text="{Binding PageUrl, UpdateSourceTrigger=PropertyChanged}" />
+          <Button Style="{StaticResource PathButtonStyle}" Grid.Column="3" Grid.Row="0" Command="{s:Action SelectProjectPath}" />
+          <Button Style="{StaticResource Check_ButtonStyle}" Grid.Column="3" Grid.Row="2" Content="检测" Command="{s:Action CheckApiUrl}" />
+          <Button Style="{StaticResource Check_ButtonStyle}" Grid.Column="3" Grid.Row="4" Content="检测" Command="{s:Action CheckPageUrl}" />
+        </Grid>
+        <Grid Margin="30 0 30 10">
+          <TextBlock FontSize="12" Foreground="#D8A30A" Text="{Binding Tip, UpdateSourceTrigger=PropertyChanged}" />
+        </Grid>
+        <Grid Margin="30 0 30 20">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition />
+          </Grid.ColumnDefinitions>
+          <StackPanel HorizontalAlignment="Left">
+            <Button Style="{StaticResource WebServerButtonStyle}" Command="{s:Action OpenStatusWindow}">
+              <Underline>
+                <Run Text="Web端服务" />
+              </Underline>
+            </Button>
+          </StackPanel>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Right">
+            <Button Content="取消" Style="{DynamicResource CloseButtonStyle}" Margin="0 0 20 0" Command="{s:Action CloseWindow}" />
+            <Button Content="发布" Style="{StaticResource PopupConfimButton}" IsDefault="True" Command="{s:Action ConfirmCommand}" />
+          </StackPanel>
+        </Grid>
+      </StackPanel>
+      <StackPanel Background="#262626" Width="510" Visibility="{Binding ProgressVisibility, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}">
+        <Grid>
+          <Label Content="Web发布进度" Style="{StaticResource ProgressBar_TilteLabel}" MouseMove="{s:Action Window_MouseMove}" />
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Style="{StaticResource WebWindowClose_Button}" Click="{s:Action MinimizeWindow}">
+              <Image Source="/Image/WindowImage/Minimize.png" Margin="50" />
+            </Button>
+            <Button Style="{StaticResource WebWindowClose_Button}" Click="{s:Action ClosePublic}">
+              <Image Source="/Image/WindowImage/Close.png" Margin="50" />
+            </Button>
+          </StackPanel>
+        </Grid>
+        <Grid Margin="55 40">
+          <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition Height="auto" />
+            <RowDefinition />
+          </Grid.RowDefinitions>
+          <Grid>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="auto" />
+              <RowDefinition />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition />
+              <ColumnDefinition Width="50" />
+            </Grid.ColumnDefinitions>
+            <TextBlock HorizontalAlignment="Left" Foreground="#CCCCCC" FontSize="14" TextTrimming="CharacterEllipsis" ToolTip="{Binding OneText, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Text="{Binding OneText, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" />
+            <TextBlock Grid.Column="1" Foreground="#CCCCCC" FontSize="14" HorizontalAlignment="Right" Text="{Binding OnePercent, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" />
+            <ProgressBar Grid.Row="1" Grid.ColumnSpan="2" Height="10" Maximum="100" Margin="0 15 0 40" Style="{StaticResource ProgressBarStyle1}" Value="{Binding OneProgressBarValue, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" />
+          </Grid>
+          <Border Grid.Row="1" Background="#4F4F4F" BorderBrush="#4F4F4F" BorderThickness="1" />
+          <Grid Row="2" Margin="0 40 0 0">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="auto" />
+              <RowDefinition />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="auto" />
+              <ColumnDefinition />
+              <ColumnDefinition Width="50" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Foreground="#FFFF0000" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="16" Visibility="{Binding ErrorTipVisibility, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}">！</TextBlock>
+            <TextBlock Grid.Column="1" HorizontalAlignment="Left" Foreground="#CCCCCC" FontSize="14" TextTrimming="CharacterEllipsis" ToolTip="{Binding AllText, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Text="{Binding AllText, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" />
+            <TextBlock Grid.Column="2" HorizontalAlignment="Right" Foreground="#CCCCCC" FontSize="14" Text="{Binding AllPercent, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" />
+            <ProgressBar Grid.Row="1" Grid.ColumnSpan="3" Height="10" Style="{StaticResource ProgressBarStyle1}" Margin="0 15 0 0" Value="{Binding AllProgressBarValue, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" />
+          </Grid>
+        </Grid>
+        <Button Style="{StaticResource ButtonStyle}" Margin="0 0 0 20" Command="{s:Action CancelCommand}" Visibility="{Binding CancelVisibility}">取消</Button>
+      </StackPanel>
+    </Grid>
+  </Border>
+</Window>

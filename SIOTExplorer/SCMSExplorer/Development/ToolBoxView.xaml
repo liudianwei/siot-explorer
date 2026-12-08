@@ -1,0 +1,250 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="SCMSExplorer.Development.ToolBoxView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local="clr-namespace:SCMSExplorer.Development" xmlns:s="https://github.com/canton7/Stylet" Style="{StaticResource CommonUserControlStyle}">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <Style x:Key="toolboxlistboxitem" TargetType="{x:Type ListBoxItem}">
+        <Setter Property="Background" Value="#803b3b3b" />
+        <Setter Property="BorderBrush" Value="#404040" />
+        <Setter Property="BorderThickness" Value="0 0 0 1" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      </Style>
+      <Style x:Key="toolboxlistbox" TargetType="{x:Type ListBox}">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Foreground" Value="#eeeeee" />
+        <Setter Property="Background" Value="#803b3b3b" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="ItemContainerStyle" Value="{StaticResource toolboxlistboxitem}" />
+        <Setter Property="ItemTemplate">
+          <Setter.Value>
+            <DataTemplate>
+              <Grid Height="40" Margin="20 0">
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <Image Grid.Column="0" Height="18" Width="18" Source="{Binding BI}" />
+                  <TextBlock Grid.Column="1" Margin="10 0 0 0" VerticalAlignment="Center" HorizontalAlignment="Left" Text="{Binding Name}" />
+                </Grid>
+                <Label Opacity="0" PreviewMouseMove="{s:Action ItemMouseMove}" PreviewMouseUp="{s:Action ItemMouseUp}" />
+              </Grid>
+            </DataTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="mintoolboxlistbox" TargetType="{x:Type ListBox}">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="ItemContainerStyle" Value="{StaticResource toolboxlistboxitem}" />
+        <Setter Property="ItemTemplate">
+          <Setter.Value>
+            <DataTemplate>
+              <Grid Height="40">
+                <Image Grid.Column="0" Margin="16 0" Width="20" Height="20" HorizontalAlignment="Center" Source="{Binding BI}" />
+                <Label Opacity="0" PreviewMouseMove="{s:Action ItemMouseMove}" PreviewMouseUp="{s:Action ItemMouseUp}" ToolTip="{Binding Name}" />
+              </Grid>
+            </DataTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="ButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="Height" Value="26" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Padding" Value="20,0" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="Foreground" Value="#eeeeee" />
+        <Setter Property="Background" Value="{StaticResource HoverColor}" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Grid Background="{Binding Background, RelativeSource={RelativeSource Mode=TemplatedParent}}">
+                <TextBlock Padding="{TemplateBinding Control.Padding}" TextAlignment="Left" VerticalAlignment="Center" Text="{Binding Content, RelativeSource={RelativeSource Mode=TemplatedParent}}" />
+              </Grid>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter Property="Background" Value="{StaticResource HoverColor}" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Loaded="{s:Action ScrollViewer_Loaded}" PreviewMouseWheel="{s:Action ScrollViewer_PreviewMouseWheel}">
+    <Grid Background="#404040">
+      <Grid Visibility="{Binding IsMaxSize, Converter={StaticResource NotBoolToVisibilityConverter}}">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="26" />
+          <RowDefinition Height="auto" />
+          <RowDefinition Height="auto" />
+          <RowDefinition Height="auto" />
+          <RowDefinition Height="auto" />
+          <RowDefinition Height="auto" />
+          <RowDefinition Height="auto" />
+          <RowDefinition Height="auto" />
+        </Grid.RowDefinitions>
+        <Grid Row="0" Background="#353535">
+          <Button HorizontalAlignment="Center" Width="14" Height="12" Click="{s:Action ChangeSize}">
+            <Control.Background>
+              <ImageBrush ImageSource="{Binding ExpandImage}" />
+            </Control.Background>
+          </Button>
+        </Grid>
+        <Grid Row="1">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="26" />
+            <RowDefinition Height="auto" />
+          </Grid.RowDefinitions>
+          <Button Content="......" Background="{StaticResource HoverColor}" />
+          <ListBox Style="{StaticResource mintoolboxlistbox}" BorderThickness="0" Background="{StaticResource NormalBrush}" Foreground="{StaticResource TextBrush}" Grid.Row="1" ItemsSource="{Binding StandardToolBoxElementList}" SelectedItem="{Binding CurrentStandardToolBoxElement}" SelectionChanged="{s:Action StandardToolBoxListBox_SelectionChanged}" />
+        </Grid>
+        <Grid Row="2">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="26" />
+            <RowDefinition Height="auto" />
+          </Grid.RowDefinitions>
+          <Button Content="......" Background="{StaticResource HoverColor}" />
+          <ListBox Style="{StaticResource mintoolboxlistbox}" BorderThickness="0" Background="{StaticResource NormalBrush}" Foreground="{StaticResource TextBrush}" Grid.Row="1" ItemsSource="{Binding ButtonToolBoxElementList}" SelectedItem="{Binding CurrentButtonToolBoxElement}" SelectionChanged="{s:Action ButtonToolBoxListBox_SelectionChanged}" />
+        </Grid>
+        <Grid Row="3">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="26" />
+            <RowDefinition Height="auto" />
+          </Grid.RowDefinitions>
+          <Button Content="......" Background="{StaticResource HoverColor}" />
+          <ListBox Style="{StaticResource mintoolboxlistbox}" BorderThickness="0" Background="{StaticResource NormalBrush}" Foreground="{StaticResource TextBrush}" Grid.Row="1" ItemsSource="{Binding TextToolBoxElementList}" SelectedItem="{Binding CurrentTextToolBoxElement}" SelectionChanged="{s:Action TextToolBoxListBox_SelectionChanged}" />
+        </Grid>
+        <Grid Row="4">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="26" />
+            <RowDefinition Height="auto" />
+          </Grid.RowDefinitions>
+          <Button Content="......" Background="{StaticResource HoverColor}" />
+          <ListBox Style="{StaticResource mintoolboxlistbox}" BorderThickness="0" Background="{StaticResource NormalBrush}" Foreground="{StaticResource TextBrush}" Grid.Row="1" ItemsSource="{Binding DynamicToolBoxElementList}" SelectedItem="{Binding CurrentDynamicToolBoxElement}" SelectionChanged="{s:Action DynamicToolBoxListBox_SelectionChanged}" />
+        </Grid>
+        <Grid Row="5">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="26" />
+            <RowDefinition Height="auto" />
+          </Grid.RowDefinitions>
+          <Button Content="......" Background="{StaticResource HoverColor}" />
+          <ListBox Style="{StaticResource mintoolboxlistbox}" BorderThickness="0" Background="{StaticResource NormalBrush}" Foreground="{StaticResource TextBrush}" Grid.Row="1" ItemsSource="{Binding ReportElementList}" SelectedItem="{Binding CurrentReportElement}" SelectionChanged="{s:Action ReportListBox_SelectionChanged}" />
+        </Grid>
+        <Grid Row="6" Visibility="Collapsed">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="26" />
+            <RowDefinition Height="auto" />
+          </Grid.RowDefinitions>
+          <Button Content="......" Background="{StaticResource HoverColor}" />
+          <ListBox Style="{StaticResource mintoolboxlistbox}" BorderThickness="0" Background="{StaticResource NormalBrush}" Foreground="{StaticResource TextBrush}" Grid.Row="1" ItemsSource="{Binding TDElementList}" SelectedItem="{Binding CurrentTDElement}" SelectionChanged="{s:Action TDListBox_SelectionChanged}" />
+        </Grid>
+        <Grid Row="7">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="26" />
+            <RowDefinition Height="auto" />
+          </Grid.RowDefinitions>
+          <Button Content="......" Background="{StaticResource HoverColor}" />
+          <ListBox Style="{StaticResource mintoolboxlistbox}" BorderThickness="0" Background="{StaticResource NormalBrush}" Foreground="{StaticResource TextBrush}" Grid.Row="1" ItemsSource="{Binding EchartsElementList}" SelectedItem="{Binding CurrentEchartsElement}" SelectionChanged="{s:Action EchartsListBox_SelectionChanged}" />
+        </Grid>
+        <Grid Row="8">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="26" />
+            <RowDefinition Height="auto" />
+          </Grid.RowDefinitions>
+          <Button Content="......" Background="{StaticResource HoverColor}" />
+          <ListBox Style="{StaticResource mintoolboxlistbox}" BorderThickness="0" Background="{StaticResource NormalBrush}" Foreground="{StaticResource TextBrush}" Grid.Row="1" ItemsSource="{Binding ElseElementList}" SelectedItem="{Binding CurrentElseElement}" SelectionChanged="{s:Action ElseListBox_SelectionChanged}" />
+        </Grid>
+      </Grid>
+      <Grid Visibility="{Binding IsMaxSize, Converter={StaticResource BoolToVisibilityConverter}}">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="26" />
+          <RowDefinition Height="auto" />
+          <RowDefinition Height="auto" />
+          <RowDefinition Height="auto" />
+          <RowDefinition Height="auto" />
+          <RowDefinition Height="auto" />
+          <RowDefinition Height="auto" />
+          <RowDefinition Height="auto" />
+          <RowDefinition Height="auto" />
+        </Grid.RowDefinitions>
+        <Grid Row="0" Background="#353535">
+          <TextBlock HorizontalAlignment="Left" VerticalAlignment="Center" Padding="20,0" Text="组件箱" Foreground="#eeeeee" FontSize="12" />
+          <Button HorizontalAlignment="Right" Width="14" Height="12" Margin="0,0,10,0" Click="{s:Action ChangeSize}">
+            <Control.Background>
+              <ImageBrush ImageSource="{Binding ExpandImage}" />
+            </Control.Background>
+          </Button>
+        </Grid>
+        <Grid Row="1">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="auto" />
+          </Grid.RowDefinitions>
+          <Button Content="标准组件" Style="{StaticResource ButtonStyle}" />
+          <ListBox Style="{StaticResource toolboxlistbox}" Grid.Row="1" ItemsSource="{Binding StandardToolBoxElementList}" SelectedItem="{Binding CurrentStandardToolBoxElement}" SelectionChanged="{s:Action StandardToolBoxListBox_SelectionChanged}" />
+        </Grid>
+        <Grid Row="2">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="auto" />
+          </Grid.RowDefinitions>
+          <Button Content="功能按钮" Style="{StaticResource ButtonStyle}" />
+          <ListBox Style="{StaticResource toolboxlistbox}" Grid.Row="1" ItemsSource="{Binding ButtonToolBoxElementList}" SelectedItem="{Binding CurrentButtonToolBoxElement}" SelectionChanged="{s:Action ButtonToolBoxListBox_SelectionChanged}" />
+        </Grid>
+        <Grid Row="3">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="auto" />
+          </Grid.RowDefinitions>
+          <Button Content="文本变量" Style="{StaticResource ButtonStyle}" />
+          <ListBox Style="{StaticResource toolboxlistbox}" Grid.Row="1" ItemsSource="{Binding TextToolBoxElementList}" SelectedItem="{Binding CurrentTextToolBoxElement}" SelectionChanged="{s:Action TextToolBoxListBox_SelectionChanged}" />
+        </Grid>
+        <Grid Row="4">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="auto" />
+          </Grid.RowDefinitions>
+          <Button Content="动态工具" Style="{StaticResource ButtonStyle}" />
+          <ListBox Style="{StaticResource toolboxlistbox}" Grid.Row="1" ItemsSource="{Binding DynamicToolBoxElementList}" SelectedItem="{Binding CurrentDynamicToolBoxElement}" SelectionChanged="{s:Action DynamicToolBoxListBox_SelectionChanged}" />
+        </Grid>
+        <Grid Row="5">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="auto" />
+          </Grid.RowDefinitions>
+          <Button Content="报表工具" Style="{StaticResource ButtonStyle}" />
+          <ListBox Style="{StaticResource toolboxlistbox}" Grid.Row="1" ItemsSource="{Binding ReportElementList}" SelectedItem="{Binding CurrentReportElement}" SelectionChanged="{s:Action ReportListBox_SelectionChanged}" />
+        </Grid>
+        <Grid Row="6" Visibility="Collapsed">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="auto" />
+          </Grid.RowDefinitions>
+          <Button Content="三维工具" Style="{StaticResource ButtonStyle}" />
+          <ListBox Style="{StaticResource toolboxlistbox}" Grid.Row="1" ItemsSource="{Binding TDElementList}" SelectedItem="{Binding CurrentTDElement}" SelectionChanged="{s:Action TDListBox_SelectionChanged}" />
+        </Grid>
+        <Grid Row="7">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="auto" />
+          </Grid.RowDefinitions>
+          <Button Content="图表工具" Style="{StaticResource ButtonStyle}" />
+          <ListBox Style="{StaticResource toolboxlistbox}" Grid.Row="1" ItemsSource="{Binding EchartsElementList}" SelectedItem="{Binding CurrentEchartsElement}" SelectionChanged="{s:Action EchartsListBox_SelectionChanged}" />
+        </Grid>
+        <Grid Row="8">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="auto" />
+          </Grid.RowDefinitions>
+          <Button Content="其他" Style="{StaticResource ButtonStyle}" />
+          <ListBox Style="{StaticResource toolboxlistbox}" Grid.Row="1" ItemsSource="{Binding ElseElementList}" SelectedItem="{Binding CurrentElseElement}" SelectionChanged="{s:Action ElseListBox_SelectionChanged}" />
+        </Grid>
+      </Grid>
+    </Grid>
+  </ScrollViewer>
+</UserControl>

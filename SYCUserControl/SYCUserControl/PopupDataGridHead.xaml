@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="SYCUserControl.PopupDataGridHead" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:SYCUserControl">
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*" />
+      <ColumnDefinition Width="auto" />
+    </Grid.ColumnDefinitions>
+    <TextBlock Style="{StaticResource DataGrid_HeaderTextBlock}" Text="{Binding Header}" />
+    <Grid Column="1" HorizontalAlignment="Right" Margin="10 0 0 0">
+      <Grid.RowDefinitions>
+        <RowDefinition />
+        <RowDefinition />
+      </Grid.RowDefinitions>
+      <Button Style="{StaticResource DataGridSort_Button}" Click="MyDataGridAscending">
+        <Path Style="{StaticResource DataGridSort_PathStyle}" RenderTransformOrigin="0.5,0.5">
+          <UIElement.RenderTransform>
+            <TransformGroup>
+              <RotateTransform Angle="-180" />
+            </TransformGroup>
+          </UIElement.RenderTransform>
+        </Path>
+      </Button>
+      <Button Style="{StaticResource DataGridSort_Button}" Grid.Row="1" Click="MyDataGridDescending">
+        <Path Style="{StaticResource DataGridSort_PathStyle}" />
+      </Button>
+    </Grid>
+  </Grid>
+</UserControl>

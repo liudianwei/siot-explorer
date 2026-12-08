@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="SCMSExplorer.Pages.Puppages.ParamSettingControl" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local="clr-namespace:SCMSExplorer.Pages.Puppages" xmlns:s="https://github.com/canton7/Stylet" xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity" xmlns:protocalmanagement="clr-namespace:ProtocalManagement;assembly=ProtocalManagement">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <DataTemplate x:Key="DataTemplateParamControl">
+        <Grid Margin="5 20 5 0">
+          <protocalmanagement:ParamControl Width="300" Title="{Binding name}" Visibility="{Binding isShow, Converter={StaticResource BoolToVisibilityConverter}}" SelectValues="{Binding selectValues}" SelectValue="{Binding selectValue, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Unit="{Binding unit}" IsPassword="{Binding isPassword, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" ToolTip="{Binding toolTip}" Context="{Binding valueRule.defaultValue, Mode=TwoWay}" Type="{Binding type, UpdateSourceTrigger=PropertyChanged}" />
+        </Grid>
+      </DataTemplate>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid>
+    <TabControl Grid.Row="2" SelectedIndex="{Binding TabSelectedIndex}">
+      <TabItem Header="基础设置" Style="{StaticResource TabItemStyle}">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+          <Grid Margin="10 10 20 10" VerticalAlignment="Top">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="auto" />
+              <RowDefinition />
+            </Grid.RowDefinitions>
+            <WrapPanel Orientation="Horizontal">
+              <Grid Margin="5 20 5 0" Width="300">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="115" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="15" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="设备厂家:" HorizontalAlignment="Right" VerticalAlignment="Center" Style="{StaticResource TextBlockStyle}" Margin="0 0 10 0" TextWrapping="WrapWithOverflow" TextTrimming="CharacterEllipsis" />
+                <TextBlock Grid.Column="1" Style="{StaticResource textblock}" Margin="10 5" Text="{Binding Supplier.name, Mode=TwoWay}" ToolTip="{Binding Text, RelativeSource={RelativeSource Mode=Self}}" />
+              </Grid>
+              <Grid Margin="5 20 5 0" Width="300">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="115" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="15" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="设备型号:" HorizontalAlignment="Right" VerticalAlignment="Center" Style="{StaticResource TextBlockStyle}" Margin="0 0 10 0" TextWrapping="WrapWithOverflow" TextTrimming="CharacterEllipsis" />
+                <TextBlock Grid.Column="1" Style="{StaticResource textblock}" Margin="10 5" Text="{Binding Model.name, Mode=TwoWay}" ToolTip="{Binding Text, RelativeSource={RelativeSource Mode=Self}}" />
+              </Grid>
+              <Grid Margin="5 20 5 0" Width="300">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="115" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="15" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="协议名称:" HorizontalAlignment="Right" Style="{StaticResource TextBlockStyle}" Margin="0 0 10 0" VerticalAlignment="Center" TextWrapping="WrapWithOverflow" TextTrimming="CharacterEllipsis" />
+                <TextBlock Grid.Column="1" Style="{StaticResource textblock}" Margin="10 5" Text="{Binding ProtocalDataContext.protocalName, Mode=TwoWay}" ToolTip="{Binding Text, RelativeSource={RelativeSource Mode=Self}}" />
+              </Grid>
+            </WrapPanel>
+            <ItemsControl Name="itemControl" Grid.Row="1" ItemTemplate="{StaticResource DataTemplateParamControl}" ItemsSource="{Binding ProtocalDataContext.protocalParams}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <WrapPanel Orientation="Horizontal" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+            </ItemsControl>
+          </Grid>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Header="高级设置" Style="{StaticResource TabItemStyle}">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+          <Grid Row="1" Margin="10,10,30,10">
+            <TextBlock Text="无设置" Margin="50" Foreground="#A8A8A8" Visibility="{Binding HasItems, ElementName=itemControl1, Converter={StaticResource NotBoolToVisibilityConverter}}" />
+            <ItemsControl Name="itemControl1" Grid.Row="2" ItemTemplate="{StaticResource DataTemplateParamControl}" ItemsSource="{Binding ProtocalDataContext.allAdvancedParams, UpdateSourceTrigger=PropertyChanged}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <WrapPanel Orientation="Horizontal" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+            </ItemsControl>
+          </Grid>
+        </ScrollViewer>
+      </TabItem>
+    </TabControl>
+  </Grid>
+</UserControl>

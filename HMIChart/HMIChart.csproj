@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>HMIChart</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <UseWPF>True</UseWPF>
+    <TargetFramework>net452</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup>
+    <ApplicationConfig Remove="HMIChart.dll.config" />
+    <ApplicationConfig Include="HMIChart.dll.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="SYC.Common">
+      <HintPath>..\SYC.Common\bin\Release\net452\SYC.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="SYCUserControl">
+      <HintPath>..\SYCUserControl\bin\Release\net452\SYCUserControl.dll</HintPath>
+    </Reference>
+    <Reference Include="Chart.Dashboard">
+      <HintPath>..\Chart.Dashboard\bin\Release\net452\Chart.Dashboard.dll</HintPath>
+    </Reference>
+    <Reference Include="Chart.Line">
+      <HintPath>..\Chart.Line\bin\Release\net452\Chart.Line.dll</HintPath>
+    </Reference>
+    <Reference Include="Chart.Bar">
+      <HintPath>..\Chart.Bar\bin\Release\net452\Chart.Bar.dll</HintPath>
+    </Reference>
+    <Reference Include="Chart.LineBar">
+      <HintPath>..\Chart.LineBar\bin\Release\net452\Chart.LineBar.dll</HintPath>
+    </Reference>
+    <Reference Include="Chart.Pie">
+      <HintPath>..\Chart.Pie\bin\Release\net452\Chart.Pie.dll</HintPath>
+    </Reference>
+    <Reference Include="SCMSExplorerData">
+      <HintPath>..\SCMSExplorerData\bin\Release\net452\SCMSExplorerData.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>SYC.CustomMessageBox</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <UseWPF>True</UseWPF>
+    <TargetFramework>net452</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup>
+    <Page Remove="SYC\CustomMessageBox\SYCActiveMessageBoxWindow.xaml" />
+    <Page Remove="SYC\CustomMessageBox\SYCExpiredMessageBoxWindow.xaml" />
+    <Page Remove="SYC\CustomMessageBox\SYCMessageBoxWindow.xaml" />
+    <Page Include="SYC\CustomMessageBox\SYCActiveMessageBoxWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="sycactivemessageboxwindow.xaml" />
+    <Page Include="SYC\CustomMessageBox\SYCExpiredMessageBoxWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="sycexpiredmessageboxwindow.xaml" />
+    <Page Include="SYC\CustomMessageBox\SYCMessageBoxWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="sycmessageboxwindow.xaml" />
+    <Resource Remove="image\error.png" />
+    <Resource Remove="image\fail.png" />
+    <Resource Remove="image\question.png" />
+    <Resource Remove="image\success.png" />
+    <Resource Remove="image\warning.png" />
+    <Resource Include="image\error.png" LogicalName="image/error.png" />
+    <Resource Include="image\fail.png" LogicalName="image/fail.png" />
+    <Resource Include="image\question.png" LogicalName="image/question.png" />
+    <Resource Include="image\success.png" LogicalName="image/success.png" />
+    <Resource Include="image\warning.png" LogicalName="image/warning.png" />
+  </ItemGroup>
+  <ItemGroup />
+</Project>

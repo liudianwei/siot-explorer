@@ -1,0 +1,118 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="SCMSExplorer.Pages.Puppages.NewIntefaceGroupView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:SCMSExplorer.Pages.Puppages" xmlns:s="https://github.com/canton7/Stylet" Title="NewIntefaceGroupView" Width="560" FontSize="18" SizeToContent="Height" WindowStartupLocation="CenterScreen" Style="{StaticResource CommonWindowStyle}" Loaded="{s:Action Window_Loaded}">
+  <FrameworkElement.Resources>
+    <ResourceDictionary />
+  </FrameworkElement.Resources>
+  <Border Style="{StaticResource Border_Shadow}">
+    <Grid Background="{StaticResource VariablePopup_RightBackground}">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="40" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="60" />
+      </Grid.RowDefinitions>
+      <Grid Row="0">
+        <Label Style="{StaticResource Popoup_TilteLabel}" Content="{Binding Title, UpdateSourceTrigger=PropertyChanged}" MouseMove="{s:Action Window_MouseMove}" />
+        <Button Style="{StaticResource WindowClose_Button}" Click="{s:Action CloseWindow}" />
+      </Grid>
+      <Grid Row="1" Margin="30 30 30 0">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="46" />
+          <RowDefinition Height="46" />
+          <RowDefinition Height="auto" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="auto" />
+          <ColumnDefinition Width="30" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="55" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="分组名称" Style="{StaticResource PopupTextBlock_Right}" />
+        <TextBox Grid.Row="0" Grid.Column="2" Height="36" Style="{StaticResource WaterMarkTextBox2}" Text="{Binding ScmsIntefaceGroup.Name, UpdateSourceTrigger=PropertyChanged}" Loaded="{s:Action TextBox_Loaded}" />
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="接口类型" Style="{StaticResource PopupTextBlock_Right}" />
+        <ComboBox Grid.Row="1" Grid.Column="2" Height="36" Style="{StaticResource Popup_ComboBoxStyle}" ItemContainerStyle="{StaticResource Popup_ComboBoxItemStyle}" IsEditable="False" ItemsSource="{Binding IntefaceTypes}" SelectedValue="{Binding ScmsIntefaceGroup.Type}" IsEnabled="{Binding IsNew}" />
+        <Grid Row="2" ColumnSpan="4">
+          <FrameworkElement.Style>
+            <Style TargetType="{x:Type Grid}">
+              <Setter Property="Visibility" Value="Collapsed" />
+              <Style.Triggers>
+                <DataTrigger Value="HTTP" Binding="{Binding ScmsIntefaceGroup.Type}">
+                  <Setter Property="Visibility" Value="Visible" />
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </FrameworkElement.Style>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="46" />
+            <RowDefinition Height="46" />
+          </Grid.RowDefinitions>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="auto" />
+            <ColumnDefinition Width="30" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="55" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Row="0" Grid.Column="0" Text="服务环境" Style="{StaticResource PopupTextBlock_Right}" />
+          <Image Grid.Row="0" Grid.Column="1" Source="/Image/QuestionMark.png" Width="20" Height="20" Margin="5,0" ToolTip="若勾选本地发布，为系统本身作为服务器发布接口，服务环境固定为本机所处的IP地址" />
+          <TextBox Grid.Row="0" Grid.Column="2" Height="36" Style="{StaticResource WaterMarkTextBox2}" IsReadOnly="{Binding ScmsIntefaceGroup.HttpConfigurationObj.IsLocal}" Text="{Binding ScmsIntefaceGroup.HttpConfigurationObj.Host, UpdateSourceTrigger=PropertyChanged}" />
+          <CheckBox Grid.Row="1" Grid.Column="2" Content="本地发布" FontSize="14" Width="auto" HorizontalAlignment="Left" Style="{StaticResource CheckBoxStyle}" IsChecked="{Binding ScmsIntefaceGroup.HttpConfigurationObj.IsLocal}" IsEnabled="{Binding IsNew}" />
+        </Grid>
+        <Grid Row="2" ColumnSpan="4">
+          <FrameworkElement.Style>
+            <Style TargetType="{x:Type Grid}">
+              <Setter Property="Visibility" Value="Visible" />
+              <Style.Triggers>
+                <DataTrigger Value="HTTP" Binding="{Binding ScmsIntefaceGroup.Type}">
+                  <Setter Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </FrameworkElement.Style>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="46" />
+            <RowDefinition Height="46" />
+            <RowDefinition Height="46" />
+            <RowDefinition Height="46" />
+            <RowDefinition Height="46" />
+          </Grid.RowDefinitions>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="auto" />
+            <ColumnDefinition Width="30" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="55" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Row="0" Grid.Column="0" Text="服务环境" Style="{StaticResource PopupTextBlock_Right}" />
+          <TextBox Grid.Row="0" Grid.Column="2" Height="36" Style="{StaticResource WaterMarkTextBox2}" Text="{Binding ScmsIntefaceGroup.MqttConfigurationObj.Host, UpdateSourceTrigger=PropertyChanged}" />
+          <TextBlock Grid.Row="1" Grid.Column="0" Text="Client ID" Style="{StaticResource PopupTextBlock_Right}" />
+          <Image Grid.Row="1" Grid.Column="1" Source="/Image/QuestionMark.png" Width="20" Height="20" Margin="5,0" ToolTip="Client ID可由系统随机生成，也可手动输入" />
+          <TextBox Grid.Row="1" Grid.Column="2" Height="36" Style="{StaticResource WaterMarkTextBox2}" Text="{Binding ScmsIntefaceGroup.MqttConfigurationObj.ClientId, UpdateSourceTrigger=PropertyChanged}" />
+          <Button Grid.Row="1" Grid.Column="3" Content="生成" Style="{StaticResource PopupCloseButton}" Width="50" Margin="5,0,0,0" Tag="5" Command="{s:Action GenerateClientID}" />
+          <TextBlock Grid.Row="2" Grid.Column="0" Text="用户名" Style="{StaticResource PopupTextBlock_Right}" />
+          <Image Grid.Row="2" Grid.Column="1" Source="/Image/QuestionMark.png" Width="20" Height="20" Margin="5,0" ToolTip="用户名和密码，由对应的服务端提供" />
+          <TextBox Grid.Row="2" Grid.Column="2" Height="36" Style="{StaticResource WaterMarkTextBox2}" Text="{Binding ScmsIntefaceGroup.MqttConfigurationObj.UserName, UpdateSourceTrigger=PropertyChanged}" />
+          <TextBlock Grid.Row="3" Grid.Column="0" Text="密码" Style="{StaticResource PopupTextBlock_Right}" />
+          <PasswordBox Grid.Row="3" Grid.Column="2" Height="36" Style="{StaticResource PasswordBoxStyle}" local:PasswordBoxHelper.Attach="True" local:PasswordBoxHelper.Password="{Binding ScmsIntefaceGroup.MqttConfigurationObj.PWD, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+          <TextBlock Grid.Row="4" Grid.Column="0" Text="QoS" Style="{StaticResource PopupTextBlock_Right}" />
+          <ComboBox Grid.Row="4" Grid.Column="2" Height="36" Style="{StaticResource Popup_ComboBoxStyle}" ItemContainerStyle="{StaticResource Popup_ComboBoxItemStyle}" IsEditable="False" SelectedValuePath="Key" DisplayMemberPath="Value" ItemsSource="{Binding QoSTypes}" SelectedValue="{Binding ScmsIntefaceGroup.MqttConfigurationObj.QoS}" />
+        </Grid>
+      </Grid>
+      <StackPanel Grid.Row="5" Margin="0 0 85 20" Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Right">
+        <StackPanel Orientation="Horizontal">
+          <FrameworkElement.Style>
+            <Style TargetType="{x:Type StackPanel}">
+              <Setter Property="Visibility" Value="Collapsed" />
+              <Style.Triggers>
+                <DataTrigger Value="MQTT" Binding="{Binding ScmsIntefaceGroup.Type}">
+                  <Setter Property="Visibility" Value="Visible" />
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </FrameworkElement.Style>
+          <Button Background="#FFFFA500" Style="{StaticResource PopupConfimButton}" Margin="0 0 20 0" Command="{s:Action TestConnection}">测试</Button>
+          <Rectangle Fill="#fff" HorizontalAlignment="Center" VerticalAlignment="Center" Width="1" Height="20" Margin="0 0 20 0" />
+        </StackPanel>
+        <Button Content="取消" Style="{StaticResource PopupCloseButton}" Margin="0 0 20 0" Command="{s:Action Close}" />
+        <Button Content="保存" Style="{StaticResource PopupConfimButton}" IsDefault="True" Command="{s:Action Save}" />
+      </StackPanel>
+    </Grid>
+  </Border>
+</Window>

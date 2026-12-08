@@ -1,0 +1,133 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="SCMSExplorer.Pages.TabPages.SystemVariableView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local="clr-namespace:SCMSExplorer.Pages.TabPages" xmlns:s="https://github.com/canton7/Stylet">
+  <Grid Background="#464646">
+    <DataGrid Name="dataGrid" AutoGenerateColumns="False" Style="{StaticResource CommonDataGrid}" Margin="20" Loaded="{s:Action DataGrid_Loaded}" ItemsSource="{Binding DataItems}" SelectedItem="{Binding CurrentAlarmDataItem}">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="序号" Width="auto" ElementStyle="{StaticResource DataGrid_TextBlock}" EditingElementStyle="{StaticResource DataGrid_TextBox}" IsReadOnly="True" Binding="{Binding Number}">
+          <DataGridColumn.HeaderTemplate>
+            <DataTemplate>
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Style="{StaticResource DataGrid_HeaderTextBlock}" Text="{Binding}" />
+                <Grid Column="1" HorizontalAlignment="Right" Margin="10 0 0 0">
+                  <Grid.RowDefinitions>
+                    <RowDefinition />
+                    <RowDefinition />
+                  </Grid.RowDefinitions>
+                  <Button Style="{StaticResource DataGridSort_Button}" Click="{s:Action DataGridNumber_Ascending}">
+                    <Path Style="{StaticResource DataGridSort_PathStyle}" RenderTransformOrigin="0.5,0.5">
+                      <UIElement.RenderTransform>
+                        <TransformGroup>
+                          <RotateTransform Angle="-180" />
+                        </TransformGroup>
+                      </UIElement.RenderTransform>
+                    </Path>
+                  </Button>
+                  <Button Style="{StaticResource DataGridSort_Button}" Grid.Row="1" Click="{s:Action DataGridNumber_Descending}">
+                    <Path Style="{StaticResource DataGridSort_PathStyle}" />
+                  </Button>
+                </Grid>
+              </Grid>
+            </DataTemplate>
+          </DataGridColumn.HeaderTemplate>
+        </DataGridTextColumn>
+        <DataGridTextColumn Header="变量名" Width="*" ElementStyle="{StaticResource DataGrid_TextBlock}" EditingElementStyle="{StaticResource DataGrid_TextBox}" IsReadOnly="True" Binding="{Binding Name}">
+          <DataGridColumn.HeaderTemplate>
+            <DataTemplate>
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Style="{StaticResource DataGrid_HeaderTextBlock}" Text="{Binding}" />
+                <Grid Column="1" HorizontalAlignment="Right" Margin="10 0 0 0">
+                  <Grid.RowDefinitions>
+                    <RowDefinition />
+                    <RowDefinition />
+                  </Grid.RowDefinitions>
+                  <Button Style="{StaticResource DataGridSort_Button}" Click="{s:Action DataGridName_Ascending}">
+                    <Path Style="{StaticResource DataGridSort_PathStyle}" RenderTransformOrigin="0.5,0.5">
+                      <UIElement.RenderTransform>
+                        <TransformGroup>
+                          <RotateTransform Angle="-180" />
+                        </TransformGroup>
+                      </UIElement.RenderTransform>
+                    </Path>
+                  </Button>
+                  <Button Style="{StaticResource DataGridSort_Button}" Grid.Row="1" Click="{s:Action DataGridName_Descending}">
+                    <Path Style="{StaticResource DataGridSort_PathStyle}" />
+                  </Button>
+                </Grid>
+              </Grid>
+            </DataTemplate>
+          </DataGridColumn.HeaderTemplate>
+        </DataGridTextColumn>
+        <DataGridTextColumn Header="变量描述" Width="*" ElementStyle="{StaticResource DataGrid_TextBlock}" EditingElementStyle="{StaticResource DataGrid_TextBox}" IsReadOnly="True" Binding="{Binding Describe}">
+          <DataGridColumn.HeaderTemplate>
+            <DataTemplate>
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Style="{StaticResource DataGrid_HeaderTextBlock}" Text="{Binding}" />
+                <Grid Column="1" HorizontalAlignment="Right" Margin="10 0 0 0">
+                  <Grid.RowDefinitions>
+                    <RowDefinition />
+                    <RowDefinition />
+                  </Grid.RowDefinitions>
+                  <Button Style="{StaticResource DataGridSort_Button}" Click="{s:Action DataGridDescription_Ascending}">
+                    <Path Style="{StaticResource DataGridSort_PathStyle}" RenderTransformOrigin="0.5,0.5">
+                      <UIElement.RenderTransform>
+                        <TransformGroup>
+                          <RotateTransform Angle="-180" />
+                        </TransformGroup>
+                      </UIElement.RenderTransform>
+                    </Path>
+                  </Button>
+                  <Button Style="{StaticResource DataGridSort_Button}" Grid.Row="1" Click="{s:Action DataGridDescription_Descending}">
+                    <Path Style="{StaticResource DataGridSort_PathStyle}" />
+                  </Button>
+                </Grid>
+              </Grid>
+            </DataTemplate>
+          </DataGridColumn.HeaderTemplate>
+        </DataGridTextColumn>
+        <DataGridTextColumn Header="数据类型" Width="*" ElementStyle="{StaticResource DataGrid_TextBlock}" EditingElementStyle="{StaticResource DataGrid_TextBox}" IsReadOnly="True" Binding="{Binding DataType}">
+          <DataGridColumn.HeaderTemplate>
+            <DataTemplate>
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Style="{StaticResource DataGrid_HeaderTextBlock}" Text="{Binding}" />
+                <Grid Column="1" HorizontalAlignment="Right" Margin="10 0 0 0">
+                  <Grid.RowDefinitions>
+                    <RowDefinition />
+                    <RowDefinition />
+                  </Grid.RowDefinitions>
+                  <Button Style="{StaticResource DataGridSort_Button}" Click="{s:Action DataGridDataType_Ascending}">
+                    <Path Style="{StaticResource DataGridSort_PathStyle}" RenderTransformOrigin="0.5,0.5">
+                      <UIElement.RenderTransform>
+                        <TransformGroup>
+                          <RotateTransform Angle="-180" />
+                        </TransformGroup>
+                      </UIElement.RenderTransform>
+                    </Path>
+                  </Button>
+                  <Button Style="{StaticResource DataGridSort_Button}" Grid.Row="1" Click="{s:Action DataGridDataType_Descending}">
+                    <Path Style="{StaticResource DataGridSort_PathStyle}" />
+                  </Button>
+                </Grid>
+              </Grid>
+            </DataTemplate>
+          </DataGridColumn.HeaderTemplate>
+        </DataGridTextColumn>
+      </DataGrid.Columns>
+    </DataGrid>
+  </Grid>
+</UserControl>

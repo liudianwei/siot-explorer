@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>SYC.DataService</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net452</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup>
+    <ApplicationConfig Remove="SYC.DataService.dll.config" />
+    <ApplicationConfig Include="SYC.DataService.dll.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="SYC.IOService">
+      <HintPath>..\SYC.IOService\bin\Release\net452\SYC.IOService.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.RedisService">
+      <HintPath>..\SYC.RedisService\bin\Release\net452\SYC.RedisService.dll</HintPath>
+    </Reference>
+    <Reference Include="StackExchange.Redis">
+      <HintPath>..\third_party\StackExchange.Redis.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core" />
+    <Reference Include="SCMSExplorerData">
+      <HintPath>..\SCMSExplorerData\bin\Release\net452\SCMSExplorerData.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

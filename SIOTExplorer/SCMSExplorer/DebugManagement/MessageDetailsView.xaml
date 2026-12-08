@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="SCMSExplorer.DebugManagement.MessageDetailsView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:SCMSExplorer.DebugManagement" xmlns:s="https://github.com/canton7/Stylet" Style="{StaticResource CommonWindowStyle}" Height="548" Width="560">
+  <Border Style="{StaticResource Border_Shadow}">
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="40" />
+        <RowDefinition />
+      </Grid.RowDefinitions>
+      <Grid Background="{StaticResource PopoupTilteLabel_Background}" MouseMove="{s:Action Window_MouseMove}">
+        <Label Content="报文详情" Style="{StaticResource PopoupTilteLabel}" />
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="10,0">
+          <Button Style="{StaticResource Empty_Button}" Background="#00FFFFFF" BorderThickness="0" Click="{s:Action CloseWindow}">
+            <Image Source="/Image/WindowImage/BWindowClose.png" Height="18" Width="18" />
+          </Button>
+        </StackPanel>
+      </Grid>
+      <Grid Row="1" Margin="10,10">
+        <TextBox AcceptsReturn="True" BorderThickness="0" Padding="10" IsReadOnly="True" VerticalContentAlignment="Top" TextAlignment="Left" TextWrapping="WrapWithOverflow" Text="{Binding Text}" />
+      </Grid>
+    </Grid>
+  </Border>
+</Window>

@@ -1,0 +1,842 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:SCMSExplorer.Resources" xmlns:s="https://github.com/canton7/Stylet" xmlns:tk="http://schemas.xceed.com/wpf/xaml/toolkit" xmlns:Themes="clr-namespace:Microsoft.Windows.Themes;assembly=PresentationFramework.Aero" xmlns:system="clr-namespace:System;assembly=mscorlib" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:syccc="clr-namespace:SYCCustomControl;assembly=SYCCustomControl" xmlns:uc="clr-namespace:SYCUserControl;assembly=SYCUserControl" xmlns:xcee="http://schemas.xceed.com/wpf/xaml/toolkit">
+  <Style x:Key="CommonWindowStyle" TargetType="{x:Type Window}">
+    <Setter Property="FontFamily" Value="{StaticResource SiYuanHei}" />
+    <Setter Property="Window.AllowsTransparency" Value="True" />
+    <Setter Property="Background" Value="#00FFFFFF" />
+    <Setter Property="Window.WindowStyle" Value="None" />
+    <Setter Property="Window.ResizeMode" Value="NoResize" />
+    <Setter Property="Window.Icon" Value="/Image/desktop_sycico.ico" />
+  </Style>
+  <ControlTemplate x:Key="WindowTemplateKey" TargetType="{x:Type Window}">
+    <Border BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Background="{TemplateBinding Control.Background}">
+      <Grid>
+        <AdornerDecorator>
+          <ContentPresenter Name="Content" />
+        </AdornerDecorator>
+        <ResizeGrip Name="WindowResizeGrip" HorizontalAlignment="Right" IsTabStop="False" Visibility="Collapsed" VerticalAlignment="Bottom" Opacity="0.3" />
+      </Grid>
+    </Border>
+    <ControlTemplate.Triggers>
+      <Trigger Property="Window.WindowState" Value="Maximized">
+        <Setter TargetName="Content" Property="FrameworkElement.Margin" Value="7" />
+      </Trigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="Window.ResizeMode" Value="CanResizeWithGrip" />
+          <Condition Property="Window.WindowState" Value="Normal" />
+        </MultiTrigger.Conditions>
+        <Setter TargetName="WindowResizeGrip" Property="UIElement.Visibility" Value="Visible" />
+      </MultiTrigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
+  <Style x:Key="WindowStyle" TargetType="{x:Type Window}" BasedOn="{StaticResource CommonWindowStyle}">
+    <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.WindowTextBrushKey}}" />
+    <Setter Property="Background" Value="{DynamicResource {x:Static SystemColors.WindowBrushKey}}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type Window}">
+          <Border BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Background="{TemplateBinding Control.Background}">
+            <AdornerDecorator>
+              <ContentPresenter Name="Content" />
+            </AdornerDecorator>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="Window.WindowState" Value="Maximized">
+              <Setter TargetName="Content" Property="Margin" Value="7" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="Window.ResizeMode" Value="CanResizeWithGrip">
+        <Setter Property="Template" Value="{StaticResource WindowTemplateKey}" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="ReportWindowStyle" TargetType="{x:Type Window}" BasedOn="{StaticResource CommonWindowStyle}">
+    <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.WindowTextBrushKey}}" />
+    <Setter Property="Background" Value="{DynamicResource {x:Static SystemColors.WindowBrushKey}}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type Window}">
+          <Border BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Background="{TemplateBinding Control.Background}">
+            <AdornerDecorator>
+              <ContentPresenter Name="Content" />
+            </AdornerDecorator>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="Window.ResizeMode" Value="CanResizeWithGrip">
+        <Setter Property="Template" Value="{StaticResource WindowTemplateKey}" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="Empty_Button" TargetType="{x:Type Button}">
+    <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+    <Setter Property="FrameworkElement.Tag" Value="0" />
+    <Setter Property="UIElement.Opacity" Value="1" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type Button}">
+          <Border Name="border" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Background="{TemplateBinding Control.Background}" SnapsToDevicePixels="True" CornerRadius="{Binding Path=Tag, RelativeSource={RelativeSource TemplatedParent}}">
+            <ContentPresenter Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" Margin="{TemplateBinding Control.Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" />
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="EmptyTriggers_Button" TargetType="{x:Type Button}" BasedOn="{StaticResource Empty_Button}">
+    <Style.Triggers>
+      <Trigger Property="UIElement.IsMouseOver" Value="True">
+        <Setter Property="UIElement.Opacity" Value="0.90" />
+      </Trigger>
+      <Trigger Property="IsPressed" Value="True">
+        <Setter Property="UIElement.Opacity" Value="0.85" />
+      </Trigger>
+      <Trigger Property="IsEnabled" Value="False">
+        <Setter Property="UIElement.Opacity" Value="0.4" />
+        <Setter Property="FrameworkElement.Cursor" Value="Arrow" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="Transparent_Button" TargetType="{x:Type Button}" BasedOn="{StaticResource EmptyTriggers_Button}">
+    <Setter Property="Background" Value="#00FFFFFF" />
+    <Setter Property="BorderBrush" Value="#00FFFFFF" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+  <SolidColorBrush x:Key="Popup_Background" Color="#2a2a2a" />
+  <Style x:Key="Border_Shadow" TargetType="{x:Type Border}">
+    <Setter Property="Background" Value="{StaticResource PicNew_RightBackground}" />
+    <Setter Property="BorderBrush" Value="#454545" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Margin" Value="20" />
+    <Setter Property="Border.Padding" Value="0" />
+    <Setter Property="UIElement.Effect">
+      <Setter.Value>
+        <DropShadowEffect ShadowDepth="0" Color="#262c2b" BlurRadius="20" Opacity="0.6" RenderingBias="Performance" />
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="Popoup_TilteLabel" TargetType="{x:Type Label}">
+    <Setter Property="Height" Value="40" />
+    <Setter Property="Margin" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="BorderBrush" Value="{StaticResource PicNew_HandBackground}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="FontFamily" Value="{StaticResource SiYuanHeiBold}" />
+    <Setter Property="Foreground" Value="#222222" />
+    <Setter Property="Background" Value="{StaticResource PicNew_HandBackground}" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+  </Style>
+  <Style x:Key="WindowClose_Button" TargetType="{x:Type Button}">
+    <Setter Property="Width" Value="40" />
+    <Setter Property="Height" Value="40" />
+    <Setter Property="Background" Value="#00FFFFFF" />
+    <Setter Property="BorderBrush" Value="#00FFFFFF" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="HorizontalAlignment" Value="Right" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+    <Setter Property="Margin" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="UIElement.Opacity" Value="0.7" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type Button}">
+          <Border Name="border" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Background="{TemplateBinding Control.Background}" SnapsToDevicePixels="True">
+            <Viewbox Stretch="Uniform" VerticalAlignment="Center" HorizontalAlignment="Center">
+              <Grid>
+                <Image Name="hh" Source="/Image/WindowImage/WindowClose.png" Margin="40" />
+                <ContentPresenter Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" Margin="{TemplateBinding Control.Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" />
+              </Grid>
+            </Viewbox>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="UIElement.IsMouseOver" Value="True">
+              <Setter Property="UIElement.Opacity" Value="0.5" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+              <Setter Property="UIElement.Opacity" Value="1" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <SolidColorBrush x:Key="PopupCloseButtonBackground2222" Color="#2a2a2a" />
+  <SolidColorBrush x:Key="PopupCloseButtonBorderBrush2222" Color="#cccccc" />
+  <SolidColorBrush x:Key="PopupCloseButtonForeground2222" Color="#cccccc" />
+  <Style x:Key="PopupCloseButton" TargetType="{x:Type Button}" BasedOn="{StaticResource Empty_Button}">
+    <Setter Property="Height" Value="26" />
+    <Setter Property="Width" Value="80" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="Background" Value="{StaticResource PopupCloseButtonBackground2222}" />
+    <Setter Property="BorderBrush" Value="{StaticResource PopupCloseButtonBorderBrush2222}" />
+    <Setter Property="Foreground" Value="{StaticResource PopupCloseButtonForeground2222}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+    <Setter Property="FrameworkElement.Tag" Value="13" />
+  </Style>
+  <Style x:Key="PopupSaveButton" TargetType="{x:Type Button}" BasedOn="{StaticResource PopupCloseButton}">
+    <Setter Property="Foreground" Value="#2a2a2a" />
+    <Setter Property="Background" Value="#54ddff" />
+    <Setter Property="BorderBrush" Value="#54ddff" />
+  </Style>
+  <Style x:Key="PopupDataGrid_ColumnHeaderStyle" TargetType="{x:Type DataGridColumnHeader}">
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Padding" Value="10 0" />
+    <Setter Property="Height" Value="38" />
+    <Setter Property="Background" Value="#444444" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="Foreground" Value="#eeeeee" />
+    <Setter Property="BorderThickness" Value="0 0 1 0" />
+    <Setter Property="BorderBrush" Value="#404040" />
+  </Style>
+  <Style x:Key="PopupDataGrid_RowStyle" TargetType="{x:Type DataGridRow}">
+    <Setter Property="Background" Value="#2a2a2a" />
+    <Style.Triggers>
+      <Trigger Property="UIElement.IsMouseOver" Value="True">
+        <Setter Property="Background" Value="#80153c43" />
+        <Setter Property="BorderBrush" Value="#404040" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Foreground" Value="#eeeeee" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="PopupDataGrid_CellStyle" TargetType="{x:Type DataGridCell}">
+    <Style.Triggers>
+      <Trigger Property="DataGridCell.IsSelected" Value="True">
+        <Setter Property="Background" Value="#153c43" />
+        <Setter Property="BorderBrush" Value="#404040" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Foreground" Value="#eeeeee" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="PopupDataGridxxxxxxxxxxx" TargetType="{x:Type DataGrid}">
+    <Setter Property="Background" Value="#2a2a2a" />
+    <Setter Property="DataGrid.HeadersVisibility" Value="Column" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="Foreground" Value="#eeeeee" />
+    <Setter Property="DataGrid.HorizontalGridLinesBrush" Value="#404040" />
+    <Setter Property="DataGrid.VerticalGridLinesBrush" Value="#404040" />
+    <Setter Property="BorderBrush" Value="#404040" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="DataGrid.RowHeight" Value="36" />
+    <Setter Property="DataGrid.MinColumnWidth" Value="60" />
+    <Setter Property="DataGrid.CanUserSortColumns" Value="False" />
+    <Setter Property="DataGrid.CanUserResizeColumns" Value="True" />
+    <Setter Property="DataGrid.AutoGenerateColumns" Value="False" />
+    <Setter Property="DataGrid.IsReadOnly" Value="False" />
+    <Setter Property="DataGrid.CanUserReorderColumns" Value="False" />
+    <Setter Property="DataGrid.CanUserDeleteRows" Value="False" />
+    <Setter Property="DataGrid.CanUserAddRows" Value="False" />
+    <Setter Property="DataGrid.CanUserResizeRows" Value="False" />
+    <Setter Property="DataGrid.ColumnHeaderStyle" Value="{StaticResource PopupDataGrid_ColumnHeaderStyle}" />
+    <Setter Property="DataGrid.CellStyle" Value="{StaticResource PopupDataGrid_CellStyle}" />
+    <Setter Property="DataGrid.RowStyle" Value="{StaticResource PopupDataGrid_RowStyle}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type DataGrid}">
+          <Border BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Background="{TemplateBinding Control.Background}" Padding="{TemplateBinding Control.Padding}" SnapsToDevicePixels="True">
+            <ScrollViewer Name="DG_ScrollViewer" Focusable="False">
+              <Control.Template>
+                <ControlTemplate TargetType="{x:Type ScrollViewer}">
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="*" />
+                      <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Button Command="{x:Static DataGrid.SelectAllCommand}" Focusable="False" Style="{DynamicResource {ComponentResourceKey ResourceId=DataGridSelectAllButtonStyle, TypeInTargetAssembly={x:Type DataGrid}}}" Visibility="{Binding HeadersVisibility, ConverterParameter={x:Static DataGridHeadersVisibility.All}, Converter={x:Static DataGrid.HeadersVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}" Width="{Binding CellsPanelHorizontalOffset, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}" />
+                    <DataGridColumnHeadersPresenter Name="PART_ColumnHeadersPresenter" Grid.Column="1" Style="{DynamicResource DataGridColumnHeadersPresenterStyle1}" Visibility="{Binding HeadersVisibility, ConverterParameter={x:Static DataGridHeadersVisibility.Column}, Converter={x:Static DataGrid.HeadersVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}" />
+                    <ScrollContentPresenter Name="PART_ScrollContentPresenter" CanContentScroll="{TemplateBinding ScrollViewer.CanContentScroll}" Grid.ColumnSpan="2" Grid.Row="1" />
+                    <ScrollBar Name="PART_VerticalScrollBar" Style="{DynamicResource ScrollBarStyle}" Grid.Column="2" Maximum="{TemplateBinding ScrollViewer.ScrollableHeight}" Orientation="Vertical" Grid.Row="1" Visibility="{TemplateBinding ScrollViewer.ComputedVerticalScrollBarVisibility}" ViewportSize="{TemplateBinding ScrollViewer.ViewportHeight}" Value="{Binding VerticalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Grid Column="1" Row="2">
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="{Binding NonFrozenColumnsViewportHorizontalOffset, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}" />
+                        <ColumnDefinition Width="*" />
+                      </Grid.ColumnDefinitions>
+                      <ScrollBar Name="PART_HorizontalScrollBar" Style="{DynamicResource ScrollBarStyle}" Grid.Column="1" Maximum="{TemplateBinding ScrollViewer.ScrollableWidth}" Orientation="Horizontal" Visibility="{TemplateBinding ScrollViewer.ComputedHorizontalScrollBarVisibility}" ViewportSize="{TemplateBinding ScrollViewer.ViewportWidth}" Value="{Binding HorizontalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" />
+                    </Grid>
+                  </Grid>
+                </ControlTemplate>
+              </Control.Template>
+              <ItemsPresenter SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+            </ScrollViewer>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="ItemsControl.IsGrouping" Value="True" />
+          <Condition Property="VirtualizingPanel.IsVirtualizingWhenGrouping" Value="False" />
+        </MultiTrigger.Conditions>
+        <Setter Property="ScrollViewer.CanContentScroll" Value="False" />
+      </MultiTrigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="PopupDataGrid_TextBox" TargetType="{x:Type TextBox}" BasedOn="{StaticResource DataGrid_TextBox}">
+    <Setter Property="Height" Value="26" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="Foreground" Value="#eeeeee" />
+  </Style>
+  <Style x:Key="DataGrid_TextBlock" TargetType="{x:Type TextBlock}">
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="TextBlock.TextAlignment" Value="Left" />
+    <Setter Property="TextBlock.Padding" Value="10 0 0 0" />
+  </Style>
+  <Style x:Key="DataGrid_HeaderTextBlock" TargetType="{x:Type TextBlock}">
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style x:Key="DataGridSort_Button" TargetType="{x:Type Button}" BasedOn="{StaticResource Empty_Button}">
+    <Setter Property="Height" Value="15" />
+    <Setter Property="Background" Value="#00FFFFFF" />
+    <Setter Property="BorderBrush" Value="#00FFFFFF" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+    <Setter Property="UIElement.Opacity" Value="0.8" />
+  </Style>
+  <Style x:Key="DataGridSort_PathStyle" TargetType="{x:Type Path}">
+    <Setter Property="Data" Value="M0,0 L8,0 L4,4" />
+    <Setter Property="Fill" Value="#CCCCCC" />
+  </Style>
+  <Style x:Key="DataGrid_PopupAddBorder" TargetType="{x:Type Border}">
+    <Setter Property="BorderBrush" Value="#404040" />
+    <Setter Property="BorderThickness" Value="1 0 1 1" />
+  </Style>
+  <Style x:Key="DataGrid_PopupAddButton" TargetType="{x:Type Button}">
+    <Setter Property="Height" Value="20" />
+    <Setter Property="Width" Value="300" />
+    <Setter Property="Background" Value="#444444" />
+    <Setter Property="BorderBrush" Value="#404040" />
+    <Setter Property="Foreground" Value="#eeeeee" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+    <Setter Property="Content" Value="+ 新增" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type Button}">
+          <Border Name="border" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Background="{TemplateBinding Control.Background}" SnapsToDevicePixels="True" CornerRadius="0">
+            <ContentPresenter Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" Margin="{TemplateBinding Control.Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsPressed" Value="True">
+              <Setter Property="UIElement.Opacity" Value="0.8" />
+            </Trigger>
+            <Trigger Property="UIElement.IsMouseOver" Value="True">
+              <Setter Property="UIElement.Opacity" Value="0.9" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Background" Value="#bbbbbb" />
+              <Setter Property="BorderBrush" Value="#bbbbbb" />
+              <Setter Property="Foreground" Value="#ffffff" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="PopupLabel_Right2" TargetType="{x:Type Label}">
+    <Setter Property="Foreground" Value="#aaaaaa" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="HorizontalAlignment" Value="Right" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="HorizontalContentAlignment" Value="Right" />
+  </Style>
+  <Style x:Key="PopupLabel_Right3" TargetType="{x:Type Label}">
+    <Setter Property="Foreground" Value="#eeeeee" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="HorizontalAlignment" Value="Right" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="HorizontalContentAlignment" Value="Right" />
+  </Style>
+  <Style x:Key="Popup_ComboBoxToggleButton" TargetType="{x:Type ToggleButton}">
+    <Setter Property="BorderBrush" Value="#404040" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Background" Value="#00FFFFFF" />
+    <Setter Property="FrameworkElement.OverridesDefaultStyle" Value="True" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="ButtonBase.ClickMode" Value="Press" />
+    <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type ToggleButton}">
+          <Border Name="templateRoot" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Background="{TemplateBinding Control.Background}" SnapsToDevicePixels="True">
+            <Border Name="splitBorder" BorderBrush="#00FFFFFF" BorderThickness="1" HorizontalAlignment="Right" Margin="0 0 5 0" SnapsToDevicePixels="True" Width="{DynamicResource {x:Static SystemParameters.VerticalScrollBarWidthKey}}">
+              <Image Name="arrow" Opacity="0.7" Height="8" Width="14" Source="/Image/AttributeImage/TriangleDown.png" />
+            </Border>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="UIElement.IsMouseOver" Value="True">
+              <Setter TargetName="arrow" Property="UIElement.Opacity" Value="0.5" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+              <Setter TargetName="arrow" Property="UIElement.Opacity" Value="1" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <ControlTemplate x:Key="Popup_ComboBoxTemplate" TargetType="{x:Type ComboBox}">
+    <Grid Name="templateRoot" SnapsToDevicePixels="True">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="24" />
+      </Grid.ColumnDefinitions>
+      <Popup Name="PART_Popup" AllowsTransparency="True" Grid.ColumnSpan="2" PopupAnimation="{DynamicResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" Placement="Bottom" IsOpen="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+        <Themes:SystemDropShadowChrome Name="shadow" Color="Transparent" FrameworkElement.MaxHeight="{TemplateBinding ComboBox.MaxDropDownHeight}" FrameworkElement.MinWidth="{Binding ActualWidth, ElementName=templateRoot}">
+          <Border Name="dropDownBorder" BorderBrush="#404040" BorderThickness="1" Background="#434343">
+            <ScrollViewer Name="DropDownScrollViewer">
+              <Grid Name="grid" RenderOptions.ClearTypeHint="Enabled">
+                <Canvas Name="canvas" HorizontalAlignment="Left" Height="0" VerticalAlignment="Top" Width="0">
+                  <Rectangle Name="opaqueRect" Fill="{Binding Background, ElementName=dropDownBorder}" Height="{Binding ActualHeight, ElementName=dropDownBorder}" Width="{Binding ActualWidth, ElementName=dropDownBorder}" />
+                </Canvas>
+                <ItemsPresenter Name="ItemsPresenter" KeyboardNavigation.DirectionalNavigation="Contained" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+              </Grid>
+            </ScrollViewer>
+          </Border>
+        </Themes:SystemDropShadowChrome>
+      </Popup>
+      <ToggleButton Name="toggleButton" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Background="{TemplateBinding Control.Background}" Grid.ColumnSpan="2" Style="{StaticResource Popup_ComboBoxToggleButton}" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" />
+      <ContentPresenter Name="contentPresenter" ContentTemplate="{TemplateBinding ComboBox.SelectionBoxItemTemplate}" ContentTemplateSelector="{TemplateBinding ItemsControl.ItemTemplateSelector}" Content="{TemplateBinding ComboBox.SelectionBoxItem}" ContentStringFormat="{TemplateBinding ComboBox.SelectionBoxItemStringFormat}" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" IsHitTestVisible="False" Margin="{TemplateBinding Control.Padding}" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" />
+    </Grid>
+    <ControlTemplate.Triggers>
+      <Trigger SourceName="PART_Popup" Property="Popup.HasDropShadow" Value="True">
+        <Setter TargetName="shadow" Property="FrameworkElement.Margin" Value="0,0,5,0" />
+        <Setter TargetName="shadow" Property="Themes:SystemDropShadowChrome.Color" Value="#71000000" />
+      </Trigger>
+      <Trigger Property="ItemsControl.HasItems" Value="False">
+        <Setter TargetName="dropDownBorder" Property="FrameworkElement.Height" Value="95" />
+      </Trigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="ItemsControl.IsGrouping" Value="True" />
+          <Condition Property="VirtualizingPanel.IsVirtualizingWhenGrouping" Value="False" />
+        </MultiTrigger.Conditions>
+        <Setter Property="ScrollViewer.CanContentScroll" Value="False" />
+      </MultiTrigger>
+      <Trigger SourceName="DropDownScrollViewer" Property="ScrollViewer.CanContentScroll" Value="False">
+        <Setter TargetName="opaqueRect" Property="Canvas.Top" Value="{Binding VerticalOffset, ElementName=DropDownScrollViewer}" />
+        <Setter TargetName="opaqueRect" Property="Canvas.Left" Value="{Binding HorizontalOffset, ElementName=DropDownScrollViewer}" />
+      </Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
+  <Style x:Key="Popup_ComboBoxEditableTextBox" TargetType="{x:Type TextBox}">
+    <Setter Property="FrameworkElement.OverridesDefaultStyle" Value="True" />
+    <Setter Property="UIElement.AllowDrop" Value="True" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="FrameworkElement.FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="ScrollViewer.PanningMode" Value="VerticalFirst" />
+    <Setter Property="Stylus.IsFlicksEnabled" Value="False" />
+    <Setter Property="TextBoxBase.CaretBrush" Value="#ffffff" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type TextBox}">
+          <ScrollViewer Name="PART_ContentHost" Background="#00FFFFFF" Focusable="False" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" />
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <ControlTemplate x:Key="Popup_ComboBoxEditableTemplate" TargetType="{x:Type ComboBox}">
+    <Grid Name="templateRoot" SnapsToDevicePixels="True">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="24" />
+      </Grid.ColumnDefinitions>
+      <Popup Name="PART_Popup" AllowsTransparency="True" Grid.ColumnSpan="2" PopupAnimation="{DynamicResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" Placement="Bottom" IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}">
+        <Themes:SystemDropShadowChrome Name="shadow" Color="Transparent" FrameworkElement.MaxHeight="{TemplateBinding ComboBox.MaxDropDownHeight}" FrameworkElement.MinWidth="{Binding ActualWidth, ElementName=templateRoot}">
+          <Border Name="dropDownBorder" BorderBrush="#404040" BorderThickness="1" Background="#434343">
+            <ScrollViewer Name="DropDownScrollViewer">
+              <Grid Name="grid" RenderOptions.ClearTypeHint="Enabled">
+                <Canvas Name="canvas" HorizontalAlignment="Left" Height="0" VerticalAlignment="Top" Width="0">
+                  <Rectangle Name="opaqueRect" Fill="{Binding Background, ElementName=dropDownBorder}" Height="{Binding ActualHeight, ElementName=dropDownBorder}" Width="{Binding ActualWidth, ElementName=dropDownBorder}" />
+                </Canvas>
+                <ItemsPresenter Name="ItemsPresenter" KeyboardNavigation.DirectionalNavigation="Contained" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+              </Grid>
+            </ScrollViewer>
+          </Border>
+        </Themes:SystemDropShadowChrome>
+      </Popup>
+      <ToggleButton Name="toggleButton" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Background="{TemplateBinding Control.Background}" Grid.ColumnSpan="2" Style="{StaticResource Popup_ComboBoxToggleButton}" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" />
+      <TextBox Name="PART_EditableTextBox" HorizontalContentAlignment="Left" Margin="5 0 0 0" VerticalContentAlignment="Center" Style="{StaticResource Popup_ComboBoxEditableTextBox}" IsReadOnly="{Binding IsReadOnly, RelativeSource={RelativeSource TemplatedParent}}" />
+    </Grid>
+    <ControlTemplate.Triggers>
+      <Trigger SourceName="PART_Popup" Property="Popup.HasDropShadow" Value="True">
+        <Setter TargetName="shadow" Property="FrameworkElement.Margin" Value="0,0,5,0" />
+        <Setter TargetName="shadow" Property="Themes:SystemDropShadowChrome.Color" Value="#71000000" />
+      </Trigger>
+      <Trigger Property="ItemsControl.HasItems" Value="False">
+        <Setter TargetName="dropDownBorder" Property="FrameworkElement.Height" Value="95" />
+      </Trigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="ItemsControl.IsGrouping" Value="True" />
+          <Condition Property="VirtualizingPanel.IsVirtualizingWhenGrouping" Value="False" />
+        </MultiTrigger.Conditions>
+        <Setter Property="ScrollViewer.CanContentScroll" Value="False" />
+      </MultiTrigger>
+      <Trigger SourceName="DropDownScrollViewer" Property="ScrollViewer.CanContentScroll" Value="False">
+        <Setter TargetName="opaqueRect" Property="Canvas.Top" Value="{Binding VerticalOffset, ElementName=DropDownScrollViewer}" />
+        <Setter TargetName="opaqueRect" Property="Canvas.Left" Value="{Binding HorizontalOffset, ElementName=DropDownScrollViewer}" />
+      </Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
+  <Style x:Key="Popup_ComboBoxItemStyle" TargetType="{x:Type ComboBoxItem}">
+    <Setter Property="UIElement.SnapsToDevicePixels" Value="True" />
+    <Setter Property="Padding" Value="10 5" />
+    <Setter Property="HorizontalContentAlignment" Value="{Binding HorizontalContentAlignment, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}" />
+    <Setter Property="VerticalContentAlignment" Value="{Binding VerticalContentAlignment, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}" />
+    <Setter Property="Background" Value="#434343" />
+    <Setter Property="BorderBrush" Value="#00FFFFFF" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type ComboBoxItem}">
+          <Border Name="Bd" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Background="{TemplateBinding Control.Background}" Padding="{TemplateBinding Control.Padding}" SnapsToDevicePixels="True">
+            <ContentPresenter HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="UIElement.IsMouseOver" Value="True">
+              <Setter TargetName="Bd" Property="Border.Background" Value="#555555" />
+              <Setter TargetName="Bd" Property="Border.BorderBrush" Value="#555555" />
+            </Trigger>
+            <Trigger Property="ListBoxItem.IsSelected" Value="True">
+              <Setter TargetName="Bd" Property="Border.Background" Value="#333333" />
+              <Setter TargetName="Bd" Property="Border.BorderBrush" Value="#333333" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="Popup_ComboBoxStyle" TargetType="{x:Type ComboBox}">
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Background" Value="#434343" />
+    <Setter Property="BorderBrush" Value="#434343" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Foreground" Value="#ffffff" />
+    <Setter Property="Height" Value="26" />
+    <Setter Property="ComboBox.IsEditable" Value="True" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto" />
+    <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+    <Setter Property="Padding" Value="10 0 0 0" />
+    <Setter Property="ScrollViewer.CanContentScroll" Value="True" />
+    <Setter Property="ScrollViewer.PanningMode" Value="Both" />
+    <Setter Property="Stylus.IsFlicksEnabled" Value="False" />
+    <Setter Property="Template" Value="{StaticResource Popup_ComboBoxTemplate}" />
+    <Style.Triggers>
+      <Trigger Property="ComboBox.IsEditable" Value="True">
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Template" Value="{StaticResource Popup_ComboBoxEditableTemplate}" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="WaterMarkTextBox2" TargetType="{x:Type TextBox}">
+    <Setter Property="Height" Value="26" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="Margin" Value="0" />
+    <Setter Property="Background" Value="{StaticResource VariablePopup_TextBoxBackground}" />
+    <Setter Property="BorderBrush" Value="{StaticResource VariablePopup_TextBoxBorderBrush}" />
+    <Setter Property="Foreground" Value="{StaticResource VariablePopup_TextBoxForeground}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Padding" Value="10 0 0 0" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type TextBox}">
+          <Border Name="border" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Background="{TemplateBinding Control.Background}" SnapsToDevicePixels="True">
+            <Grid>
+              <ScrollViewer Name="PART_ContentHost" Focusable="False" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" />
+              <Label Name="Label_Hit" IsHitTestVisible="False" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Padding="{TemplateBinding Control.Padding}" Visibility="Collapsed" FontSize="{TemplateBinding Control.FontSize}" Foreground="{TemplateBinding Control.Foreground}" Opacity="0.4" Content="{Binding Tag, RelativeSource={RelativeSource AncestorType={x:Type TextBox}}}" />
+            </Grid>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="TextBoxBase.IsReadOnly" Value="True">
+              <Setter Property="UIElement.Opacity" Value="0.5" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="UIElement.Opacity" Value="0.5" />
+            </Trigger>
+            <MultiDataTrigger>
+              <MultiDataTrigger.Conditions>
+                <Condition Value="False" Binding="{Binding IsReadOnly, RelativeSource={RelativeSource Self}}" />
+                <Condition Value="true" Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" />
+              </MultiDataTrigger.Conditions>
+              <Setter TargetName="border" Property="Border.BorderBrush" Value="{StaticResource VariablePopup_TextBoxBorderBrush_IsMouseOver}" />
+            </MultiDataTrigger>
+            <MultiDataTrigger>
+              <MultiDataTrigger.Conditions>
+                <Condition Value="False" Binding="{Binding IsReadOnly, RelativeSource={RelativeSource Self}}" />
+                <Condition Value="true" Binding="{Binding IsFocused, RelativeSource={RelativeSource Self}}" />
+              </MultiDataTrigger.Conditions>
+              <Setter TargetName="border" Property="Border.BorderBrush" Value="{StaticResource VariablePopup_TextBoxBorderBrush_IsFocused}" />
+            </MultiDataTrigger>
+            <MultiTrigger>
+              <MultiTrigger.Conditions>
+                <Condition Property="Text" Value="" />
+                <Condition Property="UIElement.IsFocused" Value="False" />
+              </MultiTrigger.Conditions>
+              <Setter TargetName="Label_Hit" Property="Visibility" Value="Visible" />
+            </MultiTrigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <SolidColorBrush x:Key="PopupCommonButtonBackground" Color="#16a29d" />
+  <Style x:Key="PopupCommonButton" TargetType="{x:Type Button}">
+    <Setter Property="Height" Value="26" />
+    <Setter Property="Width" Value="100" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="Background" Value="{StaticResource PopupCommonButtonBackground}" />
+    <Setter Property="BorderBrush" Value="{StaticResource PopupCommonButtonBackground}" />
+    <Setter Property="Foreground" Value="{StaticResource PopupCloseButtonForeground2222}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="UIElement.Opacity" Value="1" />
+    <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type Button}">
+          <Border Name="border" CornerRadius="4" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Background="{TemplateBinding Control.Background}" SnapsToDevicePixels="True">
+            <ContentPresenter Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" Margin="{TemplateBinding Control.Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="UIElement.IsMouseOver" Value="True">
+              <Setter Property="UIElement.Opacity" Value="0.9" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+              <Setter Property="UIElement.Opacity" Value="0.8" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <SolidColorBrush x:Key="Defaults.ButtonSpinner.BackgroundColor">#434343</SolidColorBrush>
+  <Style x:Key="Defaults.ButtonSpinner" TargetType="{x:Type tk:ButtonSpinner}">
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Background" Value="#00FFFFFF" />
+    <Setter Property="Margin" Value="8,0,0,0" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type tk:ButtonSpinner}">
+          <Border Name="Border" BorderBrush="#00FFFFFF" BorderThickness="1" SnapsToDevicePixels="True" Background="{StaticResource Defaults.ButtonSpinner.BackgroundColor}">
+            <FrameworkElement.Resources>
+              <ResourceDictionary>
+                <Style x:Key="{x:Type RepeatButton}" x:Name="RepBtn" TargetType="{x:Type RepeatButton}">
+                  <Setter Property="Background" Value="#00FFFFFF" />
+                  <Setter Property="BorderBrush" Value="#00FFFFFF" />
+                  <Setter Property="Foreground" Value="#00FFFFFF" />
+                  <Setter Property="Template">
+                    <Setter.Value>
+                      <ControlTemplate TargetType="{x:Type RepeatButton}">
+                        <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Stretch" ContentTemplate="{TemplateBinding ContentControl.ContentTemplate}" />
+                      </ControlTemplate>
+                    </Setter.Value>
+                  </Setter>
+                </Style>
+              </ResourceDictionary>
+            </FrameworkElement.Resources>
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <ContentPresenter Content="{TemplateBinding tk:ButtonSpinner.Content}" Focusable="False" Margin="{TemplateBinding FrameworkElement.Margin}" HorizontalAlignment="Left" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" />
+              <Grid Column="1" Width="19">
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="*" />
+                  <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <RepeatButton Name="PART_IncreaseButton" IsTabStop="{TemplateBinding Control.IsTabStop}" HorizontalAlignment="Center" VerticalAlignment="Center">
+                  <ContentControl.ContentTemplate>
+                    <DataTemplate>
+                      <Grid Background="{StaticResource Defaults.ButtonSpinner.BackgroundColor}">
+                        <syccc:ImageButton Width="10" Height="10">
+                          <FrameworkElement.Style>
+                            <Style TargetType="{x:Type syccc:ImageButton}">
+                              <Setter Property="syccc:ImageButton.Image" Value="/Image/EditView/NormalUp.png" />
+                              <Style.Triggers>
+                                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                                  <Setter Property="syccc:ImageButton.Image" Value="/Image/EditView/OverUp.png" />
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                  <Setter Property="syccc:ImageButton.Image" Value="/Image/EditView/PressedUp.png" />
+                                </Trigger>
+                              </Style.Triggers>
+                            </Style>
+                          </FrameworkElement.Style>
+                        </syccc:ImageButton>
+                      </Grid>
+                    </DataTemplate>
+                  </ContentControl.ContentTemplate>
+                </RepeatButton>
+                <RepeatButton Name="PART_DecreaseButton" IsTabStop="{TemplateBinding Control.IsTabStop}" Grid.Row="1" Background="{StaticResource Defaults.ButtonSpinner.BackgroundColor}">
+                  <ContentControl.ContentTemplate>
+                    <DataTemplate>
+                      <Border Background="{StaticResource Defaults.ButtonSpinner.BackgroundColor}">
+                        <syccc:ImageButton Width="10" Height="10">
+                          <FrameworkElement.Style>
+                            <Style TargetType="{x:Type syccc:ImageButton}">
+                              <Setter Property="syccc:ImageButton.Image" Value="/Image/EditView/NormalDown.png" />
+                              <Style.Triggers>
+                                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                                  <Setter Property="syccc:ImageButton.Image" Value="/Image/EditView/OverDown.png" />
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                  <Setter Property="syccc:ImageButton.Image" Value="/Image/EditView/PressedDown.png" />
+                                </Trigger>
+                              </Style.Triggers>
+                            </Style>
+                          </FrameworkElement.Style>
+                        </syccc:ImageButton>
+                      </Border>
+                    </DataTemplate>
+                  </ContentControl.ContentTemplate>
+                </RepeatButton>
+              </Grid>
+            </Grid>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger SourceName="PART_IncreaseButton" Property="IsEnabled" Value="False" />
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="{x:Type tk:IntegerUpDown}" TargetType="{x:Type tk:IntegerUpDown}">
+    <Setter Property="Foreground" Value="#FFFFFFFF" />
+  </Style>
+  <Style x:Key="MyWindowBaseStyle" TargetType="{x:Type Window}">
+    <Setter Property="Window.WindowStyle" Value="None" />
+    <Setter Property="FontFamily" Value="{StaticResource SiYuanHei}" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontWeight" Value="Normal" />
+    <Setter Property="Foreground" Value="#A8A8A8" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Window.AllowsTransparency" Value="False" />
+    <Setter Property="Window.ShowInTaskbar" Value="False" />
+    <Setter Property="Window.WindowStyle" Value="None" />
+    <Setter Property="Window.WindowState" Value="Normal" />
+    <Setter Property="Window.ResizeMode" Value="NoResize" />
+    <Setter Property="UIElement.SnapsToDevicePixels" Value="True" />
+    <Setter Property="Background" Value="{StaticResource PicNew_RightBackground}" />
+    <Setter Property="FrameworkElement.UseLayoutRounding" Value="True" />
+    <Setter Property="Window.Topmost" Value="False" />
+    <Setter Property="WindowChrome.WindowChrome">
+      <Setter.Value>
+        <WindowChrome GlassFrameThickness="-1" ResizeBorderThickness="0" CaptionHeight="1" UseAeroCaptionButtons="False" />
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="MyDialogStyle" TargetType="{x:Type Window}" BasedOn="{StaticResource MyWindowBaseStyle}">
+    <Setter Property="FrameworkElement.OverridesDefaultStyle" Value="True" />
+    <Setter Property="Window.SizeToContent" Value="WidthAndHeight" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type Window}">
+          <uc:SimplePanel>
+            <Border Name="Part_Background" Background="{TemplateBinding Control.Background}" Style="{StaticResource Border_Shadow}" />
+            <Border Background="{TemplateBinding Control.Background}" Padding="{TemplateBinding Control.Padding}" Margin="{Binding Margin, ElementName=Part_Background, Mode=OneTime}">
+              <Grid>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <uc:SimplePanel>
+                  <Label Content="{TemplateBinding Window.Title}" Style="{StaticResource Popoup_TilteLabel}" MouseMove="{s:Action Window_MouseMove}" />
+                  <Button Style="{StaticResource WindowClose_Button}" Click="{s:Action CloseWindow}" Visibility="{Binding IsHiddenCloseButton, Converter={StaticResource NotBoolToVisibilityConverter}}" />
+                </uc:SimplePanel>
+                <uc:SimplePanel Background="{TemplateBinding Control.Background}" Grid.Row="1">
+                  <AdornerDecorator>
+                    <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+                  </AdornerDecorator>
+                  <uc:BusyCircularBar IsBusy="{Binding IsBusy}" />
+                </uc:SimplePanel>
+              </Grid>
+            </Border>
+          </uc:SimplePanel>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="MyInfoDialogStyle" TargetType="{x:Type Window}" BasedOn="{StaticResource MyWindowBaseStyle}">
+    <Setter Property="FrameworkElement.OverridesDefaultStyle" Value="True" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="Foreground" Value="#333333" />
+    <Setter Property="Background" Value="#F4F4F4" />
+    <Setter Property="Window.SizeToContent" Value="WidthAndHeight" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type Window}">
+          <uc:SimplePanel>
+            <Border Name="Part_Background" Background="{TemplateBinding Control.Background}" Style="{StaticResource Border_Shadow}" />
+            <Border Background="{TemplateBinding Control.Background}" Padding="{TemplateBinding Control.Padding}" Margin="{Binding Margin, ElementName=Part_Background, Mode=OneTime}">
+              <Grid>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="40" />
+                  <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <uc:SimplePanel Background="#e89e0e" TextBlock.Foreground="#ffffff" MouseMove="{s:Action Window_MouseMove}">
+                  <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" IsHitTestVisible="False">
+                    <Image Name="iconbutton" Width="22" Source="/Image/Warning.png" />
+                    <TextBlock Text="{TemplateBinding Window.Title}" Margin="4,0" FontSize="16" VerticalAlignment="Center" />
+                  </StackPanel>
+                </uc:SimplePanel>
+                <uc:SimplePanel Background="{TemplateBinding Control.Background}" Grid.Row="1">
+                  <AdornerDecorator>
+                    <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+                  </AdornerDecorator>
+                  <uc:BusyCircularBar IsBusy="{Binding IsBusy}" />
+                </uc:SimplePanel>
+              </Grid>
+            </Border>
+          </uc:SimplePanel>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+</ResourceDictionary>

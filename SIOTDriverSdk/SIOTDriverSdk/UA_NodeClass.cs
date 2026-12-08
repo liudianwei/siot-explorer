@@ -1,0 +1,9 @@
+namespace SIOTDriverSdk;
+
+public enum UA_NodeClass : uint
+{
+	UA_NODECLASS_UNSPECIFIED = 0u,
+	UA_NODECLASS_OBJECT = 1u,
+	UA_NODECLASS_VARIABLE = 2u,
+	UA_NODECLASS_METHOD = 4u
+}

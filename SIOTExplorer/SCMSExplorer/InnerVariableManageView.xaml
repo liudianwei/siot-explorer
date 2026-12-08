@@ -1,0 +1,245 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="SCMSExplorer.InnerVariableManageView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local="clr-namespace:SCMSExplorer" xmlns:rg="clr-namespace:unvell.ReoGrid;assembly=unvell.ReoGrid" xmlns:sys="clr-namespace:System;assembly=mscorlib" xmlns:s="https://github.com/canton7/Stylet" xmlns:uc="clr-namespace:SYCUserControl;assembly=SYCUserControl">
+  <FrameworkElement.Resources>
+    <ResourceDictionary />
+  </FrameworkElement.Resources>
+  <ScrollViewer Name="ContentScrollViewer" VerticalScrollBarVisibility="Hidden">
+    <Grid Name="ContentGrid" Height="900" Width="1600">
+      <Grid Background="#464646">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="auto" />
+          <RowDefinition />
+        </Grid.RowDefinitions>
+        <Grid IsEnabled="{Binding IsReadOnly, Converter={StaticResource NotBoolConverter}}">
+          <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition />
+          </Grid.RowDefinitions>
+          <Border BorderBrush="#666666" BorderThickness="1" Margin="20 10 20 5">
+            <DockPanel Margin="20 15">
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" DockPanel.Dock="Left">
+                <Label Width="40" Margin="0 0 0 0" Style="{StaticResource S7SelectAddressView_Label}" Content="数量" />
+                <TextBox Style="{StaticResource VariablePopup_TextBox}" Text="{Binding AddItemsCount}" />
+                <Button Content="批量添加" Style="{StaticResource VariablePopup_WhiteButtonStyle}" BorderBrush="#4bff60" Foreground="#4bff60" Margin="10 0 0 0" Click="{s:Action AddItems}" />
+                <Button Content="新增" Style="{StaticResource VariablePopup_WhiteButtonStyle}" BorderBrush="#4bff60" Foreground="#4bff60" Click="{s:Action Add}" />
+                <Button Content="删除 " Style="{StaticResource VariablePopup_WhiteButtonStyle}" Click="{s:Action Delete}" />
+                <Button Content="保存" Style="{StaticResource VariablePopup_WhiteButtonStyle}" BorderBrush="{StaticResource CompanyForeground}" Foreground="{StaticResource CompanyForeground}" Click="{s:Action Save}" />
+                <Button Content="导入 " Style="{StaticResource VariablePopup_WhiteButtonStyle}" BorderBrush="#ffa12e" Foreground="#ffa12e" Click="{s:Action Input}" />
+                <Button Content="导出 " Style="{StaticResource VariablePopup_WhiteButtonStyle}" BorderBrush="#ffa12e" Foreground="#ffa12e" Click="{s:Action Output}" />
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" DockPanel.Dock="Right">
+                <Label Width="auto" Margin="0 0 0 0" Style="{StaticResource S7SelectAddressView_Label}" Content="公式计算周期" />
+                <ComboBox Style="{StaticResource Popup_ComboBoxStyle2}" ItemContainerStyle="{StaticResource Popup_ComboBoxItemStyle}" Width="160" Height="30" ItemsSource="{Binding FormulaCalculationCycleList}" SelectedItem="{Binding CurrentFormulaCalculationCycle}" />
+                <Button Content="应用" Margin="10 0 0 0" Style="{StaticResource VariablePopup_WhiteButtonStyle}" BorderBrush="{StaticResource CompanyForeground}" Foreground="{StaticResource CompanyForeground}" Click="{s:Action CycleApplication}" />
+              </StackPanel>
+            </DockPanel>
+          </Border>
+          <Grid Margin="20 0 20 5" Row="1">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+              <Label Content="周期更改已保存：" Style="{StaticResource S7SelectAddressView_Label}" Width="auto" Margin="20 0 0 0" Padding="0" FontSize="14" />
+              <Label Style="{StaticResource S7SelectAddressView_Label}" Width="auto" Margin="0" Padding="0" FontSize="14" Content="{Binding CurrentTime, UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>
+          </Grid>
+        </Grid>
+        <DataGrid Name="dataGrid" AutoGenerateColumns="False" Style="{StaticResource CommonDataGrid}" Grid.Row="1" Loaded="{s:Action DataGrid_Loaded}" LoadingRow="{s:Action DataGrid_LoadingRow}" ItemsSource="{Binding DataItems, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" SelectedItem="{Binding CurrentInnerVariable}">
+          <DataGrid.Columns>
+            <DataGridTextColumn Width="auto" IsReadOnly="True" ElementStyle="{StaticResource DataGrid_TextBlock}" EditingElementStyle="{StaticResource DataGrid_TextBox}" Binding="{Binding Number, UpdateSourceTrigger=PropertyChanged}">
+              <DataGridColumn.Header>
+                <uc:DataGridHead Header="序号" DataGridAscending="{s:Action DataGridNumber_Ascending}" DataGridDescending="{s:Action DataGridNumber_Descending}" />
+              </DataGridColumn.Header>
+            </DataGridTextColumn>
+            <DataGridTemplateColumn Width="*">
+              <DataGridColumn.Header>
+                <uc:DataGridHead Header="变量名" DataGridAscending="{s:Action DataGridName_Ascending}" DataGridDescending="{s:Action DataGridName_Descending}" />
+              </DataGridColumn.Header>
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <TextBox Style="{StaticResource DataGrid_TextBox}" PreviewLostKeyboardFocus="{s:Action PreviewLostKeyboardFocus_Name}" PreviewGotKeyboardFocus="{s:Action PreviewGotKeyboardFocus_Name}" Text="{Binding Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTemplateColumn Width="*">
+              <DataGridColumn.Header>
+                <uc:DataGridHead Header="变量描述" DataGridAscending="{s:Action DataGridDescription_Ascending}" DataGridDescending="{s:Action DataGridDescription_Descending}" />
+              </DataGridColumn.Header>
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <TextBox Style="{StaticResource DataGrid_TextBox}" Text="{Binding Describe, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTemplateColumn Width="*">
+              <DataGridColumn.Header>
+                <uc:DataGridHead Header="数据类型" DataGridAscending="{s:Action DataGridDataType_Ascending}" DataGridDescending="{s:Action DataGridDataType_Descending}" />
+              </DataGridColumn.Header>
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <ComboBox Style="{StaticResource DataGrid_ComboBoxStyle1}" SelectedItem="{Binding Path=DataType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" ItemsSource="{Binding Path=DataContext.DataTypes, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type UserControl}}}" SelectionChanged="{s:Action SelectionChanged_DataType}" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTemplateColumn Width="*">
+              <DataGridColumn.Header>
+                <uc:DataGridHead Header="最大值" DataGridAscending="{s:Action DataGridMax_Ascending}" DataGridDescending="{s:Action DataGridMax_Descending}" />
+              </DataGridColumn.Header>
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <TextBox Style="{StaticResource DataGrid_TextBox}" PreviewLostKeyboardFocus="{s:Action PreviewLostKeyboardFocus_Max}" PreviewGotKeyboardFocus="{s:Action PreviewGotKeyboardFocus_Max}" Text="{Binding Max, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTemplateColumn Width="*">
+              <DataGridColumn.Header>
+                <uc:DataGridHead Header="最小值" DataGridAscending="{s:Action DataGridMin_Ascending}" DataGridDescending="{s:Action DataGridMin_Descending}" />
+              </DataGridColumn.Header>
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <TextBox Style="{StaticResource DataGrid_TextBox}" PreviewLostKeyboardFocus="{s:Action PreviewLostKeyboardFocus_Min}" PreviewGotKeyboardFocus="{s:Action PreviewGotKeyboardFocus_Min}" Text="{Binding Min, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTemplateColumn Width="1.2*">
+              <DataGridColumn.HeaderTemplate>
+                <DataTemplate>
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal">
+                      <TextBlock Text="初始加载" Style="{StaticResource DataGrid_HeaderTextBlock}" />
+                      <Image Source="/Image/QuestionMark.png" Width="20" Height="20" Margin="10 0" ToolTip="最后记录值：运行时，每1分钟记录一次变量值，系统正常退出时，自动记录退出值" />
+                    </StackPanel>
+                    <Grid Column="1" HorizontalAlignment="Right" Margin="10 0 0 0">
+                      <Grid.RowDefinitions>
+                        <RowDefinition />
+                        <RowDefinition />
+                      </Grid.RowDefinitions>
+                      <Button Style="{StaticResource DataGridSort_Button}" Click="{s:Action DataGridStatisticType_Ascending}">
+                        <Path Style="{StaticResource DataGridSort_PathStyle}" RenderTransformOrigin="0.5,0.5">
+                          <UIElement.RenderTransform>
+                            <TransformGroup>
+                              <RotateTransform Angle="-180" />
+                            </TransformGroup>
+                          </UIElement.RenderTransform>
+                        </Path>
+                      </Button>
+                      <Button Style="{StaticResource DataGridSort_Button}" Grid.Row="1" Click="{s:Action DataGridStatisticType_Descending}">
+                        <Path Style="{StaticResource DataGridSort_PathStyle}" />
+                      </Button>
+                    </Grid>
+                  </Grid>
+                </DataTemplate>
+              </DataGridColumn.HeaderTemplate>
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <ComboBox Style="{StaticResource DataGrid_ComboBoxStyle1}" SelectedItem="{Binding InitType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" ItemsSource="{Binding DataContext.InitTypes, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type UserControl}}}" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTemplateColumn Width="*">
+              <DataGridColumn.Header>
+                <uc:DataGridHead Header="设定值" DataGridAscending="{s:Action DataGridMin_Ascending}" DataGridDescending="{s:Action DataGridMin_Descending}" />
+              </DataGridColumn.Header>
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <TextBox Style="{StaticResource DataGrid_TextBox}" PreviewLostKeyboardFocus="{s:Action PreviewLostKeyboardFocus_Min}" PreviewGotKeyboardFocus="{s:Action PreviewGotKeyboardFocus_Min}" Text="{Binding SettingValue, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" IsReadOnly="{Binding IsReadOnly, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Tag="{Binding SettingValueTip, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+          </DataGrid.Columns>
+        </DataGrid>
+        <Grid Width="100" Height="100" RowSpan="2" Visibility="{Binding GridLoad_Visibility, UpdateSourceTrigger=PropertyChanged}" Loaded="{s:Action Grid_Loaded}">
+          <FrameworkElement.Resources>
+            <ResourceDictionary>
+              <DrawingBrush x:Key="brush" Stretch="None" AlignmentX="Center" AlignmentY="Top">
+                <DrawingBrush.Drawing>
+                  <GeometryDrawing Brush="{StaticResource ProjectForeground}">
+                    <GeometryDrawing.Geometry>
+                      <EllipseGeometry RadiusX="2" RadiusY="5" />
+                    </GeometryDrawing.Geometry>
+                  </GeometryDrawing>
+                </DrawingBrush.Drawing>
+              </DrawingBrush>
+              <Storyboard x:Key="Storyboard_Loaded" RepeatBehavior="Forever">
+                <DoubleAnimation Storyboard.TargetName="r01" Storyboard.TargetProperty="Opacity" AutoReverse="True" Duration="0:0:0.08333" BeginTime="0:0:0.00000" To="0" />
+                <DoubleAnimation Storyboard.TargetName="r02" Storyboard.TargetProperty="Opacity" AutoReverse="True" Duration="0:0:0.08333" BeginTime="0:0:0.08333" To="0" />
+                <DoubleAnimation Storyboard.TargetName="r03" Storyboard.TargetProperty="Opacity" AutoReverse="True" Duration="0:0:0.08333" BeginTime="0:0:0.16666" To="0" />
+                <DoubleAnimation Storyboard.TargetName="r04" Storyboard.TargetProperty="Opacity" AutoReverse="True" Duration="0:0:0.08333" BeginTime="0:0:0.24999" To="0" />
+                <DoubleAnimation Storyboard.TargetName="r05" Storyboard.TargetProperty="Opacity" AutoReverse="True" Duration="0:0:0.08333" BeginTime="0:0:0.33332" To="0" />
+                <DoubleAnimation Storyboard.TargetName="r06" Storyboard.TargetProperty="Opacity" AutoReverse="True" Duration="0:0:0.08333" BeginTime="0:0:0.41665" To="0" />
+                <DoubleAnimation Storyboard.TargetName="r07" Storyboard.TargetProperty="Opacity" AutoReverse="True" Duration="0:0:0.08333" BeginTime="0:0:0.49998" To="0" />
+                <DoubleAnimation Storyboard.TargetName="r08" Storyboard.TargetProperty="Opacity" AutoReverse="True" Duration="0:0:0.08333" BeginTime="0:0:0.58331" To="0" />
+                <DoubleAnimation Storyboard.TargetName="r09" Storyboard.TargetProperty="Opacity" AutoReverse="True" Duration="0:0:0.08333" BeginTime="0:0:0.66664" To="0" />
+                <DoubleAnimation Storyboard.TargetName="r10" Storyboard.TargetProperty="Opacity" AutoReverse="True" Duration="0:0:0.08333" BeginTime="0:0:0.74997" To="0" />
+                <DoubleAnimation Storyboard.TargetName="r11" Storyboard.TargetProperty="Opacity" AutoReverse="True" Duration="0:0:0.08333" BeginTime="0:0:0.83330" To="0" />
+                <DoubleAnimation Storyboard.TargetName="r12" Storyboard.TargetProperty="Opacity" AutoReverse="True" Duration="0:0:0.08333" BeginTime="0:0:0.91663" To="0" />
+              </Storyboard>
+            </ResourceDictionary>
+          </FrameworkElement.Resources>
+          <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14" Foreground="{StaticResource ProjectForeground}" Opacity="0.6" Text="{Binding tips, UpdateSourceTrigger=PropertyChanged}" />
+          <Rectangle Name="r01" Fill="{StaticResource brush}" Opacity="0.6" RenderTransformOrigin="0.5,0.5">
+            <UIElement.RenderTransform>
+              <RotateTransform Angle="0" />
+            </UIElement.RenderTransform>
+          </Rectangle>
+          <Rectangle Name="r02" Fill="{StaticResource brush}" Opacity="0.6" RenderTransformOrigin="0.5,0.5">
+            <UIElement.RenderTransform>
+              <RotateTransform Angle="30" />
+            </UIElement.RenderTransform>
+          </Rectangle>
+          <Rectangle Name="r03" Fill="{StaticResource brush}" Opacity="0.6" RenderTransformOrigin="0.5,0.5">
+            <UIElement.RenderTransform>
+              <RotateTransform Angle="60" />
+            </UIElement.RenderTransform>
+          </Rectangle>
+          <Rectangle Name="r04" Fill="{StaticResource brush}" Opacity="0.6" RenderTransformOrigin="0.5,0.5">
+            <UIElement.RenderTransform>
+              <RotateTransform Angle="90" />
+            </UIElement.RenderTransform>
+          </Rectangle>
+          <Rectangle Name="r05" Fill="{StaticResource brush}" Opacity="0.6" RenderTransformOrigin="0.5,0.5">
+            <UIElement.RenderTransform>
+              <RotateTransform Angle="120" />
+            </UIElement.RenderTransform>
+          </Rectangle>
+          <Rectangle Name="r06" Fill="{StaticResource brush}" Opacity="0.6" RenderTransformOrigin="0.5,0.5">
+            <UIElement.RenderTransform>
+              <RotateTransform Angle="150" />
+            </UIElement.RenderTransform>
+          </Rectangle>
+          <Rectangle Name="r07" Fill="{StaticResource brush}" Opacity="0.6" RenderTransformOrigin="0.5,0.5">
+            <UIElement.RenderTransform>
+              <RotateTransform Angle="180" />
+            </UIElement.RenderTransform>
+          </Rectangle>
+          <Rectangle Name="r08" Fill="{StaticResource brush}" Opacity="0.6" RenderTransformOrigin="0.5,0.5">
+            <UIElement.RenderTransform>
+              <RotateTransform Angle="210" />
+            </UIElement.RenderTransform>
+          </Rectangle>
+          <Rectangle Name="r09" Fill="{StaticResource brush}" Opacity="0.6" RenderTransformOrigin="0.5,0.5">
+            <UIElement.RenderTransform>
+              <RotateTransform Angle="240" />
+            </UIElement.RenderTransform>
+          </Rectangle>
+          <Rectangle Name="r10" Fill="{StaticResource brush}" Opacity="0.6" RenderTransformOrigin="0.5,0.5">
+            <UIElement.RenderTransform>
+              <RotateTransform Angle="270" />
+            </UIElement.RenderTransform>
+          </Rectangle>
+          <Rectangle Name="r11" Fill="{StaticResource brush}" Opacity="0.6" RenderTransformOrigin="0.5,0.5">
+            <UIElement.RenderTransform>
+              <RotateTransform Angle="300" />
+            </UIElement.RenderTransform>
+          </Rectangle>
+          <Rectangle Name="r12" Fill="{StaticResource brush}" Opacity="0.6" RenderTransformOrigin="0.5,0.5">
+            <UIElement.RenderTransform>
+              <RotateTransform Angle="330" />
+            </UIElement.RenderTransform>
+          </Rectangle>
+        </Grid>
+      </Grid>
+    </Grid>
+  </ScrollViewer>
+</UserControl>

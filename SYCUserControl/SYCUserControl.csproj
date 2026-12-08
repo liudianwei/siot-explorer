@@ -1,0 +1,59 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>SYCUserControl</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <UseWPF>True</UseWPF>
+    <TargetFramework>net452</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup>
+    <ApplicationConfig Remove="SYCUserControl.dll.config" />
+    <ApplicationConfig Include="SYCUserControl.dll.config" />
+    <Page Remove="SYCUserControl\AlarmUserControl.xaml" />
+    <Page Remove="SYCUserControl\AssociateNumerical.xaml" />
+    <Page Remove="SYCUserControl\DataGridHead.xaml" />
+    <Page Remove="SYCUserControl\ImageButton.xaml" />
+    <Page Remove="SYCUserControl\ImageTextButton.xaml" />
+    <Page Remove="SYCUserControl\MediaUserControl.xaml" />
+    <Page Remove="SYCUserControl\PopupDataGridHead.xaml" />
+    <Page Remove="SYCUserControl\TreeButtonUC.xaml" />
+    <Page Remove="SYCUserControl\WrapTextBlock.xaml" />
+    <Page Remove="themes\generic.xaml" />
+    <Page Remove="themes\searchabletextbox.xaml" />
+    <Page Include="SYCUserControl\AlarmUserControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="alarmusercontrol.xaml" />
+    <Page Include="SYCUserControl\AssociateNumerical.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="associatenumerical.xaml" />
+    <Page Include="SYCUserControl\DataGridHead.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="datagridhead.xaml" />
+    <Page Include="SYCUserControl\ImageButton.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="imagebutton.xaml" />
+    <Page Include="SYCUserControl\ImageTextButton.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="imagetextbutton.xaml" />
+    <Page Include="SYCUserControl\MediaUserControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mediausercontrol.xaml" />
+    <Page Include="SYCUserControl\PopupDataGridHead.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="popupdatagridhead.xaml" />
+    <Page Include="SYCUserControl\TreeButtonUC.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="treebuttonuc.xaml" />
+    <Page Include="SYCUserControl\WrapTextBlock.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="wraptextblock.xaml" />
+    <Page Include="themes\generic.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="themes/generic.xaml" />
+    <Page Include="themes\searchabletextbox.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="themes/searchabletextbox.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="SCMSExplorerData">
+      <HintPath>..\SCMSExplorerData\bin\Release\net452\SCMSExplorerData.dll</HintPath>
+    </Reference>
+    <Reference Include="SYC.Tool.Model">
+      <HintPath>..\SYC.Tool.Model\bin\Release\net452\SYC.Tool.Model.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core" />
+    <Reference Include="PresentationFramework.Aero" />
+    <Reference Include="SYC.Tool.Model.Chart">
+      <HintPath>..\SYC.Tool.Model.Chart\bin\Release\net452\SYC.Tool.Model.Chart.dll</HintPath>
+    </Reference>
+    <Reference Include="SYCCustomControl">
+      <HintPath>..\SYCCustomControl\bin\Release\net452\SYCCustomControl.dll</HintPath>
+    </Reference>
+    <Reference Include="LanguageHelper">
+      <HintPath>..\LanguageHelper\bin\Release\net452\LanguageHelper.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

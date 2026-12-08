@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="SCMSExplorer.Development.Windows.Animation.InputDataView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:SCMSExplorer.Development.Windows.Animation" xmlns:s="https://github.com/canton7/Stylet" Height="640" Width="980" WindowStartupLocation="CenterScreen" Style="{StaticResource CommonWindowStyle}" Loaded="{s:Action Window_Loaded}">
+  <Border Style="{StaticResource Border_Shadow}">
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="40" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+      <Grid Row="0" ColumnSpan="2">
+        <Label Content="数值输入" Style="{StaticResource PopoupTilteLabel}" MouseMove="{s:Action Window_MouseMove}" />
+        <Button Style="{StaticResource WindowClose_Button}" Click="{s:Action CloseWindow}" />
+      </Grid>
+      <ScrollViewer Name="ContentScrollViewer" Grid.Row="1" VerticalScrollBarVisibility="Hidden">
+        <Grid Height="560" Width="940" Background="{StaticResource PopupBackgroundColor}">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="56" />
+            <RowDefinition Height="74" />
+            <RowDefinition Height="1" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="20" />
+          </Grid.RowDefinitions>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="120" />
+          </Grid.ColumnDefinitions>
+          <StackPanel Grid.Row="1" Grid.RowSpan="4" Grid.Column="1" Margin="0 25 0 0">
+            <Button Content="确认" Style="{StaticResource PopupConfimButton}" Click="{s:Action Confirm}" />
+            <Button Style="{StaticResource PopupCloseButton}" Margin="0 20 0 0" Content="关闭" Click="{s:Action CloseWindow}" />
+          </StackPanel>
+          <Grid Row="1" Margin="20 20 0 10">
+            <TextBox Style="{StaticResource WaterMarkTextBox}" Tag="请选择变量" Text="{Binding TagName, UpdateSourceTrigger=PropertyChanged}" TextChanged="{s:Action TagName_TextChanged}" />
+          </Grid>
+          <Grid Row="2" Margin="20 0 0 0" Loaded="{s:Action DataRangeGrid_Loaded}">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="auto" />
+              <RowDefinition />
+            </Grid.RowDefinitions>
+            <Label Content="数值范围" Style="{StaticResource PopupLabel1}" Padding="0" />
+            <StackPanel Orientation="Horizontal" Grid.Row="1" Margin="0 0 0 10">
+              <Label Foreground="#aaaaaa" Content="最大值" Style="{StaticResource PopupLabel_Right2}" />
+              <TextBox Style="{StaticResource WaterMarkTextBox}" Width="140" Margin="10 0 20 0" Text="{Binding MaxValue}" />
+              <Label Foreground="#aaaaaa" Content="最小值" Style="{StaticResource PopupLabel_Right2}" />
+              <TextBox Style="{StaticResource WaterMarkTextBox}" Width="140" Margin="10 0 0 0" Text="{Binding MinValue}" />
+            </StackPanel>
+          </Grid>
+          <Border Grid.Row="3" Grid.ColumnSpan="2" BorderBrush="#444444" BorderThickness="1" Opacity="0.5" />
+          <ContentControl Grid.Row="4" Grid.ColumnSpan="2" s:View.Model="{Binding CurrentSelectVariableUCViewModel}" />
+        </Grid>
+      </ScrollViewer>
+    </Grid>
+  </Border>
+</Window>
